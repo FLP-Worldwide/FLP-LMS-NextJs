@@ -36,8 +36,9 @@ export default function CoursesTab({ courses, teachers, loading, reload }) {
       render: (status) => <Tag color={STATUS[status]?.color}>{STATUS[status]?.label ?? status}</Tag>,
     },
     {
-      title: "Teachers",
-      render: (_, row) => row.teachers.map((teacher) => teacher.name || "Unnamed").join(", ") || "—",
+      title: "Teacher",
+      render: (_, row) =>
+        row.teacher?.name || <span className="text-gray-400">{row.instructor_name || "—"}</span>,
     },
     { title: "Students", dataIndex: "students_count" },
     {
@@ -48,7 +49,7 @@ export default function CoursesTab({ courses, teachers, loading, reload }) {
             Edit
           </Button>
           <Button size="small" onClick={() => setAssigning(row)}>
-            Teachers
+            Teacher
           </Button>
           <Button size="small" type="primary" onClick={() => setManaging(row)}>
             Students
@@ -82,7 +83,7 @@ export default function CoursesTab({ courses, teachers, loading, reload }) {
         />
       )}
       {assigning && (
-        <TeachersForm
+        <TeacherForm
           course={assigning}
           teachers={teachers}
           onClose={() => setAssigning(null)}
@@ -145,10 +146,10 @@ function CourseForm({ course, onClose, onSaved }) {
         onFinish={save}
         initialValues={isNew ? { status: "draft", price: 0 } : course}
       >
-        <Form.Item name="title" label="Title" rules={[{ required: true }, { min: 3 }, { max: 120 }]}>
+        <Form.Item name="title" label="Title" rules={[{ required: true }, { min: 3 }, { max: 150 }]}>
           <Input />
         </Form.Item>
-        <Form.Item name="short_description" label="Short description" rules={[{ max: 200 }]}>
+        <Form.Item name="short_description" label="Short description" rules={[{ max: 300 }]}>
           <Input />
         </Form.Item>
         <Form.Item name="description" label="Description" rules={[{ max: 10000 }]}>
@@ -156,13 +157,18 @@ function CourseForm({ course, onClose, onSaved }) {
         </Form.Item>
         <div className="grid grid-cols-2 gap-x-3">
           <Form.Item name="price" label="Price (₹)" rules={[{ required: true }]}>
-            <InputNumber min={0} max={1000000} precision={2} style={{ width: "100%" }} />
+            <InputNumber min={0} max={100000} precision={2} style={{ width: "100%" }} />
           </Form.Item>
           <Form.Item name="validity_days" label="Access in days" extra="Empty = no end date">
             <InputNumber min={1} max={3650} precision={0} style={{ width: "100%" }} />
           </Form.Item>
-          <Form.Item name="instructor_name" label="Instructor shown in the app" rules={[{ max: 80 }]}>
-            <Input />
+          <Form.Item
+            name="instructor_name"
+            label="Instructor shown in the app"
+            rules={[{ required: true }, { min: 2 }, { max: 100 }]}
+            extra={course.teacher ? "The name of the course's teacher." : undefined}
+          >
+            <Input disabled={Boolean(course.teacher)} />
           </Form.Item>
           <Form.Item name="status" label="Status" rules={[{ required: true }]}>
             <Select options={Object.entries(STATUS).map(([value, { label }]) => ({ value, label }))} />
@@ -180,17 +186,16 @@ function CourseForm({ course, onClose, onSaved }) {
   );
 }
 
-function TeachersForm({ course, teachers, onClose, onSaved }) {
+function TeacherForm({ course, teachers, onClose, onSaved }) {
   const { message } = App.useApp();
-  const [ids, setIds] = useState(course.teachers.map((teacher) => teacher.teacher_id).filter(Boolean));
+  const [id, setId] = useState(course.teacher?.teacher_id ?? null);
   const [saving, setSaving] = useState(false);
   const available = teachers.filter((teacher) => teacher.has_access);
-  const others = course.teachers.filter((teacher) => !teacher.teacher_id);
 
   const save = async () => {
     setSaving(true);
     try {
-      const res = await api.put(`/course-app/courses/${course.id}/teachers`, { teacher_ids: ids });
+      const res = await api.put(`/course-app/courses/${course.id}/teacher`, { teacher_id: id });
       message.success(res.data.message);
       onSaved();
     } catch (error) {
@@ -200,22 +205,22 @@ function TeachersForm({ course, teachers, onClose, onSaved }) {
   };
 
   return (
-    <Modal open title={`Teachers of ${course.title}`} okText="Save" onOk={save} onCancel={onClose} confirmLoading={saving}>
+    <Modal open title={`Teacher of ${course.title}`} okText="Save" onOk={save} onCancel={onClose} confirmLoading={saving}>
+      {course.teacher && !course.teacher.teacher_id && (
+        <p className="text-sm text-gray-500 mb-3">
+          {course.teacher.name} was set in the app itself. Saving replaces them.
+        </p>
+      )}
       <Select
-        mode="multiple"
         className="w-full"
-        placeholder="Choose teachers"
-        value={ids}
-        onChange={setIds}
-        optionFilterProp="label"
+        placeholder="No teacher"
+        allowClear
+        value={id}
+        onChange={(value) => setId(value ?? null)}
         options={available.map((teacher) => ({ value: teacher.teacher_id, label: teacher.name }))}
         notFoundContent="Give teachers an app login first (tab Teacher logins)."
       />
-      {others.length > 0 && (
-        <p className="text-sm text-gray-500 mt-3">
-          Added in the app itself and not changed here: {others.map((teacher) => teacher.name || "Unnamed").join(", ")}
-        </p>
-      )}
+      <p className="text-sm text-gray-500 mt-3">Students see this teacher&apos;s name on the course.</p>
     </Modal>
   );
 }

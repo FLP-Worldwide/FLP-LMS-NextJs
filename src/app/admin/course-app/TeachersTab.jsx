@@ -25,7 +25,7 @@ export default function TeachersTab({ teachers, loading, reload }) {
   const remove = (teacher) =>
     modal.confirm({
       title: `Remove app access of ${teacher.name}?`,
-      content: "They are also removed from their courses in the app. Their record here stays.",
+      content: "They can no longer log in there. Their courses and history in the app stay, and so does their record here.",
       okText: "Remove access",
       okButtonProps: { danger: true },
       onOk: () => run(teacher, api.delete),
@@ -34,26 +34,19 @@ export default function TeachersTab({ teachers, loading, reload }) {
   const columns = [
     { title: "Teacher", dataIndex: "name" },
     {
-      title: "Mobile number",
+      title: "Email",
       render: (_, row) => (
         <>
-          {row.phone || <span className="text-gray-400">missing</span>}
-          {row.login_phone && !sameNumber(row.phone, row.login_phone) && (
-            <div className="text-xs text-amber-700">Logs in to the app with {row.login_phone}</div>
+          {row.email || <span className="text-gray-400">missing</span>}
+          {row.login && row.login.toLowerCase() !== row.email?.toLowerCase() && (
+            <div className="text-xs text-amber-700">Logs in to the app with {row.login}</div>
           )}
         </>
       ),
     },
     {
       title: "App login",
-      render: (_, row) =>
-        row.blocked_in_app ? (
-          <Tag color="red">Blocked in the app</Tag>
-        ) : row.has_access ? (
-          <Tag color="green">Yes</Tag>
-        ) : (
-          <Tag>No</Tag>
-        ),
+      render: (_, row) => (row.has_access ? <Tag color="green">Yes</Tag> : <Tag>No</Tag>),
     },
     {
       title: "",
@@ -68,7 +61,7 @@ export default function TeachersTab({ teachers, loading, reload }) {
             size="small"
             type="primary"
             loading={busy === row.teacher_id}
-            disabled={!row.phone}
+            disabled={!row.email}
             onClick={() => run(row, api.post)}
           >
             Give access
@@ -80,11 +73,9 @@ export default function TeachersTab({ teachers, loading, reload }) {
   return (
     <>
       <p className="text-sm text-gray-500 mb-3">
-        Teachers log in to the app with their mobile number and an OTP. They need no password.
+        Teachers log in to the app&apos;s teacher panel with their email. The app sends them the login details.
       </p>
       <Table rowKey="teacher_id" columns={columns} dataSource={teachers} loading={loading} scroll={{ x: true }} />
     </>
   );
 }
-
-const sameNumber = (a, b) => (a || "").replace(/\D/g, "").slice(-10) === b.replace(/\D/g, "").slice(-10);
