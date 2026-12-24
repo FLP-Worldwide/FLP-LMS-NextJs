@@ -5,6 +5,7 @@ import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function RoomsTab() {
   const [loading, setLoading] = useState(true);
@@ -69,7 +70,7 @@ export default function RoomsTab() {
       fetchRooms();
     } catch (err) {
       console.error(err);
-      alert("Failed to save room");
+      alert(apiError(err, "Failed to save room"));
     }
   };
 

@@ -6,6 +6,7 @@ import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import { STATES } from "@/constants/locations";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { notifyError } from "@/lib/notifyError";
 
 export default function CityAreaTab() {
   const [areas, setAreas] = useState([]);
@@ -92,6 +93,7 @@ export default function CityAreaTab() {
       fetchAreas();
     } catch (err) {
       console.error("Save area failed", err);
+      notifyError(err);
     }
   };
 
@@ -103,6 +105,7 @@ export default function CityAreaTab() {
       fetchAreas();
     } catch (err) {
       console.error("Delete area failed", err);
+      notifyError(err);
     }
   };
 

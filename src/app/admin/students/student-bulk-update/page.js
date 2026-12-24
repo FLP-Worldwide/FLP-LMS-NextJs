@@ -6,6 +6,7 @@ import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import MultiSelectDropdown from "@/components/ui/MultiSelectDropdown";
 import { useEffect } from "react";
+import { notifyError } from "@/lib/notifyError";
 
 export default function StudentBulkUpdate() {
 
@@ -81,7 +82,6 @@ const downloadQuickTemplate = async () => {
         payload.batch_ids = selectedBatches;
     }
 
-    console.log("FINAL PAYLOAD →", payload);
 
     try {
 
@@ -107,6 +107,7 @@ const downloadQuickTemplate = async () => {
 
     } catch (err) {
         console.error(err);
+      notifyError(err);
     }
 
 };
@@ -183,12 +184,13 @@ const downloadQuickTemplate = async () => {
 
     try {
 
-      await api.post("/reports/students/import-update", formData);
+      const res = await api.post("/reports/students/import-update", formData);
 
-      alert("Students Uploaded Successfully");
+      alert(res.data.message);
 
     } catch (err) {
       console.error(err);
+      notifyError(err);
     }
   };
 

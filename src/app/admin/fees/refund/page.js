@@ -17,7 +17,7 @@ export default function RefundPage() {
   const searchStudent = async () => {
     if (!query) return;
 
-    const res = await api.get(`/students?q=${query}`);
+    const res = await api.get("/students", { params: { q: query } });
     setStudents(res.data.data || []);
   };
 

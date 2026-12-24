@@ -2,18 +2,19 @@
 
 import React, { useState } from "react";
 import { Layout, Card, Input, Button, message } from "antd";
-import { signIn } from "next-auth/react";
+import { getSession, signIn, signOut } from "next-auth/react";
+import { hasPanelAccess } from "@/lib/access";
+import { api } from "@/utils/api";
 import { useRouter } from "next/navigation";
 
 const { Content } = Layout;
 
 export default function Home() {
-  const [mode, setMode] = useState("login"); // login | signup
   const router = useRouter();
 
   // 🔹 FORM STATE
-  const [email, setEmail] = useState("school@dps.com");
-  const [password, setPassword] = useState("School@123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleLogin() {
@@ -32,30 +33,26 @@ export default function Home() {
 
     if (!res?.ok) {
       setLoading(false);
-      message.error("Invalid email or password");
+      message.error(res?.error || "Invalid email or password");
       return;
     }
 
-    // ✅ session is now created – fetch it
-    const session = await fetch("/api/auth/session").then((r) => r.json());
+    try {
+      await getSession();
+      const { data } = await api.get("/me");
 
-    const { role } = session;
+      if (!hasPanelAccess(data.data.access)) {
+        await signOut({ redirect: false });
+        message.error("This account has no access to the panel.");
+        return;
+      }
 
-    // 🔒 ERP MODE – FIXED BY ROLE
-    if (role === "school_admin") {
-      localStorage.setItem("erp_mode", "school");
       router.replace("/admin");
-    } else if (role === "coaching_admin") {
-      localStorage.setItem("erp_mode", "coaching");
-      router.replace("/admin");
-    } else if (role === "super_admin") {
-      localStorage.setItem("erp_mode", "super");
-      router.replace("/admin");
-    } else {
-      message.error("Unauthorized account");
+    } catch {
+      message.error("Login failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }
 
   return (
@@ -82,9 +79,7 @@ export default function Home() {
           {/* RIGHT FORM */}
           <div className="flex justify-center">
             <Card className="w-full max-w-md rounded-2xl shadow-lg p-6">
-              {mode === "login" ? (
-                <>
-                  <h2 className="text-2xl font-semibold mb-2">Login</h2>
+              <h2 className="text-2xl font-semibold mb-2">Login</h2>
                   <p className="text-sm text-zinc-500 mb-6">
                     Access your dashboard
                   </p>
@@ -116,56 +111,9 @@ export default function Home() {
                     </Button>
 
                     <div className="text-center text-sm text-zinc-500">
-                      Don’t have an account?
+                      New school or coaching? Your account is created by FLP. Please contact us.
                     </div>
-
-                    <Button
-                      size="large"
-                      className="w-full rounded-xl"
-                      onClick={() => setMode("signup")}
-                    >
-                      Create School Account
-                    </Button>
                   </div>
-                </>
-              ) : (
-                <>
-                  <h2 className="text-2xl font-semibold mb-2">
-                    Create School Account
-                  </h2>
-                  <p className="text-sm text-zinc-500 mb-6">
-                    Start your free trial
-                  </p>
-
-                  <div className="flex flex-col gap-4">
-                    <Input size="large" placeholder="Your full name" />
-                    <Input size="large" placeholder="Mobile number" />
-                    <Input size="large" placeholder="School name" />
-                    <Input size="large" placeholder="City" />
-                    <Input size="large" placeholder="Email address" />
-
-                    <Button
-                      type="primary"
-                      size="large"
-                      className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 mt-2"
-                    >
-                      Create Account
-                    </Button>
-
-                    <div className="text-center text-sm text-zinc-500 mt-2">
-                      Already have an account?
-                    </div>
-
-                    <Button
-                      size="large"
-                      className="w-full rounded-xl"
-                      onClick={() => setMode("login")}
-                    >
-                      Back to Login
-                    </Button>
-                  </div>
-                </>
-              )}
             </Card>
           </div>
         </section>

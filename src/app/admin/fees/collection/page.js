@@ -19,7 +19,6 @@ export default function CollectionPage() {
   const [filters, setFilters] = useState({
     course_id: "",
     batch_id: "",
-    academic_year: "2025-26",
   });
 
   const [showPaymentHistory, setShowPaymentHistory] = useState(false);
@@ -150,17 +149,6 @@ const fetchPayments = async (studentId) => {
               {b.name}
             </option>
           ))}
-        </select>
-
-        <select
-          className="soft-select"
-          value={filters.academic_year}
-          onChange={(e) =>
-            setFilters({ ...filters, academic_year: e.target.value })
-          }
-        >
-          <option>2025-26</option>
-          <option>2024-25</option>
         </select>
 
         <PrimaryButton name="Search" onClick={fetchStudents} />

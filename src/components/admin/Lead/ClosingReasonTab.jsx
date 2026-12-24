@@ -5,6 +5,7 @@ import Modal from "@/components/ui/Modal";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { notifyError } from "@/lib/notifyError";
 
 export default function ClosingReasonTab() {
   const [reasons, setReasons] = useState([]);
@@ -75,6 +76,7 @@ export default function ClosingReasonTab() {
       fetchReasons();
     } catch (err) {
       console.error("Save closing reason failed", err);
+      notifyError(err);
     }
   };
 
@@ -86,6 +88,7 @@ export default function ClosingReasonTab() {
       fetchReasons();
     } catch (err) {
       console.error("Delete closing reason failed", err);
+      notifyError(err);
     }
   };
 

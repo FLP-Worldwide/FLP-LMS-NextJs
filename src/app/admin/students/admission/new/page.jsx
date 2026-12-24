@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { SECTIONS } from "@/constants/sections";
 import { BLOOD_GROUPS } from "@/constants/studentMeta";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 const STEPS = [
   "Student Details",
@@ -137,7 +138,7 @@ const handleFileChange = (e) => {
       router.push("/admin/students");
     } catch (err) {
       console.error(err);
-      alert("Failed to create admission");
+      alert(apiError(err, "Failed to create admission"));
     } finally {
       setLoading(false);
     }

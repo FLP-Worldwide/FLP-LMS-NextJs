@@ -5,6 +5,7 @@ import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function CategoryTab() {
   const [categories, setCategories] = useState([]);
@@ -45,7 +46,7 @@ export default function CategoryTab() {
       setShowModal(false);
       fetchCategories();
     } catch (e) {
-      alert("Failed to save category");
+      alert(apiError(e, "Failed to save category"));
     }
   };
 

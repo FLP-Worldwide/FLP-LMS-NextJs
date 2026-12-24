@@ -6,6 +6,7 @@ import { api } from "@/utils/api";
 import MultiSelectDropdown from "@/components/ui/MultiSelectDropdown";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import SecondaryButton from "@/components/ui/SecodaryButton";
+import { apiError } from "@/lib/apiError";
 
 export default function EditStaffPage() {
   const { id } = useParams(); // user_id
@@ -111,7 +112,7 @@ export default function EditStaffPage() {
         router.push("/admin/staff");
     } catch (e) {
         console.error(e);
-        alert("Update failed");
+        alert(apiError(e, "Update failed"));
     }
     };
 

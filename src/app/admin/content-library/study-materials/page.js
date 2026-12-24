@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import UploadMaterialModal from "./UploadMaterialModal";
 import { api } from "@/utils/api";
+import { fileUrl } from "@/lib/fileUrl";
 import { CloudUpload } from "lucide-react";
 
 export default function StudyMaterialPage() {
@@ -141,22 +142,15 @@ export default function StudyMaterialPage() {
                             >
                             Watch →
                             </a>
-                        ) : m.file_name ? (
+                        ) : m.file_path ? (
                             <a
-                            href={`/storage/study-materials/${m.file_name}`}
+                            href={fileUrl(m.file_path)}
                             target="_blank"
                             className="text-sm text-blue-600 hover:underline"
                             >
                             Download →
                             </a>
-                        ) : (
-                            <button
-                            onClick={() => openPreview(m)}
-                            className="text-sm text-blue-600 hover:underline"
-                            >
-                            Preview →
-                            </button>
-                        )}
+                        ) : null}
                         </div>
 
                     </div>

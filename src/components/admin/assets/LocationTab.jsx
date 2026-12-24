@@ -6,6 +6,7 @@ import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 const emptyForm = {
   name: "",
@@ -49,7 +50,7 @@ export default function LocationTab() {
       setEditingId(null);
       fetchLocations();
     } catch (e) {
-      alert("Failed to save location");
+      alert(apiError(e, "Failed to save location"));
     }
   };
 

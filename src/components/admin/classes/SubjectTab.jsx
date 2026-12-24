@@ -5,6 +5,7 @@ import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function SubjectTab() {
   const [loading, setLoading] = useState(true);
@@ -84,7 +85,7 @@ export default function SubjectTab() {
       fetchSubjects();
     } catch (e) {
       console.error(e);
-      alert("Failed to save subject");
+      alert(apiError(e, "Failed to save subject"));
     }
   };
 
@@ -96,7 +97,7 @@ export default function SubjectTab() {
       fetchSubjects();
     } catch (e) {
       console.error(e);
-      alert("Failed to delete subject");
+      alert(apiError(e, "Failed to delete subject"));
     }
   };
 

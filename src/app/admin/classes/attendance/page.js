@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Users, Clock, CheckCircle2, AlertCircle } from "lucide-react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { useToast } from "@/components/ui/ToastProvider";
+import { apiError } from "@/lib/apiError";
 
 export default function Page() {
   const [classes, setClasses] = useState([]);
@@ -22,7 +23,7 @@ export default function Page() {
       const res = await api.get("/class-routines/schedule/today-classes");
       setClasses(res.data?.data || []);
     } catch (err) {
-      toast.error("Failed to load attendance list");
+      toast.error(apiError(err, "Failed to load attendance list"));
     } finally {
       setLoading(false);
     }

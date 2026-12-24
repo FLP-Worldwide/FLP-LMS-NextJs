@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { UploadOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { notifyError } from "@/lib/notifyError";
 
 export default function StudentUploadPage() {
 const fileInputRef = useRef(null);
@@ -75,7 +76,7 @@ try{
 
 setLoading(true);
 
-await api.post(
+const res = await api.post(
 "/reports/students/import/new",
 fd,
 {
@@ -85,14 +86,15 @@ headers:{
 }
 );
 
-alert("Upload Successful");
+alert(res.data.message);
 
 setFile(null);
 fileInputRef.current.value = "";
 fetchReports();
-}catch(err){
+}catch (err) {
 console.log(err);
-}
+      notifyError(err);
+    }
 finally{
 setLoading(false);
 }

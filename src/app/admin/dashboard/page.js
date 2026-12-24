@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 
 /* ======================================================
@@ -43,6 +44,12 @@ export default function AdminPage() {
     });
 
   if (!d) return null;
+
+  const today = new Date().toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 
   const {
     students,
@@ -73,7 +80,7 @@ export default function AdminPage() {
 
   } catch (err) {
     console.error(err.response?.data);
-    alert("Failed to cancel class");
+    alert(apiError(err, "Failed to cancel class"));
   }
 };
 
@@ -316,8 +323,8 @@ export default function AdminPage() {
       {/* ================= TODAY + OVERALL FEES ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        {/* TODAY FEES */}
-        <Card title="Today's Fee Stats" right="03 Feb 2026">
+        {today_fee_stats && (
+        <Card title="Today's Fee Stats" right={today}>
           <div className="grid grid-cols-2 gap-4">
             <SoftMetric
               label="Today's Collection"
@@ -331,6 +338,7 @@ export default function AdminPage() {
             />
           </div>
         </Card>
+        )}
 
         {/* OVERALL FEES + GRAPH */}
         <div className="lg:col-span-2">
@@ -341,8 +349,8 @@ export default function AdminPage() {
       {/* ================= LEADS + BIRTHDAY ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-        {/* LEAD STATS */}
-        <Card title="Lead Stats" right="01 Feb 2026 to 03 Feb 2026">
+        {lead_stats && (
+        <Card title="Lead Stats">
           <div className="grid grid-cols-2 gap-4">
             <LeadRow label="Open" value={lead_stats.open} />
             <LeadRow label="In Progress" value={lead_stats.in_progress} />
@@ -350,9 +358,10 @@ export default function AdminPage() {
             <LeadRow label="Closed" value={lead_stats.closed} />
           </div>
         </Card>
+        )}
 
         {/* BIRTHDAY */}
-        <Card title="Student Birthday" right="03 Feb 2026">
+        <Card title="Student Birthday" right={today}>
           <table className="w-full text-sm">
             <thead className="bg-blue-50">
               <tr>

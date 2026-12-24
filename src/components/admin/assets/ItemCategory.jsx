@@ -6,6 +6,7 @@ import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import { FileSpreadsheet } from "lucide-react";
+import { apiError } from "@/lib/apiError";
 /* ---------------- FORMS ---------------- */
 const emptyCategoryForm = {
   name: "",
@@ -106,8 +107,8 @@ const [editingAssetId, setEditingAssetId] = useState(null);
 
       fetchCategoryTable();
       fetchCategoryDropdown(); // 🔥 refresh asset dropdown
-    } catch {
-      alert("Failed to save category");
+    } catch (err) {
+      alert(apiError(err, "Failed to save category"));
     }
   };
 
@@ -120,8 +121,8 @@ const [editingAssetId, setEditingAssetId] = useState(null);
       // 🔥 Refresh everywhere
       fetchCategoryTable();      // if you still keep table data
       fetchCategoryDropdown();   // refresh drawer + asset modal dropdown
-    } catch {
-      alert("Failed to delete category");
+    } catch (err) {
+      alert(apiError(err, "Failed to delete category"));
     }
   };
 
@@ -167,8 +168,8 @@ const [editingAssetId, setEditingAssetId] = useState(null);
       setEditingAssetId(null);
 
       fetchAssets(); // 🔥 refresh table
-    } catch {
-      alert("Failed to save asset");
+    } catch (err) {
+      alert(apiError(err, "Failed to save asset"));
     }
   };
 
@@ -178,8 +179,8 @@ const [editingAssetId, setEditingAssetId] = useState(null);
     try {
       await api.delete(`/assets/${id}`);
       fetchAssets(); // 🔥 refresh table
-    } catch {
-      alert("Failed to delete asset");
+    } catch (err) {
+      alert(apiError(err, "Failed to delete asset"));
     }
   };
 

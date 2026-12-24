@@ -8,12 +8,14 @@ import React, {
 } from "react";
 import { useSession } from "next-auth/react";
 import { api } from "@/utils/api";
+import { canAccess } from "@/lib/access";
 
 const AdminContext = createContext(null);
 
 export function AdminProvider({ children }) {
   const { data: session, status } = useSession();
 
+  const [me, setMe] = useState(null);
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -23,6 +25,7 @@ export function AdminProvider({ children }) {
 
     // if user is not authenticated
     if (!session?.accessToken) {
+      setMe(null);
       setDashboard(null);
       setLoading(false);
       return;
@@ -31,17 +34,19 @@ export function AdminProvider({ children }) {
     async function loadDashboard() {
       setLoading(true);
 
-      try {
-        // 🔥 Axios automatically adds Bearer token
-        const res = await api.get("/dashboard");
+      // 401 is handled globally in the api interceptor
+      await Promise.all([
+        api
+          .get("/me")
+          .then((res) => setMe(res.data.data))
+          .catch((error) => console.error("Profile load failed", error)),
+        api
+          .get("/dashboard")
+          .then((res) => setDashboard(res.data.data))
+          .catch((error) => console.error("Dashboard load failed", error)),
+      ]);
 
-        setDashboard(res.data.data);
-      } catch (error) {
-        // 401 is handled globally in api interceptor
-        console.error("Dashboard load failed", error);
-      } finally {
-        setLoading(false);
-      }
+      setLoading(false);
     }
 
     loadDashboard();
@@ -50,6 +55,9 @@ export function AdminProvider({ children }) {
   return (
     <AdminContext.Provider
       value={{
+        me,
+        setMe,
+        can: (path, write = false) => canAccess(me?.access, path, write),
         dashboard,
         loading,
       }}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import Modal from "@/components/ui/Modal";
 import { api } from "@/utils/api";
+import { fileUrl } from "@/lib/fileUrl";
 import {
   Folder,
   FileText,
@@ -66,7 +67,7 @@ export default function FileManager() {
 
   const deleteItem = async (item) => {
     if (!confirm("Delete this item?")) return;
-    await api.delete(`/admin/resources/${item.type}/${item.id}`);
+    await api.delete(`/admin/resources/${item.id}`);
     loadItems(currentFolder?.id || null);
   };
 
@@ -176,9 +177,9 @@ export default function FileManager() {
                   </div>
 
                   <div className="flex gap-3 items-center">
-                    {file.type === "link" && (
+                    {(file.url || file.file_path) && (
                       <a
-                        href={file.url}
+                        href={file.url || fileUrl(file.file_path)}
                         target="_blank"
                         className="text-blue-600 text-sm"
                       >

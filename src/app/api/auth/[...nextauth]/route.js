@@ -59,7 +59,11 @@ const authOptions = {
             "AUTH ERROR:",
             error?.response?.data || error.message
           );
-          return null;
+
+          // Shown on the login page: wrong password, blocked account, too many attempts…
+          throw new Error(
+            error?.response?.data?.message || "The server could not be reached. Please try again."
+          );
         }
       },
     }),

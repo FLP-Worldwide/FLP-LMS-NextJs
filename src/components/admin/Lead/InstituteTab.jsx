@@ -5,6 +5,7 @@ import { api } from "@/utils/api";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { SettingOutlined } from "@ant-design/icons";
+import { notifyError } from "@/lib/notifyError";
 
 export default function InstituteTab() {
   const [institutes, setInstitutes] = useState([]);
@@ -57,6 +58,7 @@ export default function InstituteTab() {
       setMoreOpen(false);
     } catch (error) {
       console.error("Bulk upload failed", error);
+      notifyError(error);
     }
   };
 
@@ -124,6 +126,7 @@ export default function InstituteTab() {
       fetchInstitutes();
     } catch (err) {
       console.error("Save institute failed", err);
+      notifyError(err);
     }
   };
 
@@ -142,6 +145,7 @@ export default function InstituteTab() {
       fetchInstitutes();
     } catch (err) {
       console.error("Delete institute failed", err);
+      notifyError(err);
     }
   };
 

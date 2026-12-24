@@ -3,6 +3,7 @@
 
 import AdminHeader from "@/components/admin/AdminHeader";
 import AdminSidebar from "@/components/admin/AdminSidebar";
+import PasswordNotice from "@/components/admin/PasswordNotice";
 import { AdminProvider } from "@/context/AdminContext";
 
 
@@ -21,6 +22,7 @@ export default function AdminLayout({ children }) {
       <div className="flex-1 flex flex-col min-h-screen overflow-hidden">
         <AdminHeader />
         <main className="flex-1 overflow-auto">
+          <PasswordNotice />
           <div className="max-w-full mx-auto">{children}</div>
         </main>
       </div>

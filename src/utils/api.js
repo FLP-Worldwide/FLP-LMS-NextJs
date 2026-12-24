@@ -3,10 +3,9 @@ import { getSession, signOut } from "next-auth/react";
 
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
-  timeout: 10000,
-  headers: {
-    "Content-Type": "application/json",
-  },
+  timeout: 30000,
+  // No fixed Content-Type: axios picks JSON or multipart from the data. With a fixed JSON type
+  // it would turn uploads into JSON and drop the file.
 });
 
 api.interceptors.request.use(

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/utils/api";
 import { SearchOutlined, DeleteOutlined } from "@ant-design/icons";
+import { notifyError } from "@/lib/notifyError";
 
 export default function ArchivedStudentsPage() {
 
@@ -75,9 +76,10 @@ await api.delete(`/reports/students/archive/${id}`);
 
 setStudents(prev => prev.filter(s=>s.id !== id));
 
-}catch(err){
+}catch (err) {
 console.error(err);
-}
+      notifyError(err);
+    }
 
 };
 
@@ -103,9 +105,10 @@ setStudents(prev => prev.filter(s=>!selected.includes(s.id)));
 
 setSelected([]);
 
-}catch(err){
+}catch (err) {
 console.error(err);
-}
+      notifyError(err);
+    }
 
 };
 

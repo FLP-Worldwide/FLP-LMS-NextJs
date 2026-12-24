@@ -3,6 +3,7 @@
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import React, { useRef, useState, useEffect } from "react";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 
 export default function LiveClassSettingsPage() {
@@ -154,7 +155,7 @@ const buildPayload = () => ({
     alert("Settings saved successfully");
   } catch (error) {
     console.error(error);
-    alert("Failed to save settings");
+    alert(apiError(error, "Failed to save settings"));
   }
 };
 

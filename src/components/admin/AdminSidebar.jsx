@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import {
   MenuFoldOutlined,
@@ -10,31 +10,24 @@ import {
   DoubleRightOutlined,
 } from "@ant-design/icons";
 import { usePathname } from "next/navigation";
-import { schoolNav, coachingNav, superAdminNav } from "./MenuConfig";
+import { useAdmin } from "@/context/AdminContext";
+import { visibleMenu } from "@/lib/access";
+import { instituteNav, superAdminNav } from "./MenuConfig";
+
+// "/admin/staff" is not a parent of "/admin/staff-x".
+const isUnder = (pathname, href) => pathname === href || pathname.startsWith(`${href}/`);
 
 export default function AdminSidebar() {
   const pathname = usePathname();
+  const { me } = useAdmin();
 
   const [collapsed, setCollapsed] = useState(false);
   const [openKeys, setOpenKeys] = useState([]);
-  const [mode, setMode] = useState("school"); // school | coaching | super
 
-  // 🔒 ERP MODE – READ ONLY (set at login)
-  useEffect(() => {
-    const storedMode = localStorage.getItem("erp_mode");
-
-    if (storedMode) {
-      setMode(storedMode);
-    }
-  }, []);
-
-  // Select nav based on locked mode
-  const nav =
-    mode === "school"
-      ? schoolNav
-      : mode === "coaching"
-      ? coachingNav
-      : superAdminNav;
+  const nav = useMemo(
+    () => visibleMenu(me?.role === "super_admin" ? superAdminNav : instituteNav, me),
+    [me]
+  );
 
   function toggle(key) {
     setOpenKeys((prev) =>
@@ -49,7 +42,7 @@ export default function AdminSidebar() {
       (item) =>
         item.children &&
         item.children.some((child) =>
-          pathname.startsWith(child.href)
+          isUnder(pathname, child.href)
         )
     );
 
@@ -76,7 +69,7 @@ export default function AdminSidebar() {
             <div>
               <div className="font-semibold">FLP ERP</div>
               <div className="text-xs text-gray-50 capitalize ">
-                {mode.replace("_", " ")} Admin
+                {me?.role?.replaceAll("_", " ")}
               </div>
             </div>
           )}
@@ -132,7 +125,7 @@ export default function AdminSidebar() {
                 {!collapsed && isOpen && (
                   <div className="ml-9 space-y-1">
                     {item.children.map((sub) => {
-                      const isActive = pathname.startsWith(sub.href);
+                      const isActive = isUnder(pathname, sub.href);
 
                       return (
                         <Link key={sub.key} href={sub.href}>
@@ -158,11 +151,11 @@ export default function AdminSidebar() {
         </nav>
 
         <div className="text-xs text-gray-400 pt-3">
-          v1.0 • {mode === "school"
-            ? "School ERP"
-            : mode === "coaching"
+          v1.0 • {me?.role === "super_admin"
+            ? "Platform"
+            : me?.institute?.type === "coaching"
             ? "Coaching ERP"
-            : "Super Admin ERP"}
+            : "School ERP"}
         </div>
       </div>
     </aside>

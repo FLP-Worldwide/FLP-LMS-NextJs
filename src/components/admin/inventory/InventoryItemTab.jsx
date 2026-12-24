@@ -6,6 +6,7 @@ import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import { FileExcelOutlined } from "@ant-design/icons";
+import { apiError } from "@/lib/apiError";
 
 
 export default function InventoryItemTab() {
@@ -71,7 +72,7 @@ export default function InventoryItemTab() {
       });
     } catch (err) {
       console.error(err);
-      alert("Something went wrong");
+      alert(apiError(err, "Something went wrong"));
     } finally {
       setLoading(false);
     }
@@ -101,7 +102,7 @@ export default function InventoryItemTab() {
       fetchAll();
     } catch (err) {
       console.error(err);
-      alert("Delete failed");
+      alert(apiError(err, "Delete failed"));
     }
   };
 
@@ -126,7 +127,7 @@ export default function InventoryItemTab() {
       window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Excel download failed", error);
-      alert("Failed to download Excel");
+      alert(apiError(error, "Failed to download Excel"));
     }
   };
 

@@ -6,6 +6,7 @@ import PrimaryButton from "@/components/ui/PrimaryButton";
 import SecondaryButton from "@/components/ui/SecodaryButton";
 import MultiSelectDropdown from "@/components/ui/MultiSelectDropdown";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 /* ================= CONSTANTS ================= */
 
@@ -96,7 +97,7 @@ export default function FineManagementTab() {
       setShowModal(false);
       fetchFines();
     } catch (e) {
-      alert("Failed to save fine");
+      alert(apiError(e, "Failed to save fine"));
     } finally {
       setLoading(false);
     }

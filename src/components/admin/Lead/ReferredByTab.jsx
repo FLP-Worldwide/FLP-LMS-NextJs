@@ -5,6 +5,7 @@ import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
+import { notifyError } from "@/lib/notifyError";
 
 export default function ReferredByTab() {
   const [members, setMembers] = useState([]);
@@ -75,6 +76,7 @@ export default function ReferredByTab() {
       fetchMembers();
     } catch (err) {
       console.error("Save referred by failed", err);
+      notifyError(err);
     }
   };
 
@@ -86,6 +88,7 @@ export default function ReferredByTab() {
       fetchMembers();
     } catch (err) {
       console.error("Delete referred by failed", err);
+      notifyError(err);
     }
   };
 

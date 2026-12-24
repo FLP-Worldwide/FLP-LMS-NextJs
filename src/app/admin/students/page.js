@@ -4,9 +4,11 @@
 import StudentsHeaderActions from "@/components/admin/StudentsHeaderActions";
 import React, { useEffect, useState } from "react";
 import { api } from "@/utils/api";
+import { avatar } from "@/lib/avatar";
 import { useRouter } from "next/navigation";
 import { Settings } from "lucide-react";
 import { Eye, Pencil, Trash2 } from "lucide-react";
+import { notifyError } from "@/lib/notifyError";
 
 function StatusPill({ status }) {
 
@@ -161,8 +163,7 @@ const applyAdvancedFilters = async () => {
       name: `${s.first_name} ${s.last_name ?? ""}`.trim(),
       role: "Student",
       photo:
-        s.details?.photo ||
-        `https://ui-avatars.com/api/?name=${s.first_name}+${s.last_name ?? ""}`,
+        avatar(s.details?.photo, s.first_name, s.last_name),
       mobile: s.phone || "-",
       class: s.classes?.name || "-",
       section: s.section || "-",
@@ -277,8 +278,7 @@ useEffect(() => {
         name: `${s.first_name} ${s.last_name ?? ""}`.trim(),
         role: "Student",
         photo:
-          s.details?.photo ||
-          `https://ui-avatars.com/api/?name=${s.first_name}+${s.last_name ?? ""}`,
+          avatar(s.details?.photo, s.first_name, s.last_name),
         mobile: s.phone || "-",
         class: s.classes?.name || "-",
         section: s.section || "-",
@@ -305,6 +305,7 @@ useEffect(() => {
       fetchStudents(); // refresh list
     } catch (e) {
       console.error("Delete failed", e);
+      notifyError(e);
     }
   };
 
@@ -327,8 +328,7 @@ useEffect(() => {
         name: `${s.first_name} ${s.last_name ?? ""}`.trim(),
         role: "Student",
         photo:
-          s.details?.photo ||
-          `https://ui-avatars.com/api/?name=${s.first_name}+${s.last_name ?? ""}`,
+          avatar(s.details?.photo, s.first_name, s.last_name),
         mobile: s.phone || "-",
         class: s.classes?.name || "-",
         section: s.section || "-",

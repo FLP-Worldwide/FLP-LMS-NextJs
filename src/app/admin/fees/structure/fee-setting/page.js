@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { apiError } from "@/lib/apiError";
 
 export default function FeesSettingsPage() {
 
@@ -193,10 +194,10 @@ value:form
 
 alert("Settings saved successfully")
 
-}catch(e){
+}catch (e) {
 
 console.error(e)
-alert("Save failed")
+alert(apiError(e, "Save failed"))
 
 }finally{
 

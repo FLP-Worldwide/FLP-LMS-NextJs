@@ -5,6 +5,7 @@ import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 const emptyForm = {
   title: "Mr.",
@@ -52,7 +53,7 @@ export default function PayeeTab() {
       setEditingId(null);
       fetchPayees();
     } catch (e) {
-      alert("Failed to save payee");
+      alert(apiError(e, "Failed to save payee"));
     }
   };
 

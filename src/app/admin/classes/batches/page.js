@@ -12,6 +12,7 @@ import SubMenu from "@/components/ui/SubMenu";
 import StandardTab from "@/components/admin/classes/StandardTab";
 import SubjectTab from "@/components/admin/classes/SubjectTab";
 import TopicsTab from "@/components/admin/classes/TopicsTab";
+import { apiError } from "@/lib/apiError";
 /* ================= PAGE ================= */
 
   const classMenus = [
@@ -125,7 +126,7 @@ export default function BatchPage() {
       setShowBatchModal(false);
       fetchCourses(activeClassId);
     } catch (err) {
-      alert("Failed to save batch");
+      alert(apiError(err, "Failed to save batch"));
     }
   };
 
@@ -206,7 +207,7 @@ export default function BatchPage() {
         setAcademicYears(res.data.data);
       }
     } catch (err) {
-      toast.error("Failed to load academic years");
+      alert(apiError(err, "Failed to load academic years"));
     }
   };
 
@@ -230,8 +231,8 @@ export default function BatchPage() {
       setCourseForm(emptyCourseForm);
       setEditingCourseId(null);
       fetchCourses(activeClassId);
-    } catch {
-      alert("Failed to save course");
+    } catch (err) {
+      alert(apiError(err, "Failed to save course"));
     }
   };
 
