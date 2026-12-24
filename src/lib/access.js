@@ -21,11 +21,11 @@ function matches(pattern, path) {
   return new RegExp(`^${source}(/.*)?$`).test(path);
 }
 
-/** Every login may open its own profile; the panel needs more than that. */
-export function hasPanelAccess(rules) {
-  return Object.keys(rules || {}).some(
-    (pattern) => !["me", "logout"].includes(pattern) && rules[pattern] !== ""
-  );
+/** Where to start. Some staff only have their own attendance and profile. */
+export function homePath(me) {
+  if (canAccess(me.access, "dashboard")) return "/admin";
+
+  return me.marks_attendance ? "/admin/my-attendance" : "/admin/profile";
 }
 
 /** Menu entries the user can open. Entries name the API path their page needs in `api`. */
@@ -34,7 +34,8 @@ export function visibleMenu(nav, me) {
 
   const shown = (item) =>
     (!item.api || canAccess(me.access, item.api, item.write)) &&
-    (!item.courseApp || me.course_app);
+    (!item.courseApp || me.course_app) &&
+    (!item.marksAttendance || me.marks_attendance);
 
   return nav
     .map((item) => (item.children ? { ...item, children: item.children.filter(shown) } : item))

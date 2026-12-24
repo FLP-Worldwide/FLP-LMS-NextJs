@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Layout, Card, Input, Button, message } from "antd";
 import { getSession, signIn, signOut } from "next-auth/react";
-import { hasPanelAccess } from "@/lib/access";
+import { homePath } from "@/lib/access";
 import { api } from "@/utils/api";
 import { useRouter } from "next/navigation";
 
@@ -41,13 +41,13 @@ export default function Home() {
       await getSession();
       const { data } = await api.get("/me");
 
-      if (!hasPanelAccess(data.data.access)) {
+      if (data.data.role === "student") {
         await signOut({ redirect: false });
         message.error("This account has no access to the panel.");
         return;
       }
 
-      router.replace("/admin");
+      router.replace(homePath(data.data));
     } catch {
       message.error("Login failed. Please try again.");
     } finally {

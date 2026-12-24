@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 import ExcelDownloadButton from "@/components/ui/ExcelDownloadButton";
 import ExcelDownloadButtonFunc from "@/components/ui/ExcelDownloadButtonFunc";
 
@@ -12,7 +13,6 @@ const ATTENDANCE = {
   LP: "Late Present",
   HP: "Half Day",
   L: "Leave",
-  S: "Sunday",
   H: "Holiday",
 };
 
@@ -66,8 +66,6 @@ const getMonthDays = (month) => {
 const todayKey = getLocalDateKey();
 
 
-const isSunday = (date) => date.getDay() === 0;
-
 const isToday = (date) =>
   getLocalDateKey(date) === todayKey;
 
@@ -88,6 +86,7 @@ const [toDate, setToDate] = useState(to);
 
   const [staffList, setStaffList] = useState([]);
   const [attendance, setAttendance] = useState({});
+  const [daysOff, setDaysOff] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const days = useMemo(() => getMonthDays(month), [month]);
@@ -104,7 +103,15 @@ const [toDate, setToDate] = useState(to);
       params = { month };
     }
 
-    const res = await api.get("/teacher-attendance", { params });
+    let res;
+    try {
+      res = await api.get("/teacher-attendance", { params });
+    } catch (error) {
+      alert(apiError(error));
+      setLoading(false);
+      return;
+    }
+    setDaysOff(res.data?.days_off || []);
 
     const staff = [];
     const map = {};
@@ -197,11 +204,12 @@ const [toDate, setToDate] = useState(to);
     return;
   }
 
-  await api.post("/teacher-attendance", {
-    records,
-  });
-
-  alert("Attendance updated");
+  try {
+    await api.post("/teacher-attendance", { records });
+    alert("Attendance updated");
+  } catch (error) {
+    alert(apiError(error));
+  }
 };
 
 
@@ -239,7 +247,7 @@ const [toDate, setToDate] = useState(to);
       {/* HEADER */}
       <div className="flex justify-between ">
         <div>
-        <h2 className="text-xl font-semibold">Teacher Attendance</h2>
+        <h2 className="text-xl font-semibold">Staff Attendance</h2>
         <p className="text-sm text-gray-500">
           Month: {month} • {filteredDays.length} days
         </p>
@@ -329,22 +337,15 @@ const [toDate, setToDate] = useState(to);
 
                     {filteredDays.map((d) => {
                         const dateKey = d.key;
-                        const sunday = isSunday(d.fullDate);
-                        // const today = isToday(d.fullDate);
-                        const future = isFuture(d.fullDate);
-
-                        const disabled = sunday || future;
-
-                        const value = sunday
-                          ? "S"
-                          : attendance?.[staff.id]?.[dateKey] || "-";
+                        const dayOff = daysOff.includes(dateKey);
+                        const disabled = isFuture(d.fullDate);
+                        const value = attendance?.[staff.id]?.[dateKey] || "-";
 
                         return (
                           <td
                             key={dateKey}
                             className={`px-2 py-2 text-center transition
-                              ${sunday ? "bg-gray-100" : ""}
-                              ${ !sunday ? "bg-gray-100" : ""}
+                              ${dayOff ? "bg-gray-200" : "bg-gray-100"}
                             `}
                           >
                             <select
@@ -357,7 +358,7 @@ const [toDate, setToDate] = useState(to);
                                 updateAttendance(staff.id, dateKey, e.target.value)
                               }
                             >
-                              <option value="-">-</option>
+                              <option value="-">{dayOff ? "Off" : "-"}</option>
                               {Object.keys(ATTENDANCE).map((k) => (
                                 <option key={k} value={k}>
                                   {k}
@@ -382,7 +383,7 @@ const [toDate, setToDate] = useState(to);
 
       {/* LEGEND */}
       <div className="flex justify-between gap-6 text-sm text-gray-600">
-        <div>
+        <div className="flex flex-wrap gap-x-4">
           {Object.entries(ATTENDANCE).map(([k, v]) => (
             <span key={k}>
               <b>{k}</b> = {v}

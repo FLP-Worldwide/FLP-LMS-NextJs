@@ -9,7 +9,7 @@ import { Clock, CalendarDays } from "lucide-react";
 ====================================================== */
 
 export default function HomePage() {
-  const { dashboard } = useAdmin();// assuming admin name here
+  const { me } = useAdmin();
 
   const [time, setTime] = useState(null);
   const [mounted, setMounted] = useState(false);
@@ -83,7 +83,7 @@ export default function HomePage() {
 
           {/* GREETING */}
           <h1 className="text-3xl font-semibold text-blue-600">
-            {greeting}, {dashboard?.user?.name || "Admin User"}
+            {greeting}, {me?.name}
           </h1>
 
           {/* TIME */}

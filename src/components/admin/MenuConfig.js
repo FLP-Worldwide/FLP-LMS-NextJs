@@ -3,12 +3,14 @@ import {
   BarChartOutlined,
   BookOutlined,
   CalendarOutlined,
+  CheckCircleOutlined,
   DashboardOutlined,
   DollarOutlined,
   FileDoneOutlined,
   HomeOutlined,
   MobileOutlined,
   ReadOutlined,
+  SettingOutlined,
   TeamOutlined,
   UserOutlined,
   VideoCameraOutlined,
@@ -18,6 +20,7 @@ import {
  * `api`   = the API path the page needs; the entry is hidden when the user may not read it
  *           (with `write: true`: may not change it). See src/lib/access.js.
  * `courseApp` = only for institutes connected to an external course app.
+ * `marksAttendance` = only for staff who mark their own attendance.
  */
 
 export const superAdminNav = [
@@ -28,8 +31,9 @@ export const superAdminNav = [
 
 /* Schools and coachings have the same pages. */
 export const instituteNav = [
-  { key: "home", label: "Home", href: "/admin", icon: <HomeOutlined /> },
-  { key: "dashboard", label: "Dashboard", href: "/admin/dashboard", icon: <DashboardOutlined /> },
+  { key: "home", label: "Home", href: "/admin", api: "dashboard", icon: <HomeOutlined /> },
+  { key: "dashboard", label: "Dashboard", href: "/admin/dashboard", api: "dashboard", icon: <DashboardOutlined /> },
+  { key: "my-attendance", label: "My Attendance", href: "/admin/my-attendance", marksAttendance: true, icon: <CheckCircleOutlined /> },
 
   {
     key: "leads",
@@ -70,12 +74,13 @@ export const instituteNav = [
 
   {
     key: "staff",
-    label: "Teachers",
+    label: "Staff",
     icon: <TeamOutlined />,
     children: [
-      // { key: "role-manage", label: "Roles Management", href: "/admin/staff/role-manage" },
-      { key: "staff-list", label: "Manage", href: "/admin/staff", api: "staff" },
-      // { key: "attendance", label: "Staff Attendance", href: "/admin/staff/attendance" },
+      { key: "staff-list", label: "Teachers & Staff", href: "/admin/staff", api: "staff" },
+      { key: "role-manage", label: "Roles", href: "/admin/users/role-manage", api: "settings/roles", write: true },
+      { key: "check-ins", label: "Check-ins", href: "/admin/staff/check-ins", api: "staff-check-ins" },
+      { key: "attendance-mark", label: "Attendance", href: "/admin/users/attendance", api: "teacher-attendance" },
     ],
   },
 
@@ -126,17 +131,6 @@ export const instituteNav = [
     children: [
       { key: "setup", label: "Settings", href: "/admin/live-class/setting", api: "live-class/settings" },
       { key: "zoom", label: "Zoom", href: "/admin/live-class/zoom", api: "live-class/zoom-classes" },
-    ],
-  },
-
-  {
-    key: "users",
-    label: "Users",
-    icon: <TeamOutlined />,
-    children: [
-      { key: "manage", label: "Manage", href: "/admin/users/role-manage", api: "settings/roles", write: true },
-      { key: "user-manage", label: "Users", href: "/admin/users/user", api: "staff" },
-      { key: "attendance-mark", label: "Attendance", href: "/admin/users/attendance", api: "teacher-attendance" },
     ],
   },
 
@@ -212,4 +206,14 @@ export const instituteNav = [
 
 
   { key: "reports", label: "Reports", href: "/admin/reports", api: "reports", icon: <BarChartOutlined /> }, // ✅ UPDATED
+
+  {
+    key: "settings",
+    label: "Settings",
+    icon: <SettingOutlined />,
+    children: [
+      { key: "messages", label: "Email & WhatsApp", href: "/admin/settings/messages", api: "message-channels" },
+      { key: "staff-attendance", label: "Staff Attendance", href: "/admin/settings/attendance", api: "attendance-settings" },
+    ],
+  },
 ];

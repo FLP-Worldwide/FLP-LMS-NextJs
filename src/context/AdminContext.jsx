@@ -35,16 +35,17 @@ export function AdminProvider({ children }) {
       setLoading(true);
 
       // 401 is handled globally in the api interceptor
-      await Promise.all([
-        api
-          .get("/me")
-          .then((res) => setMe(res.data.data))
-          .catch((error) => console.error("Profile load failed", error)),
-        api
-          .get("/dashboard")
-          .then((res) => setDashboard(res.data.data))
-          .catch((error) => console.error("Dashboard load failed", error)),
-      ]);
+      try {
+        const profile = (await api.get("/me")).data.data;
+        setMe(profile);
+
+        // Some staff only have their own attendance and profile.
+        if (canAccess(profile.access, "dashboard")) {
+          setDashboard((await api.get("/dashboard")).data.data);
+        }
+      } catch (error) {
+        console.error("Profile load failed", error);
+      }
 
       setLoading(false);
     }
