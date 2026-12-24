@@ -15,6 +15,8 @@ import CreateAssignmentModal from "@/components/admin/assignment/CreateAssignmen
 import DraftAssignmentsTab from "@/components/admin/assignment/DraftAssignmentsTab";
 import PublishedAssignmentsTab from "@/components/admin/assignment/PublishedAssignmentsTab";
 import PastAssignmentsTab from "@/components/admin/assignment/PastAssignmentsTab";
+import { apiError } from "@/lib/apiError";
+import { notifyError } from "@/lib/notifyError";
 
 /* =====================================================
    CLASSES → OVERVIEW PAGE
@@ -91,7 +93,7 @@ export default function Page() {
 
     } catch (err) {
       console.error(err.response?.data || err);
-      alert("Failed to update batch");
+      alert(apiError(err, "Failed to update batch"));
     }
   };
 
@@ -268,7 +270,7 @@ useEffect(() => {
         fetchAnnouncements();
       } catch (err) {
         console.error(err.response?.data);
-        alert("Failed to save announcement");
+        alert(apiError(err, "Failed to save announcement"));
       }
     };
 
@@ -284,6 +286,7 @@ useEffect(() => {
       fetchAnnouncements();
     } catch (err) {
       console.error(err);
+      notifyError(err);
     }
   };
 
@@ -317,7 +320,7 @@ const assignStudentToBatch = async (studentId) => {
     fetchBatchStudents(); // refresh student list
   } catch (err) {
     console.error(err);
-    alert("Failed to assign student");
+    alert(apiError(err, "Failed to assign student"));
   } finally {
     setAssignLoading(false);
   }
@@ -412,7 +415,7 @@ const upcomingExams = React.useMemo(() => {
       fetchBatchStudents(); // refresh
     } catch (err) {
       console.error(err);
-      alert("Failed to update date");
+      alert(apiError(err, "Failed to update date"));
     }
   };
 
@@ -563,7 +566,7 @@ const upcomingExams = React.useMemo(() => {
                   Student Birthday’s
                 </h3>
                 <span className="text-sm text-gray-500">
-                  05/02/2026
+                  {new Date().toLocaleDateString("en-IN")}
                 </span>
               </div>
 

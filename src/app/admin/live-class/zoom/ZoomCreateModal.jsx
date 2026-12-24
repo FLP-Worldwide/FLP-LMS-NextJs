@@ -5,6 +5,7 @@ import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import MultiSelectDropdown from "@/components/ui/MultiSelectDropdown";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function ZoomCreateModal({ onClose, editData }) {
 
@@ -213,7 +214,7 @@ useEffect(() => {
     onClose();
   } catch (err) {
     console.error("Failed to create Zoom class", err);
-    alert("Failed to create Zoom class");
+    alert(apiError(err, "Failed to create Zoom class"));
   }
 };
 

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function TransportRoutePage() {
   const [routes, setRoutes] = useState([]);
@@ -85,7 +86,7 @@ export default function TransportRoutePage() {
       resetForm();
       fetchRoutes();
     } catch (e) {
-      alert("Failed to save route");
+      alert(apiError(e, "Failed to save route"));
     }
   };
 
@@ -95,8 +96,8 @@ export default function TransportRoutePage() {
     try {
       await api.delete(`/transport/routes/${id}`);
       fetchRoutes();
-    } catch {
-      alert("Failed to delete route");
+    } catch (err) {
+      alert(apiError(err, "Failed to delete route"));
     }
   };
 

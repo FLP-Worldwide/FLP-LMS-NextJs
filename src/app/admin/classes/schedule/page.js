@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { apiError } from "@/lib/apiError";
 
 const isToday = (dateString) => {
   const today = new Date();
@@ -65,7 +66,7 @@ export default function SchedulePage() {
 
       setScheduledClasses(res.data?.data || []);
     } catch (err) {
-      toast.error("Failed to load scheduled classes");
+      toast.error(apiError(err, "Failed to load scheduled classes"));
     }
   };
 
@@ -103,7 +104,7 @@ export default function SchedulePage() {
 
     } catch (err) {
       console.error(err.response?.data);
-      toast.error("Failed to cancel class");
+      toast.error(apiError(err, "Failed to cancel class"));
     }
   };
 
@@ -133,7 +134,7 @@ export default function SchedulePage() {
 
     } catch (err) {
       console.error(err.response?.data);
-      toast.error("Failed to reschedule class");
+      toast.error(apiError(err, "Failed to reschedule class"));
     }
   };
 
@@ -153,7 +154,7 @@ export default function SchedulePage() {
 
     } catch (err) {
       console.error(err.response?.data);
-      toast.error("Failed to delete routine");
+      toast.error(apiError(err, "Failed to delete routine"));
     }
   };
   

@@ -49,10 +49,9 @@ export default function StaffPage() {
 
   /* ================= DELETE ================= */
   const handleDelete = async (id) => {
-    if (!confirm("Delete staff member?" + id)) return;
+    if (!confirm("Delete this staff member?")) return;
     await api.delete(`/staff/${id}`);
-    fetchStaff();
-    setStaff(prev => prev.filter(s => s.id !== id));
+    fetchStaff(role);
   };
 
   return (
@@ -132,9 +131,14 @@ export default function StaffPage() {
                   </td>
                   <td className="px-4 py-2">{s.phone}</td>
                   <td className="px-4 py-2">
-                    <span className="text-xs">username - {s.credentials?.username}</span>
-                    <br />
-                    <span className="text-xs">password - {s.credentials?.password}</span>
+                    {s.credentials ? (
+                      <div className="text-xs">
+                        <div>username - {s.credentials.username}</div>
+                        <div>password - {s.credentials.password || "changed by user"}</div>
+                      </div>
+                    ) : (
+                      "—"
+                    )}
                   </td>
                   <td className="px-4 py-2">{s.last_login}</td>
                   <td className="px-4 py-2 text-right">

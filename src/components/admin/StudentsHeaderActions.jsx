@@ -5,6 +5,7 @@ import { SettingOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 import PrimaryButton from "../ui/PrimaryButton";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function StudentsHeaderActions() {
 
@@ -20,19 +21,12 @@ export default function StudentsHeaderActions() {
     
     { name: "Export Student", type: "export" },
 
-    { name: "Registered Student", path: "/admin/students/register-students" },
-
     { name: "Archive Student", path: "/admin/students/archive-students" },
 
     { name: "Archived Status Report", path: "/admin/students/archive-report" },
 
-    { name: "Inactive Student Report", path: "/admin/students/inactive-student-report" },
-
-    { name: "Additional Form Field", path: "/admin/students/additional-students-info" },
-    
-    { name: "Sibling Mapping", path: "/admin/students/sibling-mapping" },
-    
-    { name: "Export Student Profile Photos", path: "/admin/students/export-photos" },
+    // Not in the menu until they are built: register-students, inactive-student-report,
+    // additional-students-info, sibling-mapping, export-photos.
   ];
 
   const exportStudents = async () => {
@@ -54,7 +48,7 @@ export default function StudentsHeaderActions() {
       window.URL.revokeObjectURL(url);
     } catch (err) {
       console.error(err);
-      alert("Export failed");
+      alert(apiError(err, "Export failed"));
     }
   };
 

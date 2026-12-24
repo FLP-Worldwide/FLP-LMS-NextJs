@@ -7,6 +7,7 @@ import { EditOutlined, EyeOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import { useRouter } from "next/navigation";
 import { FileExcelOutlined } from "@ant-design/icons";
+import { apiError } from "@/lib/apiError";
 
 export default function ManageSalaryPage() {
   const router = useRouter();
@@ -33,7 +34,7 @@ export default function ManageSalaryPage() {
       window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Manage salary export failed", error);
-      alert("Failed to download Excel");
+      alert(apiError(error, "Failed to download Excel"));
     }
   };
 
@@ -118,7 +119,7 @@ export default function ManageSalaryPage() {
     fetchUsers(role);
   } catch (e) {
     console.error(e);
-    alert("Failed to assign salary template");
+    alert(apiError(e, "Failed to assign salary template"));
   }
 };
 

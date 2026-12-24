@@ -5,6 +5,7 @@ import Modal from "@/components/ui/Modal";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { notifyError } from "@/lib/notifyError";
 
 export default function CustomFieldTab() {
   const [reasons, setReasons] = useState([]);
@@ -135,7 +136,8 @@ const saveReason = async () => {
     fetchReasons();
   } catch (err) {
     console.error("Save custom field failed", err);
-  }
+      notifyError(err);
+    }
 };
 
 
@@ -147,6 +149,7 @@ const saveReason = async () => {
       fetchReasons();
     } catch (err) {
       console.error("Delete custom field failed", err);
+      notifyError(err);
     }
   };
 

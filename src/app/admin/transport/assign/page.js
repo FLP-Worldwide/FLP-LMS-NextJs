@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "@/utils/api";
 import { SECTIONS } from "@/constants/sections";
+import { apiError } from "@/lib/apiError";
 
 /* ---------------- PAGE ---------------- */
 export default function AssignStudentsPage() {
@@ -98,7 +99,7 @@ const fetchClasses = async () => {
       fetchAssignments();
       fetchStudents();
     } catch (e) {
-      alert("Failed to assign student");
+      alert(apiError(e, "Failed to assign student"));
     }
   };
 
@@ -113,7 +114,7 @@ const fetchClasses = async () => {
       fetchAssignments();
       fetchStudents();
     } catch (e) {
-      alert("Failed to unassign student");
+      alert(apiError(e, "Failed to unassign student"));
     }
   };
 

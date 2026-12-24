@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { Users, Clock, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/ui/ToastProvider";
+import { apiError } from "@/lib/apiError";
 function formatTime(dateString) {
   if (!dateString) return "—";
 
@@ -40,7 +41,7 @@ export default function Page() {
       setRoutine(data);
       setStudents(data?.students || []);
     } catch (err) {
-      toast.error("Failed to load attendance");
+      toast.error(apiError(err, "Failed to load attendance"));
     } finally {
       setLoading(false);
     }

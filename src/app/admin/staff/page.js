@@ -5,6 +5,7 @@ import Link from "next/link";
 import { EyeOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import { EditOutlined } from "@ant-design/icons";
+import { apiError } from "@/lib/apiError";
 
 export default function StaffPage() {
   const [staff, setStaff] = useState([]);
@@ -47,10 +48,9 @@ export default function StaffPage() {
 
   /* ================= DELETE ================= */
   const handleDelete = async (id) => {
-    if (!confirm("Delete staff member?" + id)) return;
+    if (!confirm("Delete this staff member?")) return;
     await api.delete(`/staff/${id}`);
-    fetchStaff();
-    setStaff(prev => prev.filter(s => s.id !== id));
+    fetchStaff(role);
   };
 
 
@@ -71,7 +71,7 @@ export default function StaffPage() {
       link.remove();
     } catch (err) {
       console.error(err);
-      alert("Failed to download template");
+      alert(apiError(err, "Failed to download template"));
     }
   };
 
@@ -80,17 +80,17 @@ export default function StaffPage() {
     formData.append("file", file);
 
     try {
-      await api.post("/reports/teachers/bulk-upload", formData, {
+      const res = await api.post("/reports/teachers/bulk-upload", formData, {
         headers: {
           "Content-Type": "multipart/form-data",
         },
       });
 
-      alert("Teachers uploaded successfully");
+      alert([res.data.message, ...(res.data.data?.skipped || []).map((row) => (typeof row === "string" ? row : Object.values(row).join(": ")))].join("\n"));
       fetchStaff(role);
     } catch (err) {
       console.error(err);
-      alert("Bulk upload failed");
+      alert(apiError(err, "Bulk upload failed"));
     }
   };
 

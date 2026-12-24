@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { api } from "@/utils/api";
 import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { apiError } from "@/lib/apiError";
 
 export default function TopicsTab() {
   const [classes, setClasses] = useState([]);
@@ -115,7 +116,7 @@ export default function TopicsTab() {
       document.body.appendChild(link);
       link.click();
     } catch (err) {
-      alert("Failed to download template");
+      alert(apiError(err, "Failed to download template"));
     }
   };
 
@@ -140,7 +141,7 @@ export default function TopicsTab() {
       setBulkFile(null);
       fetchTopics();
     } catch (err) {
-      alert("Bulk upload failed");
+      alert(apiError(err, "Bulk upload failed"));
     }
   };
   /* ================= UI ================= */

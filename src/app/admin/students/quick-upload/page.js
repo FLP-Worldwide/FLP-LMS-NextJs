@@ -4,6 +4,7 @@ import { useState } from "react";
 import { UploadOutlined, DownloadOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { notifyError } from "@/lib/notifyError";
 
 export default function QuickUploadStudentPage() {
 
@@ -16,7 +17,6 @@ const downloadQuickTemplate = async () => {
         fields: selectedFields
     };
 
-    console.log("FINAL PAYLOAD →", payload);
 
     try {
 
@@ -42,6 +42,7 @@ const downloadQuickTemplate = async () => {
 
     } catch (err) {
         console.error(err);
+      notifyError(err);
     }
 
     };
@@ -118,12 +119,13 @@ const downloadQuickTemplate = async () => {
 
     try {
 
-      await api.post("/reports/students/quick-import", formData);
+      const res = await api.post("/reports/students/quick-import", formData);
 
-      alert("Students Uploaded Successfully");
+      alert(res.data.message);
 
     } catch (err) {
       console.error(err);
+      notifyError(err);
     }
   };
 

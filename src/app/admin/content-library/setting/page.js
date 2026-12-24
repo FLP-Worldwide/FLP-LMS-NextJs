@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function Page() {
   const [loading, setLoading] = useState(false);
@@ -74,7 +75,7 @@ const save = async () => {
     alert("Settings saved successfully");
   } catch (err) {
     console.error(err);
-    alert("Failed to save");
+    alert(apiError(err, "Failed to save"));
   } finally {
     setLoading(false);
   }

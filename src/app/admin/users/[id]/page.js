@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { api } from "@/utils/api";
 import { useParams } from "next/navigation";
+import { notifyError } from "@/lib/notifyError";
 /* ================= CONSTANT ================= */
 const ATTENDANCE_STYLE = {
   P: "bg-green-100 text-green-700",
@@ -138,6 +139,7 @@ export default function ViewTeacherDetailPage() {
       setSelectedDate(null);
     } catch (err) {
       console.error("Update failed", err);
+      notifyError(err);
     } finally {
       setUpdating(false);
     }

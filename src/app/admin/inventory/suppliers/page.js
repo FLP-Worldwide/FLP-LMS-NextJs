@@ -6,6 +6,7 @@ import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import { FileExcelOutlined } from "@ant-design/icons";
+import { apiError } from "@/lib/apiError";
 
 export default function SupplierPage() {
   /* ================= STATE ================= */
@@ -41,7 +42,7 @@ const handleDownloadExcel = async () => {
     window.URL.revokeObjectURL(url);
   } catch (error) {
     console.error("Supplier export failed", error);
-    alert("Failed to download Excel");
+    alert(apiError(error, "Failed to download Excel"));
   }
 };
 

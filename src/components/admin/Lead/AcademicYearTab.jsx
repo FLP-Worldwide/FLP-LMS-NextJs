@@ -6,6 +6,7 @@ import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { useToast } from "@/components/ui/ToastProvider";
+import { notifyError } from "@/lib/notifyError";
 
 export default function AcademicYearTab() {
   const toast = useToast();
@@ -108,6 +109,7 @@ export default function AcademicYearTab() {
       fetchYears();
     } catch (err) {
       console.error("Delete academic year failed", err);
+      notifyError(err);
     }
   };
 

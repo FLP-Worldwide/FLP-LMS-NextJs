@@ -5,6 +5,7 @@ import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { apiError } from "@/lib/apiError";
 export default function ExamGradesPage() {
   const [grades, setGrades] = useState([]);
   const [gradeName, setGradeName] = useState("");
@@ -36,7 +37,7 @@ export default function ExamGradesPage() {
       setDescription("");
       fetchGrades();
     } catch (e) {
-      alert("Failed to add grade");
+      alert(apiError(e, "Failed to add grade"));
     } finally {
       setLoading(false);
     }

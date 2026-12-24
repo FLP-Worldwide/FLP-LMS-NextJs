@@ -6,6 +6,7 @@ import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import ExcelDownloadButton from "@/components/ui/ExcelDownloadButton";
+import { apiError } from "@/lib/apiError";
 
 /* ---------------- FORM ---------------- */
 const emptyForm = {
@@ -93,8 +94,8 @@ export default function AssetAssignmentPage() {
       setForm(emptyForm);
       setEditingId(null);
       fetchAssignments();
-    } catch {
-      alert("Failed to save assignment");
+    } catch (err) {
+      alert(apiError(err, "Failed to save assignment"));
     }
   };
 

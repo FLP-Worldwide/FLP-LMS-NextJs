@@ -13,6 +13,7 @@ import {
   ClipboardList,
   Plus,
 } from "lucide-react";
+import { apiError } from "@/lib/apiError";
 
 const TYPES = [
   { key: "Vimeo", label: "Vimeo", icon: <FileText /> },
@@ -70,7 +71,7 @@ export default function UploadFilesModal({ onClose, parentId = null }) {
       onClose();
     } catch (err) {
       console.error(err);
-      alert("Upload failed");
+      alert(apiError(err, "Upload failed"));
     } finally {
       setLoading(false);
     }

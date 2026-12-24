@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { apiError } from "@/lib/apiError";
 import { api } from "@/utils/api"; // ✅ IMPORTANT (your axios)
 
 export default function StandardTab() {
@@ -63,7 +64,7 @@ export default function StandardTab() {
       fetchClasses();
     } catch (err) {
       console.error(err);
-      alert("Failed to save class");
+      alert(apiError(err, "Failed to save class"));
     }
   };
 
@@ -75,7 +76,7 @@ export default function StandardTab() {
       fetchClasses();
     } catch (err) {
       console.error(err);
-      alert("Failed to delete class");
+      alert(apiError(err, "Failed to delete class"));
     }
   };
 

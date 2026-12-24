@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import Modal from "@/components/ui/Modal";
+import { apiError } from "@/lib/apiError";
 
 export default function IncomePage() {
 
@@ -110,7 +111,7 @@ export default function IncomePage() {
           fetchInitial();
     
         } catch (e) {
-          alert("Failed to save category");
+          alert(apiError(e, "Failed to save category"));
         }
       };
     

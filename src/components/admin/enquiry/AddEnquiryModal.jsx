@@ -13,6 +13,7 @@ import {
   BLOOD_GROUPS,PARENT_PROFESSIONS
 } from "@/constants/studentMeta";
 import SecondaryButton from "@/components/ui/SecodaryButton";
+import { apiError } from "@/lib/apiError";
 
 function getDaysAgo(date) {
   if (!date) return "—";
@@ -150,7 +151,7 @@ const saveSource = async () => {
     setSourceForm({ name: "", description: "" });
   } catch (e) {
     console.error(e);
-    alert("Failed to add source");
+    alert(apiError(e, "Failed to add source"));
   } finally {
     setSavingSource(false);
   }
@@ -217,7 +218,7 @@ const saveSource = async () => {
       window.location.reload();
     } catch (e) {
       console.error(e);
-      alert("Failed to save enquiry");
+      alert(apiError(e, "Failed to save enquiry"));
     } finally {
       setLoading(false);
     }

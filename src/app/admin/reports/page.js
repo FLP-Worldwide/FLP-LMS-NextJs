@@ -2,6 +2,7 @@
 
 import React from "react";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function ReportsPage() {
   const generateReport = async (key) => {
@@ -22,7 +23,7 @@ export default function ReportsPage() {
       link.remove();
     } catch (e) {
       console.error(e);
-      alert("Failed to generate report");
+      alert(apiError(e, "Failed to generate report"));
     }
   };
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "@/utils/api";
 import MultiSelectDropdown from "@/components/ui/MultiSelectDropdown";
+import { apiError } from "@/lib/apiError";
 
 export default function CreateStaffPage() {
   const [classes, setClasses] = useState([]);
@@ -120,7 +121,7 @@ const [roles, setRoles] = useState([]);
       alert("Teacher saved successfully");
     } catch (err) {
       console.error(err);
-      alert("Failed to save teacher");
+      alert(apiError(err, "Failed to save teacher"));
     }
   };
 

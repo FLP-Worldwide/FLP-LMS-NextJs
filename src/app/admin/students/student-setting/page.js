@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "@/utils/api";
 import { useRouter } from "next/navigation";
+import { notifyError } from "@/lib/notifyError";
 
 export default function Page() {
 const router = useRouter();
@@ -54,8 +55,9 @@ const router = useRouter();
 
       setSettings(updated);
 
-    }catch(err){
+    }catch (err) {
       console.log(err);
+      notifyError(err);
     }
     finally{
       setLoading(false);

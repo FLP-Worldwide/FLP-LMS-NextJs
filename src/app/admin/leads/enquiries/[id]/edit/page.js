@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { apiError } from "@/lib/apiError";
 
 /* ================= FIELD ================= */
 const Field = ({ label, children }) => (
@@ -214,7 +215,7 @@ const handleUpdate = async () => {
     router.push(`/admin/leads/enquiries/${id}/view`);
   } catch (e) {
     console.error(e);
-    alert("Failed to update enquiry");
+    alert(apiError(e, "Failed to update enquiry"));
   }
 };
 

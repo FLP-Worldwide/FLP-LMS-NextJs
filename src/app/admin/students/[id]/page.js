@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { api } from "@/utils/api";
+import { fileUrl } from "@/lib/fileUrl";
 import { useRouter } from "next/navigation";
 import { SECTIONS } from "@/constants/sections";
 import { BLOOD_GROUPS } from "@/constants/studentMeta";
@@ -558,7 +559,6 @@ export default function StudentViewPage() {
 
 
 function DocumentItem({ label, file }) {
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace("/api", "") || "";
 
   return (
     <div className="border border-gray-200 rounded-lg p-3 bg-gray-50">
@@ -568,7 +568,7 @@ function DocumentItem({ label, file }) {
 
       {file ? (
         <a
-          href={`${baseUrl}/storage/${file}`}
+          href={fileUrl(file)}
           target="_blank"
           rel="noopener noreferrer"
           className="text-blue-600 text-sm underline break-all"

@@ -6,6 +6,7 @@ import { api } from "@/utils/api";
 
 import { SECTIONS } from "@/constants/sections";
 import { BLOOD_GROUPS } from "@/constants/studentMeta";
+import { apiError } from "@/lib/apiError";
 
 export default function EditStudentPage() {
   const { id } = useParams();
@@ -112,7 +113,7 @@ export default function EditStudentPage() {
 
     } catch (e) {
       console.error("Update failed", e);
-      alert("Something went wrong ❌");
+      alert(apiError(e, "Something went wrong ❌"));
     }
   };
 

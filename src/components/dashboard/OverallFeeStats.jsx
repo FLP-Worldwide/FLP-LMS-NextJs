@@ -17,14 +17,15 @@ const MODE_COLORS = {
 ====================================================== */
 
 export default function OverallFeeStats({ data }) {
-  const fee = data?.overall_fee_stats || {};
+  // Only sent to users who may see fees.
+  if (!data?.overall_fee_stats) return null;
+
+  const fee = data.overall_fee_stats;
   const modes = data?.payment_modes || {};
 
   const total =
     Number(fee.collected || 0) +
-    Number(fee.past_dues || 0) +
-    Number(fee.future_dues || 0) +
-    Number(fee.bad_debt || 0);
+    Number(fee.total_dues || 0);
 
   const percent = (v) =>
     total ? ((Number(v) / total) * 100).toFixed(2) : 0;
@@ -51,17 +52,12 @@ export default function OverallFeeStats({ data }) {
       <div className="rounded-2xl p-5 border border-gray-200 bg-white">
           <h3 className="font-semibold">Fee Breakdown</h3>
         <div className="mb-1 flex justify-between items-center">
-          <span className="text-xs text-gray-500">
-            Academic Year : 2025-26
-          </span>
         </div>
 
         {/* PROGRESS BAR */}
         <div className="flex h-2 rounded-full overflow-hidden mb-2">
           <Bar color="bg-emerald-400" value={percent(fee.collected)} />
-          <Bar color="bg-red-400" value={percent(fee.past_dues)} />
-          <Bar color="bg-orange-400" value={percent(fee.future_dues)} />
-          <Bar color="bg-gray-400" value={percent(fee.bad_debt)} />
+          <Bar color="bg-red-400" value={percent(fee.total_dues)} />
         </div>
 
         <Legend
@@ -72,26 +68,10 @@ export default function OverallFeeStats({ data }) {
         />
         <Legend
           color="bg-red-400"
-          label="Past Dues"
-          percent={percent(fee.past_dues)}
-          amount={fee.past_dues}
+          label="Dues"
+          percent={percent(fee.total_dues)}
+          amount={fee.total_dues}
         />
-        <Legend
-          color="bg-orange-400"
-          label="Future Dues"
-          percent={percent(fee.future_dues)}
-          amount={fee.future_dues}
-        />
-        <Legend
-          color="bg-gray-400"
-          label="Bad Debt"
-          percent={percent(fee.bad_debt)}
-          amount={fee.bad_debt}
-        />
-
-        <div className="text-xs text-gray-400 mt-3">
-          * Today’s dues included in future dues
-        </div>
       </div>
 
       {/* ================= RIGHT CARD ================= */}
@@ -113,7 +93,7 @@ export default function OverallFeeStats({ data }) {
 function ModeBars({ data }) {
   const entries = Object.entries(data || {}).map(
     ([key, value]) => ({
-      label: key.replace("_", " "),
+      label: key.replaceAll("_", " "),
       value: Number(value),
       color: MODE_COLORS[key] || MODE_COLORS.OTHERS,
     })

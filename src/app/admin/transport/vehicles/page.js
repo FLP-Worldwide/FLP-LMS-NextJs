@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 /* ---------------- STATUS PILL ---------------- */
 function StatusPill({ status }) {
@@ -96,8 +97,8 @@ export default function VehiclesPage() {
         bus_route_id: "",
       });
       fetchVehicles();
-    } catch {
-      alert("Failed to create vehicle");
+    } catch (err) {
+      alert(apiError(err, "Failed to create vehicle"));
     }
   };
 
@@ -112,8 +113,8 @@ export default function VehiclesPage() {
       );
       setAssignVehicle(null);
       fetchVehicles();
-    } catch {
-      alert("Failed to assign route");
+    } catch (err) {
+      alert(apiError(err, "Failed to assign route"));
     }
   };
 

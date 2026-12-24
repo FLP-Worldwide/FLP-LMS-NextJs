@@ -7,6 +7,7 @@ import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import MultiSelectDropdown from "@/components/ui/MultiSelectDropdown";
 import ExcelDownloadButton from "@/components/ui/ExcelDownloadButton";
+import { apiError } from "@/lib/apiError";
 
 /* ---------------- FORMS ---------------- */
 const emptyForm = {
@@ -133,8 +134,8 @@ const handleDownloadSuppliers = async () => {
       setForm(emptyForm);
       setEditingId(null);
       fetchSuppliers();
-    } catch {
-      alert("Failed to save supplier");
+    } catch (err) {
+      alert(apiError(err, "Failed to save supplier"));
     }
   };
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/utils/api";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import Modal from "@/components/ui/Modal";
+import { apiError } from "@/lib/apiError";
 
 export default function ExpensePage() {
   /* ================= DATA ================= */
@@ -67,7 +68,7 @@ export default function ExpensePage() {
 
       fetchInitial(); // 🔥 refresh payee dropdown
     } catch (e) {
-      alert("Failed to save payee");
+      alert(apiError(e, "Failed to save payee"));
     }
   };
 
@@ -127,7 +128,7 @@ export default function ExpensePage() {
       fetchInitial();
 
     } catch (e) {
-      alert("Failed to save category");
+      alert(apiError(e, "Failed to save category"));
     }
   };
 

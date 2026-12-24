@@ -13,6 +13,7 @@ import RefundReasonTab from "@/components/admin/fees/RefundResonTab";
 import StructureTab from "@/components/admin/fees/StructureTab";
 import { Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { apiError } from "@/lib/apiError";
 /* ================= CONSTANTS ================= */
 
 const ASSIGN_DATE_OPTIONS = [
@@ -278,7 +279,7 @@ const createFeeType = async () => {
     setShowFeeModal(false);
   } catch (error) {
     console.error("Failed to create fee type", error);
-    alert("Failed to create fee type");
+    alert(apiError(error, "Failed to create fee type"));
   }
 };
 const addClassStructure = async () => {
@@ -302,7 +303,7 @@ const addClassStructure = async () => {
     setShowClassModal(false);
   } catch (error) {
     console.error("Failed to add class structure", error);
-    alert("Failed to add class fees");
+    alert(apiError(error, "Failed to add class fees"));
   }
 };
 

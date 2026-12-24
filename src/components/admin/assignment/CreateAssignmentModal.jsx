@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 export default function CreateAssignmentModal({
   assignment = null,
@@ -128,7 +129,7 @@ export default function CreateAssignmentModal({
 
   } catch (error) {
     console.error(error);
-    alert("Failed to save assignment");
+    alert(apiError(error, "Failed to save assignment"));
   }
 };
 

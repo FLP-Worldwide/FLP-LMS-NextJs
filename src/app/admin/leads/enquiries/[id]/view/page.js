@@ -109,7 +109,7 @@ export default function ViewEnquiryPage() {
       // setShowAlert(false);
 
       if (studentId) {
-        router.push(`/admin/students/${studentId}/view`);
+        router.push(`/admin/students/${studentId}`);
       }
     } catch (e) {
       console.error(e);

@@ -1,32 +1,33 @@
 import {
-  DashboardOutlined,
-  UserOutlined,
-  TeamOutlined,
+  BankOutlined,
+  BarChartOutlined,
   BookOutlined,
   CalendarOutlined,
-  FileDoneOutlined,
+  DashboardOutlined,
   DollarOutlined,
-  BarChartOutlined,
-  SettingOutlined,
-  ReadOutlined,
-  VideoCameraOutlined,
-  BellOutlined,
-  CarOutlined,
+  FileDoneOutlined,
   HomeOutlined,
-  BankOutlined,
-  MessageOutlined,
+  MobileOutlined,
+  ReadOutlined,
+  TeamOutlined,
+  UserOutlined,
+  VideoCameraOutlined,
 } from "@ant-design/icons";
 
-/* ========================= SCHOOL ERP MENU ========================= */
+/*
+ * `api`   = the API path the page needs; the entry is hidden when the user may not read it
+ *           (with `write: true`: may not change it). See src/lib/access.js.
+ * `courseApp` = only for institutes connected to an external course app.
+ */
+
 export const superAdminNav = [
     { key: "home", label: "Home", href: "/admin", icon: <HomeOutlined /> },
     { key: "dashboard", label: "Dashboard", href: "/admin/dashboard", icon: <DashboardOutlined /> },
-    { key: "schools", label: "Schools", href: "/admin/schools", icon: <BankOutlined /> },
-    { key: "coaching", label: "Coaching", href: "/admin/coaching", icon: <ReadOutlined /> },
-    { key: "users", label: "Users", href: "/admin/users", icon: <TeamOutlined /> },
+    { key: "institutes", label: "Schools & Coaching", href: "/admin/institutes", icon: <BankOutlined /> },
 ];
 
-export const schoolNav = [
+/* Schools and coachings have the same pages. */
+export const instituteNav = [
   { key: "home", label: "Home", href: "/admin", icon: <HomeOutlined /> },
   { key: "dashboard", label: "Dashboard", href: "/admin/dashboard", icon: <DashboardOutlined /> },
 
@@ -35,8 +36,8 @@ export const schoolNav = [
     label: "Leads",
     icon: <UserOutlined />,
     children: [
-      { key: "setup", label: "Setup", href: "/admin/leads/setup" },
-      { key: "enquiries", label: "Enquiry", href: "/admin/leads/enquiries" },
+      { key: "setup", label: "Setup", href: "/admin/leads/setup", api: "lead-setup", write: true },
+      { key: "enquiries", label: "Enquiry", href: "/admin/leads/enquiries", api: "enquiries" },
     ],
   },
 
@@ -48,7 +49,7 @@ export const schoolNav = [
     label: "Students",
     icon: <UserOutlined />,
     children: [
-      { key: "students-all", label: "All Students", href: "/admin/students" },
+      { key: "students-all", label: "All Students", href: "/admin/students", api: "students" },
     ],
   },
 
@@ -57,12 +58,12 @@ export const schoolNav = [
     label: "Fees",
     icon: <DollarOutlined />,
     children: [
-      { key: "fee-structure", label: "Setup", href: "/admin/fees/fees-structure" },
-      { key: "fee-assign", label: "Assign", href: "/admin/fees/assign" },
-      { key: "fee-collection", label: "Update", href: "/admin/fees/collection" },
-      { key: "payments-pending", label: "Pending Payments", href: "/admin/fees/pending-payments" },
-      { key: "payments-refund", label: "Refund", href: "/admin/fees/refund" },
-      { key: "payments-concession", label: "Concession", href: "/admin/fees/concession" },
+      { key: "fee-structure", label: "Setup", href: "/admin/fees/fees-structure", api: "fees", write: true },
+      { key: "fee-assign", label: "Assign", href: "/admin/fees/assign", api: "fees", write: true },
+      { key: "fee-collection", label: "Update", href: "/admin/fees/collection", api: "fees" },
+      { key: "payments-pending", label: "Pending Payments", href: "/admin/fees/pending-payments", api: "fees" },
+      { key: "payments-refund", label: "Refund", href: "/admin/fees/refund", api: "fees" },
+      { key: "payments-concession", label: "Concession", href: "/admin/fees/concession", api: "fees" },
     ],
   },
 
@@ -73,7 +74,7 @@ export const schoolNav = [
     icon: <TeamOutlined />,
     children: [
       // { key: "role-manage", label: "Roles Management", href: "/admin/staff/role-manage" },
-      { key: "staff-list", label: "Manage", href: "/admin/staff" },
+      { key: "staff-list", label: "Manage", href: "/admin/staff", api: "staff" },
       // { key: "attendance", label: "Staff Attendance", href: "/admin/staff/attendance" },
     ],
   },
@@ -83,12 +84,12 @@ export const schoolNav = [
     label: "Classes",
     icon: <BookOutlined />,   // ✅ UPDATED
     children: [
-      { key: "setup", label: "Setup", href: "/admin/classes/setup" },
-      { key: "batches", label: "Batches", href: "/admin/classes/batches" },
-      { key: "schedule", label: "Schedule", href: "/admin/classes/schedule" },
-      { key: "attendance", label: "Attendance", href: "/admin/classes/attendance" },
-      { key: "time-table", label: "Time Table", href: "/admin/classes/time-table" },
-      { key: "batch-deletation", label: "Batch Deletation", href: "/admin/classes/batch-deletation" },
+      { key: "setup", label: "Setup", href: "/admin/classes/setup", api: "classes", write: true },
+      { key: "batches", label: "Batches", href: "/admin/classes/batches", api: "batches" },
+      { key: "schedule", label: "Schedule", href: "/admin/classes/schedule", api: "class-routines" },
+      { key: "attendance", label: "Attendance", href: "/admin/classes/attendance", api: "class-routines/mark-attendance", write: true },
+      { key: "time-table", label: "Time Table", href: "/admin/classes/time-table", api: "class-routines" },
+      { key: "batch-deletation", label: "Batch Deletion", href: "/admin/classes/batch-deletation", api: "batches", write: true },
     ],
   },
 
@@ -98,11 +99,12 @@ export const schoolNav = [
     label: "Exam",
     icon: <FileDoneOutlined />,   // ✅ UPDATED
     children: [
-      { key: "setup", label: "Setup", href: "/admin/exam/setup" },
-      { key: "schedule", label: "Schedule", href: "/admin/exam/schedule" },
-      { key: "attendance", label: "Attendance", href: "/admin/exam/exam-attendance" },
-      { key: "marks", label: "Marks", href: "/admin/exam/exam-marks" },
-      { key: "exam-dashboard", label: "Exam-Dashboard", href: "/admin/exam/exam-dashboard" },
+      { key: "setup", label: "Setup", href: "/admin/exam/setup", api: "exams", write: true },
+      { key: "schedule", label: "Schedule", href: "/admin/exam/schedule", api: "exams" },
+      { key: "attendance", label: "Attendance", href: "/admin/exam/exam-attendance", api: "exams/mark-attendance", write: true },
+      // Marks: hidden until marks can be saved (the API has no endpoint for them yet).
+      // { key: "marks", label: "Marks", href: "/admin/exam/exam-marks" },
+      { key: "exam-dashboard", label: "Exam-Dashboard", href: "/admin/exam/exam-dashboard", api: "exams" },
     ],
   },
 
@@ -122,8 +124,8 @@ export const schoolNav = [
     label: "Live Classes",
     icon: <VideoCameraOutlined />,   // ✅ UPDATED
     children: [
-      { key: "setup", label: "Settings", href: "/admin/live-class/setting" },
-      { key: "zoom", label: "Zoom", href: "/admin/live-class/zoom" },
+      { key: "setup", label: "Settings", href: "/admin/live-class/setting", api: "live-class/settings" },
+      { key: "zoom", label: "Zoom", href: "/admin/live-class/zoom", api: "live-class/zoom-classes" },
     ],
   },
 
@@ -132,9 +134,9 @@ export const schoolNav = [
     label: "Users",
     icon: <TeamOutlined />,
     children: [
-      { key: "manage", label: "Manage", href: "/admin/users/role-manage" },
-      { key: "user-manage", label: "Users", href: "/admin/users/user" },
-      { key: "attendance-mark", label: "Attendance", href: "/admin/users/attendance" },
+      { key: "manage", label: "Manage", href: "/admin/users/role-manage", api: "settings/roles", write: true },
+      { key: "user-manage", label: "Users", href: "/admin/users/user", api: "staff" },
+      { key: "attendance-mark", label: "Attendance", href: "/admin/users/attendance", api: "teacher-attendance" },
     ],
   },
 
@@ -143,23 +145,25 @@ export const schoolNav = [
     label: "Content Library",
     icon: <ReadOutlined />,   // ✅ UPDATED
     children: [
-      { key: "setting", label: "Settings", href: "/admin/content-library/setting" },
-      { key: "study-materials", label: "Study Materials", href: "/admin/content-library/study-materials" },
-      { key: "file-manager", label: "File Manager", href: "/admin/content-library/file-manager" },
+      { key: "setting", label: "Settings", href: "/admin/content-library/setting", api: "settings/content", write: true },
+      { key: "study-materials", label: "Study Materials", href: "/admin/content-library/study-materials", api: "admin/study-materials" },
+      { key: "file-manager", label: "File Manager", href: "/admin/content-library/file-manager", api: "admin/resources" },
     ],
   },
 
-  { key: "assignments", label: "Assignments", href: "/admin/assignments", icon: <FileDoneOutlined /> }, // ✅ UPDATED
+  { key: "course-app", label: "Course App", href: "/admin/course-app", api: "course-app", courseApp: true, icon: <MobileOutlined /> },
+
+  { key: "assignments", label: "Assignments", href: "/admin/assignments", api: "assignments", icon: <FileDoneOutlined /> }, // ✅ UPDATED
   {
     key: "assets",
     label: "Assets",
     icon: <HomeOutlined />,   // ✅ UPDATED
     children: [
-      { key: "setup-location", label: "Lcation", href: "/admin/assets/location" },
-      { key: "setup", label: "Assets Inventory", href: "/admin/assets/setup" },
-      { key: "supplier-master", label: "Supplier Master", href: "/admin/assets/supplier-master" },
-      { key: "purchase-assets", label: "Purchase Assets", href: "/admin/assets/purchase-assets" },
-      { key: "assets-assignment", label: "Assets Assignment", href: "/admin/assets/assets-assignment" },
+      { key: "setup-location", label: "Location", href: "/admin/assets/location", api: "asset-locations" },
+      { key: "setup", label: "Assets Inventory", href: "/admin/assets/setup", api: "assets" },
+      { key: "supplier-master", label: "Supplier Master", href: "/admin/assets/supplier-master", api: "supplier-master" },
+      { key: "purchase-assets", label: "Purchase Assets", href: "/admin/assets/purchase-assets", api: "purchase-assets" },
+      { key: "assets-assignment", label: "Assets Assignment", href: "/admin/assets/assets-assignment", api: "asset-assignments" },
     ],
   },
   {
@@ -167,9 +171,9 @@ export const schoolNav = [
     label: "Income/Expense",
     icon: <DollarOutlined />,
     children: [
-      { key: "setup", label: "Setup", href: "/admin/finance/setup" },
-      { key: "manage-expense", label: "Manage Expense", href: "/admin/finance/manage-expense" },
-      { key: "manage-income", label: "Manage Income", href: "/admin/finance/manage-income" },
+      { key: "setup", label: "Setup", href: "/admin/finance/setup", api: "finance" },
+      { key: "manage-expense", label: "Manage Expense", href: "/admin/finance/manage-expense", api: "finance" },
+      { key: "manage-income", label: "Manage Income", href: "/admin/finance/manage-income", api: "finance" },
     ],
   },
   {
@@ -177,10 +181,10 @@ export const schoolNav = [
     label: "Payroll",
     icon: <DollarOutlined />,   // ✅ UPDATED
     children: [
-      { key: "monthly-template", label: "Monthly Template", href: "/admin/payroll/monthly-template" },
-      { key: "hourly-template", label: "Hourly Template", href: "/admin/payroll/hourly-template" },
-      { key: "salary-manage", label: "Manage Salary", href: "/admin/payroll/salary-manage" },
-      { key: "make-payment", label: "Salary Payment", href: "/admin/payroll/make-payment" },
+      { key: "monthly-template", label: "Monthly Template", href: "/admin/payroll/monthly-template", api: "payroll" },
+      { key: "hourly-template", label: "Hourly Template", href: "/admin/payroll/hourly-template", api: "payroll" },
+      { key: "salary-manage", label: "Manage Salary", href: "/admin/payroll/salary-manage", api: "payroll" },
+      { key: "make-payment", label: "Salary Payment", href: "/admin/payroll/make-payment", api: "payroll" },
     ],
   },
 
@@ -189,10 +193,10 @@ export const schoolNav = [
     label: "Inventory",
     icon: <HomeOutlined />,   // ✅ UPDATED
     children: [
-      { key: "items", label: "Items", href: "/admin/inventory/items" },
-      { key: "suppliers", label: "Suppliers", href: "/admin/inventory/suppliers" },
-      { key: "purchase", label: "Purchases", href: "/admin/inventory/purchase" },
-      { key: "sale-allocation", label: "Sale/Allocation", href: "/admin/inventory/sale-allocation" },
+      { key: "items", label: "Items", href: "/admin/inventory/items", api: "inventory" },
+      { key: "suppliers", label: "Suppliers", href: "/admin/inventory/suppliers", api: "inventory" },
+      { key: "purchase", label: "Purchases", href: "/admin/inventory/purchase", api: "inventory" },
+      { key: "sale-allocation", label: "Sale/Allocation", href: "/admin/inventory/sale-allocation", api: "inventory" },
     ],
   },
 
@@ -201,186 +205,11 @@ export const schoolNav = [
     label: "Leave",
     icon: <CalendarOutlined />,   // ✅ UPDATED
     children: [
-      { key: "leave-category", label: "Leave Category", href: "/admin/leave/leave-category" },
-      { key: "leave-permission", label: "Leave Permission", href: "/admin/leave/leave-permission" },
+      { key: "leave-category", label: "Leave Category", href: "/admin/leave/leave-category", api: "leave" },
+      { key: "leave-permission", label: "Leave Permission", href: "/admin/leave/leave-permission", api: "staff-leaves" },
     ],
   },
 
 
-  { key: "reports", label: "Reports", href: "/admin/reports", icon: <BarChartOutlined /> }, // ✅ UPDATED
-];
-
-
-// export const schoolNav = [
-//   {
-//     key: "staff",
-//     label: "Staff",
-//     icon: <TeamOutlined />,
-//     children: [
-//       { key: "role-manage", label: "Roles Management", href: "/admin/staff/role-manage" },
-//       { key: "staff-list", label: "Staff List", href: "/admin/staff" },
-//       { key: "attendance", label: "Staff Attendance", href: "/admin/staff/attendance" },
-//       { key: "payroll", label: "Payroll", href: "/admin/staff/payroll" },
-//       { key: "salary-templates", label: "Salary Templates", href: "/admin/staff/salary-templates" },
-//       { key: "students-promote", label: "Promote / Transfer", href: "/admin/students/promote" },
-//     ],
-//   },
-
-  // {
-  //   key: "hostel",
-  //   label: "Hostel",
-  //   icon: <HomeOutlined />,
-  //   children: [
-  //     { key: "rooms", label: "Rooms", href: "/admin/hostel/rooms" },
-  //     { key: "allocation", label: "Room Allocation", href: "/admin/hostel/allocation" },
-  //     { key: "hostel-fees", label: "Hostel Fees", href: "/admin/hostel/fees" },
-  //   ],
-  // },
-
-  // {
-  //   key: "library",
-  //   label: "Library",
-  //   icon: <BankOutlined />,
-  //   children: [
-  //     { key: "books", label: "Books", href: "/admin/library/books" },
-  //     { key: "issue", label: "Issue / Return", href: "/admin/library/issue" },
-  //     { key: "fines", label: "Fines", href: "/admin/library/fines" },
-  //   ],
-  // },
-
-  // {
-  //   key: "communication",
-  //   label: "Communication",
-  //   icon: <MessageOutlined />,
-  //   children: [
-  //     { key: "notice", label: "Notices", href: "/admin/communication/notices" },
-  //     { key: "sms", label: "SMS / WhatsApp", href: "/admin/communication/sms" },
-  //   ],
-  // },
-
-  // {
-  //   key: "notifications",
-  //   label: "Notifications",
-  //   icon: <BellOutlined />,
-  //   href: "/admin/notifications",
-  // },
-
-  // {
-  //   key: "reports",
-  //   label: "Reports",
-  //   icon: <BarChartOutlined />,
-  //   children: [
-  //     { key: "attendance-report", label: "Attendance", href: "/admin/reports/attendance" },
-  //     { key: "fee-report", label: "Fees", href: "/admin/reports/fees" },
-  //     { key: "exam-report", label: "Academics", href: "/admin/reports/exams" },
-  //   ],
-  // },
-
-  // {
-  //   key: "settings",
-  //   label: "Settings",
-  //   icon: <SettingOutlined />,
-  //   children: [
-  //     { key: "school-profile", label: "School Profile", href: "/admin/settings/school" },
-  //     { key: "roles", label: "Roles & Permissions", href: "/admin/settings/roles" },
-  //     { key: "backup", label: "Backup & Security", href: "/admin/settings/backup" },
-  //   ],
-  // },
-// ];
-
-
-export const coachingNav = [
-  { key: "dashboard", label: "Dashboard", href: "/admin", icon: <DashboardOutlined /> },
-
-  {
-    key: "students",
-    label: "Students",
-    icon: <UserOutlined />,
-    children: [
-      { key: "students-all", label: "All Students", href: "/admin/students" },
-      { key: "leads", label: "Leads / Inquiries", href: "/admin/leads" },
-      { key: "admissions", label: "Admissions", href: "/admin/admissions" },
-    ],
-  },
-
-  {
-    key: "courses",
-    label: "Courses & Batches",
-    icon: <ReadOutlined />,
-    children: [
-      { key: "courses", label: "Courses", href: "/admin/courses" },
-      { key: "batches", label: "Batches", href: "/admin/batches" },
-      { key: "attendance", label: "Batch Attendance", href: "/admin/attendance" },
-    ],
-  },
-
-  {
-    key: "tests",
-    label: "Tests & Results",
-    icon: <FileDoneOutlined />,
-    children: [
-      { key: "test-series", label: "Test Series", href: "/admin/tests" },
-      { key: "results", label: "Results", href: "/admin/results" },
-      { key: "analytics", label: "Performance Analytics", href: "/admin/analytics" },
-    ],
-  },
-
-  {
-    key: "online",
-    label: "Online Learning",
-    icon: <VideoCameraOutlined />,
-    children: [
-      { key: "live", label: "Live Classes", href: "/admin/live-classes" },
-      { key: "recordings", label: "Recorded Videos", href: "/admin/recordings" },
-      { key: "materials", label: "Study Material", href: "/admin/materials" },
-    ],
-  },
-
-  {
-    key: "fees",
-    label: "Fees & Payments",
-    icon: <DollarOutlined />,
-    children: [
-      { key: "plans", label: "Fee Plans", href: "/admin/fees/plans" },
-      { key: "collection", label: "Payments", href: "/admin/fees/collection" },
-      { key: "dues", label: "Pending Dues", href: "/admin/fees/dues" },
-    ],
-  },
-
-  {
-    key: "communication",
-    label: "Communication",
-    icon: <MessageOutlined />,
-    children: [
-      { key: "announcements", label: "Announcements", href: "/admin/communication/announcements" },
-      { key: "sms", label: "SMS / WhatsApp", href: "/admin/communication/sms" },
-    ],
-  },
-
-  {
-    key: "notifications",
-    label: "Notifications",
-    icon: <BellOutlined />,
-    href: "/admin/notifications",
-  },
-
-  {
-    key: "reports",
-    label: "Reports",
-    icon: <BarChartOutlined />,
-    children: [
-      { key: "student-report", label: "Student Reports", href: "/admin/reports/students" },
-      { key: "revenue-report", label: "Revenue Reports", href: "/admin/reports/revenue" },
-    ],
-  },
-
-  {
-    key: "settings",
-    label: "Settings",
-    icon: <SettingOutlined />,
-    children: [
-      { key: "institute-profile", label: "Institute Profile", href: "/admin/settings/institute" },
-      { key: "roles", label: "Roles & Permissions", href: "/admin/settings/roles" },
-    ],
-  },
+  { key: "reports", label: "Reports", href: "/admin/reports", api: "reports", icon: <BarChartOutlined /> }, // ✅ UPDATED
 ];

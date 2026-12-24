@@ -16,12 +16,7 @@ export async function proxy(req) {
       return NextResponse.redirect(new URL("/", req.url));
     }
 
-    // Logged in but invalid role
-    if (
-      !["super_admin", "school_admin", "coaching_admin"].includes(token.role)
-    ) {
-      return NextResponse.redirect(new URL("/", req.url));
-    }
+    // What each role can see and do is decided by the API (config/access.php there).
   }
 
   return NextResponse.next();

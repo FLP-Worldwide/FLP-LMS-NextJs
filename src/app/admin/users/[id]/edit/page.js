@@ -6,6 +6,7 @@ import { api } from "@/utils/api";
 import MultiSelectDropdown from "@/components/ui/MultiSelectDropdown";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import SecondaryButton from "@/components/ui/SecodaryButton";
+import { apiError } from "@/lib/apiError";
 
 export default function EditStaffPage() {
   const { id } = useParams(); // user_id
@@ -105,7 +106,7 @@ export default function EditStaffPage() {
         router.push("/admin/staff");
     } catch (e) {
         console.error(e);
-        alert("Update failed");
+        alert(apiError(e, "Update failed"));
     }
     };
 
@@ -258,7 +259,7 @@ export default function EditStaffPage() {
       </div>
 
       <div className="flex justify-end gap-3">
-        <SecondaryButton  onClick={() => router.push("/admin/users")} name={`Cancel`} />
+        <SecondaryButton  onClick={() => router.push("/admin/users/user")} name={`Cancel`} />
 
         <PrimaryButton onClick={updateStaff} name={`Update User`} />
       </div>

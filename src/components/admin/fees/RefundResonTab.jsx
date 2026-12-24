@@ -5,6 +5,7 @@ import Modal from "@/components/fees/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { api } from "@/utils/api";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { apiError } from "@/lib/apiError";
 
 export default function RefundReasonTab() {
   /* ================= STATE ================= */
@@ -36,7 +37,7 @@ const deleteReason = async () => {
     fetchReasons();
   } catch (error) {
     console.error("Delete failed", error);
-    alert("Unable to delete refund reason");
+    alert(apiError(error, "Unable to delete refund reason"));
   }
 };
 

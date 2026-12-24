@@ -6,6 +6,7 @@ import PrimaryButton from "@/components/ui/PrimaryButton";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
 import { FileExcelOutlined } from "@ant-design/icons";
+import { apiError } from "@/lib/apiError";
 
 export default function InventoryCategoryTab() {
   const [list, setList] = useState([]);
@@ -39,7 +40,7 @@ export default function InventoryCategoryTab() {
     window.URL.revokeObjectURL(url);
   } catch (error) {
     console.error("Category export failed", error);
-    alert("Failed to download Excel");
+    alert(apiError(error, "Failed to download Excel"));
   }
 };
 
@@ -76,7 +77,7 @@ export default function InventoryCategoryTab() {
       setForm({ category_name: "", description: "" });
     } catch (err) {
       console.error(err);
-      alert("Something went wrong");
+      alert(apiError(err, "Something went wrong"));
     } finally {
       setLoading(false);
     }
@@ -101,7 +102,7 @@ export default function InventoryCategoryTab() {
       fetchCategories();
     } catch (err) {
       console.error(err);
-      alert("Failed to delete");
+      alert(apiError(err, "Failed to delete"));
     }
   };
 

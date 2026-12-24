@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Modal from "@/components/ui/Modal";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 const MATERIAL_TYPES = [
   "Vimeo",
@@ -105,7 +106,7 @@ export default function UploadMaterialModal({ onClose, defaultClass }) {
         onClose();
     } catch (err) {
         console.error("Upload failed", err);
-        alert("Failed to upload material");
+        alert(apiError(err, "Failed to upload material"));
     }
     };
 

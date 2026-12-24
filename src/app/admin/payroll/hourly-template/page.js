@@ -8,6 +8,7 @@ import MonthlyTemplate from "@/components/admin/payroll/MonthlyTemplate";
 import HourlyTemplate from "@/components/admin/payroll/HourlyTemplate";
 import { FileExcelOutlined } from "@ant-design/icons";
 import { api } from "@/utils/api";
+import { apiError } from "@/lib/apiError";
 
 
 export default function CreateTemplatePage() {
@@ -34,7 +35,7 @@ const handleDownloadExcel = async () => {
     window.URL.revokeObjectURL(url);
   } catch (error) {
     console.error("Payroll template export failed", error);
-    alert("Failed to download Excel");
+    alert(apiError(error, "Failed to download Excel"));
   }
 };
 
