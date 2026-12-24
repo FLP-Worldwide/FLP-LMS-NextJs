@@ -1,235 +1,171 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Modal from "@/components/ui/Modal";
-import PrimaryButton from "@/components/ui/PrimaryButton";
-import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { useCallback, useEffect, useState } from "react";
+import { App, Button, Form, Input, Modal, Select, Space, Switch, Table, Tag } from "antd";
 import { api } from "@/utils/api";
-import { useRouter } from "next/navigation";
-import SecondaryButton from "@/components/ui/SecodaryButton";
+import { apiError } from "@/lib/apiError";
+
+const BUILT_IN = {
+  admin: "Everything",
+  teacher: "Own classes, attendance, assignments and study material",
+  accountant: "Fees, income and expenses, payroll, inventory and assets",
+  counsellor: "Enquiries, and looking up students and batches",
+  driver: "Own attendance and profile",
+};
+
+const ACCESS = [
+  { value: "none", label: "Only own attendance and profile" },
+  { value: "accountant", label: "Like an accountant: fees, expenses, payroll, inventory" },
+  { value: "counsellor", label: "Like a counsellor: enquiries, students (view)" },
+];
+
 export default function RolesPage() {
-  const router = useRouter();
+  return (
+    <App>
+      <Roles />
+    </App>
+  );
+}
+
+function Roles() {
+  const { message, modal } = App.useApp();
   const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState(null); // null | {} for a new one | role
 
-  const [showModal, setShowModal] = useState(false);
-  const [editing, setEditing] = useState(null);
-
-  const [form, setForm] = useState({
-    name: "",
-    is_active: true,
-  });
-
-  /* ================= FETCH ROLES ================= */
-  const fetchRoles = async () => {
+  const load = useCallback(async () => {
     try {
-      setLoading(true);
       const res = await api.get("/settings/roles");
-      if (res.data?.status === "success") {
-        setRoles(res.data.data);
-      }
+      setRoles(res.data.data);
+    } catch (error) {
+      message.error(apiError(error));
     } finally {
       setLoading(false);
     }
-  };
+  }, [message]);
 
   useEffect(() => {
-    fetchRoles();
-  }, []);
+    load();
+  }, [load]);
 
-  /* ================= ACTIONS ================= */
-  const openCreate = () => {
-    setEditing(null);
-    setForm({ name: "", is_active: true });
-    setShowModal(true);
-  };
-
-  const openEdit = (role) => {
-    setEditing(role);
-    setForm({
-      name: role.name,
-      is_active: role.is_active,
+  const remove = (role) =>
+    modal.confirm({
+      title: `Delete the role ${role.name}?`,
+      okText: "Delete",
+      okButtonProps: { danger: true },
+      onOk: async () => {
+        try {
+          await api.delete(`/settings/roles/${role.id}`);
+          load();
+        } catch (error) {
+          message.error(apiError(error), 5);
+        }
+      },
     });
-    setShowModal(true);
-  };
 
-  const save = async () => {
-    if (!form.name) return;
+  const columns = [
+    { title: "Role", dataIndex: "name", render: (name) => <span className="font-medium">{name}</span> },
+    {
+      title: "Can open",
+      render: (_, role) => BUILT_IN[role.slug] || ACCESS.find((a) => a.value === (role.access_role || "none")).label,
+    },
+    { title: "Status", render: (_, role) => (role.is_active ? <Tag color="green">Active</Tag> : <Tag>Inactive</Tag>) },
+    {
+      title: "",
+      align: "right",
+      render: (_, role) => (
+        <Space>
+          <Button size="small" onClick={() => setEditing(role)}>
+            Edit
+          </Button>
+          {!BUILT_IN[role.slug] && (
+            <Button size="small" danger onClick={() => remove(role)}>
+              Delete
+            </Button>
+          )}
+        </Space>
+      ),
+    },
+  ];
 
-    if (editing) {
-      await api.put(`/settings/roles/${editing.id}`, {
-        name: form.name,
-        is_active: form.is_active,
-      });
-    } else {
-      await api.post("/settings/roles", {
-        name: form.name,
-      });
+  return (
+    <div className="p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-semibold">Roles</h2>
+          <p className="text-sm text-gray-500">What kinds of staff you have, and what each can open.</p>
+        </div>
+        <Button type="primary" onClick={() => setEditing({})}>
+          Add role
+        </Button>
+      </div>
+
+      <Table rowKey="id" columns={columns} dataSource={roles} loading={loading} pagination={false} scroll={{ x: true }} />
+
+      {editing && (
+        <RoleForm
+          role={editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setEditing(null);
+            load();
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function RoleForm({ role, onClose, onSaved }) {
+  const { message } = App.useApp();
+  const [form] = Form.useForm();
+  const [saving, setSaving] = useState(false);
+  const isNew = !role.id;
+  const isBuiltIn = Boolean(BUILT_IN[role.slug]);
+
+  const save = async ({ access, ...values }) => {
+    const body = isBuiltIn ? values : { ...values, access_role: access === "none" ? null : access };
+
+    setSaving(true);
+    try {
+      const res = isNew ? await api.post("/settings/roles", body) : await api.put(`/settings/roles/${role.id}`, body);
+      message.success(res.data.message);
+      onSaved();
+    } catch (error) {
+      message.error(apiError(error), 5);
+      setSaving(false);
     }
-
-    setShowModal(false);
-    fetchRoles();
-  };
-
-  const remove = async (id) => {
-    if (!confirm("Delete this role?")) return;
-    await api.delete(`/settings/roles/${id}`);
-    fetchRoles();
   };
 
   return (
-    <div className="space-y-4 p-6">
-      {/* HEADER */}
-      <div className="flex justify-between items-center">
-        <div className="gap-2 space-y-2">
-
-        <button onClick={()=> router.push('user')} className="bg-blue-800 text-white text-sm py-1 px-4 underline" >
-          Users
-        </button>
-        
-          <h2 className="text-xl font-semibold">Roles</h2>
-          <p className="text-sm text-gray-500">
-            Manage system roles and permissions
-          </p>
-        </div>
-
-        <PrimaryButton
-          name="+ Add Role"
-          onClick={openCreate}
-        />
-      </div>
-
-      {/* TABLE */}
-      {loading ? (
-        <div className="text-sm text-gray-500">Loading...</div>
-      ) : roles.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-6 text-sm text-gray-500 text-center">
-          No roles found
-        </div>
-      ) : (
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-          <table className="w-full text-sm">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-4 py-2 text-left text-xs text-gray-600">
-                  Role Name
-                </th>
-                <th className="px-4 py-2 text-left text-xs text-gray-600">
-                  Slug
-                </th>
-                <th className="px-4 py-2 text-left text-xs text-gray-600">
-                  Status
-                </th>
-                <th className="px-4 py-2 text-right text-xs text-gray-600">
-                  Action
-                </th>
-              </tr>
-            </thead>
-
-            <tbody className="divide-y">
-              {roles.map((r) => (
-                <tr key={r.id} className="border-gray-200">
-                  <td className="px-4 py-2 font-medium">
-                    {r.name}
-                  </td>
-
-                  <td className="px-4 py-2 text-gray-500">
-                    {r.slug}
-                  </td>
-
-                  <td className="px-4 py-2">
-                    <span
-                      className={`text-xs px-2 py-1 rounded ${
-                        r.is_active
-                          ? "bg-blue-50 text-blue-700"
-                          : "bg-gray-100 text-gray-500"
-                      }`}
-                    >
-                      {r.is_active ? "Active" : "Inactive"}
-                    </span>
-                  </td>
-
-                  <td className="px-4 py-2 text-right">
-                    <div className="inline-flex gap-3">
-                      <button
-                        onClick={() => openEdit(r)}
-                        className="text-blue-600 hover:text-blue-800"
-                        title="Edit"
-                      >
-                        <EditOutlined />
-                      </button>
-
-                      <button
-                        onClick={() => remove(r.id)}
-                        className="text-rose-600 hover:text-rose-800"
-                        title="Delete"
-                      >
-                        <DeleteOutlined />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {/* MODAL */}
-      {showModal && (
-        <Modal
-          title={editing ? "Edit Role" : "Create Role"}
-          onClose={() => setShowModal(false)}
-          className="max-w-md"
-        >
-          <div className="space-y-4 p-6">
-            <div>
-              <label className="text-xs font-medium">
-                Role Name *
-              </label>
-              <input
-                className="soft-input"
-                placeholder="Enter role name"
-                value={form.name}
-                onChange={(e) =>
-                  setForm({ ...form, name: e.target.value })
-                }
-              />
-            </div>
-
-            {editing && (
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={form.is_active}
-                  onChange={(e) =>
-                    setForm({
-                      ...form,
-                      is_active: e.target.checked,
-                    })
-                  }
-                />
-                <span className="text-sm">
-                  Active
-                </span>
-              </div>
-            )}
-          </div>
-
-          <div className="flex justify-end gap-2 pt-6 border-t border-gray-200 mt-6">
-            <button
-              onClick={() => setShowModal(false)}
-              className="soft-btn-outline"
-            >
-              Cancel
-            </button>
-            <PrimaryButton
-              name={editing ? "Update Role" : "Add Role"}
-              onClick={save}
-            />
-          </div>
-        </Modal>
-      )}
-    </div>
+    <Modal
+      open
+      title={isNew ? "Add role" : `Edit ${role.name}`}
+      okText="Save"
+      onOk={form.submit}
+      onCancel={onClose}
+      confirmLoading={saving}
+    >
+      <Form
+        form={form}
+        layout="vertical"
+        onFinish={save}
+        initialValues={isNew ? { access: "none" } : { ...role, is_active: Boolean(role.is_active), access: role.access_role || "none" }}
+      >
+        <Form.Item name="name" label="Name" rules={[{ required: true }]}>
+          <Input maxLength={100} placeholder="Receptionist" />
+        </Form.Item>
+        {!isBuiltIn && (
+          <Form.Item name="access" label="Can open">
+            <Select options={ACCESS} />
+          </Form.Item>
+        )}
+        {!isNew && (
+          <Form.Item name="is_active" label="Active" valuePropName="checked" extra="Inactive roles are not offered for new staff.">
+            <Switch />
+          </Form.Item>
+        )}
+      </Form>
+    </Modal>
   );
 }

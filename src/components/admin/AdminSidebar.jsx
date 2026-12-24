@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   MenuFoldOutlined,
@@ -17,17 +17,35 @@ import { instituteNav, superAdminNav } from "./MenuConfig";
 // "/admin/staff" is not a parent of "/admin/staff-x".
 const isUnder = (pathname, href) => pathname === href || pathname.startsWith(`${href}/`);
 
+const phone = () => window.matchMedia("(max-width: 767px)");
+const isPhoneWidth = () => phone().matches;
+const onWidthChange = (listener) => {
+  const query = phone();
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+};
+
 export default function AdminSidebar() {
   const pathname = usePathname();
   const { me } = useAdmin();
 
-  const [collapsed, setCollapsed] = useState(false);
+  // On a phone the open menu would leave no room for the page, so it starts closed there.
+  const isPhone = useSyncExternalStore(onWidthChange, isPhoneWidth, () => false);
+  const [chosen, setCollapsed] = useState(null); // null until the user opens or closes it
+  const collapsed = chosen ?? isPhone;
   const [openKeys, setOpenKeys] = useState([]);
 
   const nav = useMemo(
     () => visibleMenu(me?.role === "super_admin" ? superAdminNav : instituteNav, me),
     [me]
   );
+
+  // "/admin/staff/check-ins" also lies under "/admin/staff": only the closest entry is the current one.
+  const currentHref = nav
+    .flatMap((item) => item.children || [])
+    .map((child) => child.href)
+    .filter((href) => pathname && isUnder(pathname, href))
+    .sort((a, b) => b.length - a.length)[0];
 
   function toggle(key) {
     setOpenKeys((prev) =>
@@ -57,10 +75,10 @@ export default function AdminSidebar() {
   return (  
     <aside
       className={`sticky top-0 h-screen ${
-        collapsed ? "w-20" : "w-64"
+        collapsed ? "w-14 md:w-20" : "w-64 max-md:fixed max-md:left-0 max-md:z-50"
       } transition-all duration-200 flex-shrink-0`}
     >
-      <div className="h-full bg-gray-800 text-white shadow-sm flex flex-col p-4">
+      <div className="h-full bg-gray-800 text-white shadow-sm flex flex-col p-4 max-md:p-2">
 
 
         {/* BRAND */}
@@ -80,7 +98,10 @@ export default function AdminSidebar() {
         </div>
 
         {/* NAV */}
-        <nav className="flex-1 overflow-y-auto erp-scroll space-y-1">
+        <nav
+          className="flex-1 overflow-y-auto erp-scroll space-y-1"
+          onClick={(e) => isPhone && e.target.closest("a") && setCollapsed(null)}
+        >
 
           {nav.map((item) => {
             const isOpen = openKeys.includes(item.key);
@@ -106,7 +127,10 @@ export default function AdminSidebar() {
             return (
               <div key={item.key}>
                 <button
-                  onClick={() => toggle(item.key)}
+                  onClick={() => {
+                    if (collapsed) setCollapsed(false);
+                    toggle(item.key);
+                  }}
                   className="w-full px-3 py-2 flex justify-between rounded-lg hover:bg-gray-50 hover:text-black"
                 >
                   <div className="flex gap-3 text-sm">
@@ -125,7 +149,7 @@ export default function AdminSidebar() {
                 {!collapsed && isOpen && (
                   <div className="ml-9 space-y-1">
                     {item.children.map((sub) => {
-                      const isActive = isUnder(pathname, sub.href);
+                      const isActive = sub.href === currentHref;
 
                       return (
                         <Link key={sub.key} href={sub.href}>
@@ -150,7 +174,7 @@ export default function AdminSidebar() {
           })}
         </nav>
 
-        <div className="text-xs text-gray-400 pt-3">
+        <div className={`text-xs text-gray-400 pt-3 ${collapsed ? "hidden" : ""}`}>
           v1.0 • {me?.role === "super_admin"
             ? "Platform"
             : me?.institute?.type === "coaching"

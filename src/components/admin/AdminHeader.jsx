@@ -24,14 +24,14 @@ export default function AdminHeader() {
     await signOut({ callbackUrl: "/" });
   }
 
-  const institute = dashboard?.institute;
+  const institute = dashboard?.institute || me?.institute;
   const instituteName = [institute?.name, institute?.city, institute?.state].filter(Boolean).join(", ");
   const planName = dashboard?.subscription?.plan?.name;
 
   return (
     <>
       <header className="sticky top-0 z-40 bg-white">
-        <div className="max-w-full mx-auto px-6 py-1 flex items-center justify-between gap-4 border-b border-gray-100">
+        <div className="max-w-full mx-auto px-3 sm:px-6 py-1 flex items-center justify-between gap-4 border-b border-gray-100">
 
           {/* LEFT */}
           <div className="flex items-center gap-4">
@@ -40,7 +40,7 @@ export default function AdminHeader() {
             </div> */}
 
             {instituteName && (
-              <span className="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-700">
+              <span className="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-700 hidden sm:inline">
                 {institute?.sid} · {instituteName}
               </span>
             )}
@@ -72,7 +72,7 @@ export default function AdminHeader() {
             </button>
 
             {/* USER */}
-            <Link href="/admin/change-password" title="Change password" className="flex items-center gap-3">
+            <Link href="/admin/profile" title="My profile" className="flex items-center gap-3">
               <div className="rounded-full bg-blue-600 w-9 h-9 flex items-center justify-center text-white shadow-sm">
                 <UserOutlined />
               </div>

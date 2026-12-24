@@ -1,249 +1,229 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { EyeOutlined, DeleteOutlined } from "@ant-design/icons";
+import { App, Button, Dropdown, Input, Select, Space, Table, Tag, Typography } from "antd";
 import { api } from "@/utils/api";
-import { EditOutlined } from "@ant-design/icons";
 import { apiError } from "@/lib/apiError";
+import { showLogin } from "@/components/staff/showLogin";
 
 export default function StaffPage() {
+  return (
+    <App>
+      <Staff />
+    </App>
+  );
+}
+
+function Staff() {
+  const { message, modal } = App.useApp();
   const [staff, setStaff] = useState([]);
   const [roles, setRoles] = useState([]);
-  const [role, setRole] = useState("");
+  const [role, setRole] = useState();
+  const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
-  const [showMenu, setShowMenu] = useState(false);
-  /* ================= FETCH ROLES ================= */
-  const fetchRoles = async () => {
-    const res = await api.get("/settings/roles");
-    if (res.data?.status === "success") {
-      const active = res.data.data.filter(r => r.is_active);
-      setRoles(active);
-      setRole(active[0]?.slug || "");
-    }
-  };
+  const upload = useRef(null);
 
-  /* ================= FETCH STAFF ================= */
-  const fetchStaff = async (roleSlug) => {
-    if (!roleSlug) return;
-
-    setLoading(true);
+  const load = useCallback(async () => {
     try {
-      const res = await api.get("/staff/all", {
-        params: { role: roleSlug },
-      });
-      setStaff(res.data?.data || []);
+      const res = await api.get("/staff/all");
+      setStaff(res.data.data);
+    } catch (error) {
+      message.error(apiError(error));
     } finally {
       setLoading(false);
     }
-  };
+  }, [message]);
 
   useEffect(() => {
-    fetchRoles();
-  }, []);
+    load();
+    api.get("/settings/roles").then((res) => setRoles(res.data.data)).catch(() => {});
+  }, [load]);
 
-  useEffect(() => {
-    fetchStaff(role);
-  }, [role]);
+  const roleNames = useMemo(() => Object.fromEntries(roles.map((r) => [r.slug, r.name])), [roles]);
 
-  /* ================= DELETE ================= */
-  const handleDelete = async (id) => {
-    if (!confirm("Delete this staff member?")) return;
-    await api.delete(`/staff/${id}`);
-    fetchStaff(role);
-  };
+  const shown = staff.filter((person) => {
+    const text = [person.name, person.email, person.phone].join(" ").toLowerCase();
+    return (!role || person.role === role) && text.includes(search.trim().toLowerCase());
+  });
 
+  const sendLogin = (person) =>
+    modal.confirm({
+      title: `Send the login to ${person.name}?`,
+      content: person.credentials?.password
+        ? `Their first password is emailed to ${person.email} again.`
+        : `They already chose their own password. They get a new one at ${person.email}, and the current one stops working.`,
+      okText: "Send login",
+      onOk: async () => {
+        try {
+          const res = await api.post(`/staff/${person.user_id}/send-login`);
+          showLogin(modal, `Login of ${person.name}`, res.data.login);
+          load();
+        } catch (error) {
+          message.error(apiError(error), 5);
+        }
+      },
+    });
+
+  const remove = (person) =>
+    modal.confirm({
+      title: `Delete ${person.name}?`,
+      content: "They can no longer log in and disappear from the lists.",
+      okText: "Delete",
+      okButtonProps: { danger: true },
+      onOk: async () => {
+        try {
+          await api.delete(`/staff/${person.user_id}`);
+          message.success("Deleted.");
+          load();
+        } catch (error) {
+          message.error(apiError(error), 6);
+        }
+      },
+    });
 
   const downloadTemplate = async () => {
     try {
-      const res = await api.get("/reports/teachers/bulk-template", {
-        responseType: "blob",
-      });
-
-      const url = window.URL.createObjectURL(new Blob([res.data]));
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.setAttribute("download", "teachers.xlsx");
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    } catch (err) {
-      console.error(err);
-      alert(apiError(err, "Failed to download template"));
+      const res = await api.get("/reports/teachers/bulk-template", { responseType: "blob" });
+      const url = URL.createObjectURL(res.data);
+      Object.assign(document.createElement("a"), { href: url, download: "teachers.xlsx" }).click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      message.error(apiError(error, "The file could not be downloaded."));
     }
   };
 
-  const uploadBulkTeachers = async (file) => {
-    const formData = new FormData();
-    formData.append("file", file);
+  const importTeachers = async (event) => {
+    const file = event.target.files[0];
+    event.target.value = ""; // the same file can be chosen again
+    if (!file) return;
+
+    const data = new FormData();
+    data.append("file", file);
 
     try {
-      const res = await api.post("/reports/teachers/bulk-upload", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
+      const res = await api.post("/reports/teachers/bulk-upload", data);
+      const skipped = res.data.data?.skipped || [];
+      modal.info({
+        title: res.data.message,
+        content: skipped.map((row, i) => (
+          <div key={i}>{typeof row === "string" ? row : Object.values(row).join(": ")}</div>
+        )),
       });
-
-      alert([res.data.message, ...(res.data.data?.skipped || []).map((row) => (typeof row === "string" ? row : Object.values(row).join(": ")))].join("\n"));
-      fetchStaff(role);
-    } catch (err) {
-      console.error(err);
-      alert(apiError(err, "Bulk upload failed"));
+      load();
+    } catch (error) {
+      message.error(apiError(error, "The file could not be imported."), 6);
     }
   };
 
+  const columns = [
+    {
+      title: "Name",
+      render: (_, row) => (
+        <>
+          <div className="font-medium">{row.name}</div>
+          <div className="text-xs text-gray-500">{[row.designation, row.department].filter(Boolean).join(" · ")}</div>
+        </>
+      ),
+    },
+    { title: "Role", render: (_, row) => <Tag>{roleNames[row.role] || row.role || row.type}</Tag> },
+    {
+      title: "Contact",
+      render: (_, row) => (
+        <>
+          <div>{row.email || "—"}</div>
+          <div className="text-xs text-gray-500">{row.phone}</div>
+        </>
+      ),
+    },
+    {
+      title: "Login",
+      render: (_, row) => {
+        if (!row.credentials) return <span className="text-gray-400">No email</span>;
+
+        return (
+          <>
+            <div>
+              {row.last_login
+                ? `Last login ${new Date(row.last_login).toLocaleDateString("en-IN")}`
+                : "Never logged in"}
+            </div>
+            {row.credentials.password && (
+              <div className="text-xs text-gray-500">
+                First password:{" "}
+                <Typography.Text copyable className="!text-xs">
+                  {row.credentials.password}
+                </Typography.Text>
+              </div>
+            )}
+          </>
+        );
+      },
+    },
+    {
+      title: "",
+      align: "right",
+      render: (_, row) =>
+        row.user_id && (
+          <Space size="small" wrap className="justify-end">
+            <Link href={`/admin/users/${row.user_id}`}>
+              <Button size="small">Attendance</Button>
+            </Link>
+            <Link href={`/admin/staff/${row.user_id}/edit`}>
+              <Button size="small">Edit</Button>
+            </Link>
+            <Button size="small" disabled={!row.email} onClick={() => sendLogin(row)}>
+              Send login
+            </Button>
+            <Button size="small" danger onClick={() => remove(row)}>
+              Delete
+            </Button>
+          </Space>
+        ),
+    },
+  ];
+
   return (
-    <div className="space-y-4 p-6">
-      {/* HEADER */}
-      <div className="flex items-center justify-between">
+    <div className="p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold">Teachers</h2>
-          <p className="text-sm text-gray-500">
-            Manage school teachers members.
-          </p>
+          <h2 className="text-xl font-semibold">Teachers &amp; staff</h2>
+          <p className="text-sm text-gray-500">Everybody who works here and can log in.</p>
         </div>
-        <div className="flex gap-2 items-center">
-        <div>
-          <select
-            className="soft-select w-48"
+        <Space wrap>
+          <Input allowClear placeholder="Name, email or phone" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Select
+            allowClear
+            className="w-40"
+            placeholder="All roles"
             value={role}
-            onChange={(e) => setRole(e.target.value)}
+            onChange={setRole}
+            options={roles.map((r) => ({ value: r.slug, label: r.name }))}
+          />
+          <Dropdown
+            menu={{
+              items: [
+                { key: "template", label: "Download Excel template", onClick: downloadTemplate },
+                { key: "upload", label: "Upload teachers", onClick: () => upload.current.click() },
+              ],
+            }}
           >
-            <option value="">Select Role</option>
-            {roles.map(r => (
-              <option key={r.id} value={r.slug}>
-                {r.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-       <div className="flex gap-3 relative">
-
-        {/* ADD TEACHER */}
-        <Link
-          href="/admin/staff/create"
-          className="bg-blue-800 px-4 py-1 text-white text-sm rounded-lg border border-blue-900 hover:bg-blue-900"
-        >
-          + Add Teacher
-        </Link>
-
-        {/* BULK MENU BUTTON */}
-        <button
-          onClick={() => setShowMenu(!showMenu)}
-          className="soft-btn-outline text-sm"
-        >
-          Bulk Actions ▾
-        </button>
-
-        {/* DROPDOWN */}
-        {showMenu && (
-          <div className="absolute right-0 top-9 w-44 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
-
-            <button
-              className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
-              onClick={downloadTemplate}
-            >
-              Download Excel
-            </button>
-
-            <button
-              className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
-              onClick={() => document.getElementById("teacherUpload").click()}
-            >
-              Upload Bulk
-            </button>
-            <input
-              type="file"
-              accept=".xlsx"
-              id="teacherUpload"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files[0];
-                if (file) uploadBulkTeachers(file);
-              }}
-            />
-
-          </div>
-        )}
-
+            <Button>Import teachers</Button>
+          </Dropdown>
+          <Link href="/admin/staff/create">
+            <Button type="primary">Add staff</Button>
+          </Link>
+        </Space>
       </div>
-        </div>
-      </div>
+      <input ref={upload} type="file" accept=".xlsx" className="hidden" onChange={importTeachers} />
 
-      {/* TABLE */}
-      <div className="bg-white rounded-xl p-4 border border-gray-200">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-4 py-2 text-left">Name</th>
-                <th className="px-4 py-2 text-left">Email</th>
-                <th className="px-4 py-2 text-left">Role/Designation</th>
-                <th className="py-2 px-4  text-left"> Department </th>
-                <th className="px-4 py-2 text-left">Phone</th>
-                <th className="px-4 py-2 text-right">Action</th>
-              </tr>
-            </thead>
-
-            <tbody className="divide-y">
-              {!loading && staff.map(s => (
-                <tr key={s.id}>
-                  <td className="px-4 py-2 font-medium">{s.name}</td>
-                  <td className="px-4 py-2">{s.email || "—"}</td>
-                  <td className="px-4 py-2">
-                    <span className="text-xs px-2 py-1 rounded bg-blue-50 text-blue-700">
-                      {s.type}/{s.designation}
-                    </span>
-                  </td>
-                  <td className="px-4 py-2">
-                    <span className="text-xs px-2 py-1 rounded bg-blue-50 text-blue-700">
-                      {s.department || s.designation}
-                    </span>
-                  </td>
-                  <td className="px-4 py-2">{s.phone}</td>
-                 
-                 
-                  <td className="px-4 py-2 text-right">
-                    <div className="flex justify-end gap-3">
-                      <Link
-                        href={`/admin/staff/${s.user_id}/edit`}
-                        className="text-blue-600"
-                      >
-                        <EditOutlined />
-                      </Link>
-
-
-                      {/* <Link
-                        href={`/admin/staff/${s.user_id}`}
-                        className="text-sky-600"
-                      >
-                        <EyeOutlined />
-                      </Link> */}
-                      <button
-                        onClick={() => handleDelete(s.user_id)}
-                        className="text-red-500"
-                      >
-                        <DeleteOutlined />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-
-              {!loading && staff.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="py-6 text-center text-gray-500">
-                    No staff found
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <Table
+        rowKey={(row) => `${row.type}-${row.id}`}
+        columns={columns}
+        dataSource={shown}
+        loading={loading}
+        scroll={{ x: true }}
+      />
     </div>
   );
 }

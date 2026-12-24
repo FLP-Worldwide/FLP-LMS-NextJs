@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { App, Button, Form, Input, Modal, Select, Space, Switch, Table, Tag, Typography } from "antd";
+import { App, Button, Form, Input, Modal, Select, Space, Switch, Table, Tag } from "antd";
 import { api } from "@/utils/api";
 import { apiError } from "@/lib/apiError";
+import { showLogin } from "@/components/staff/showLogin";
 import CourseAppConnection from "./CourseAppConnection";
 
 /** Super admin: the schools and coachings on the platform. */
@@ -43,22 +44,6 @@ function Institutes() {
     api.get("/plans").then((res) => setPlans(res.data.data)).catch(() => {});
   }, []);
 
-  const showLogin = (title, credentials) =>
-    modal.success({
-      title,
-      content: (
-        <div className="space-y-2">
-          <p>Send this login to the institute. They are asked to choose their own password.</p>
-          <div>
-            Email: <Typography.Text copyable>{credentials.username}</Typography.Text>
-          </div>
-          <div>
-            Password: <Typography.Text copyable>{credentials.password}</Typography.Text>
-          </div>
-        </div>
-      ),
-    });
-
   const setActive = async (institute, is_active) => {
     try {
       await api.put(`/institutes/${institute.id}`, { name: institute.name, is_active });
@@ -77,7 +62,7 @@ function Institutes() {
       onOk: async () => {
         try {
           const res = await api.post(`/institutes/${institute.id}/reset-admin-password`);
-          showLogin("New password created", res.data.data);
+          showLogin(modal, "New password created", res.data.data);
         } catch (error) {
           message.error(apiError(error));
         }
@@ -189,7 +174,7 @@ function Institutes() {
           onSaved={(data) => {
             setEditing(null);
             load();
-            if (data.credentials) showLogin(`${data.name} created`, data.credentials);
+            if (data.credentials) showLogin(modal, `${data.name} created`, data.credentials);
           }}
         />
       )}
