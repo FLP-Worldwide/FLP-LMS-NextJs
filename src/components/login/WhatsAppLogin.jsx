@@ -4,31 +4,38 @@ import { useEffect, useState } from "react";
 import { Button, Input } from "antd";
 import { api } from "@/utils/api";
 import { apiError } from "@/lib/apiError";
+import { keepSentCode, sentCode } from "@/lib/sentCode";
 
-const WAIT_SECONDS = 60; // before a code can be asked for again
+const WAIT = 60 * 1000; // before a code can be asked for again
+const secondsToWait = (sent) => (sent ? Math.max(0, Math.ceil((sent.at + WAIT - Date.now()) / 1000)) : 0);
 
 /** First the mobile number, then the code that was sent to it on WhatsApp. */
 export default function WhatsAppLogin({ busy, onLogin, onProblem }) {
   const [phone, setPhone] = useState("");
-  const [sentTo, setSentTo] = useState(null);
+  const [sent, setSent] = useState(sentCode);
   const [code, setCode] = useState("");
   const [sending, setSending] = useState(false);
-  const [wait, setWait] = useState(0);
+  const [wait, setWait] = useState(() => secondsToWait(sent));
+  const sentTo = sent?.to;
 
   useEffect(() => {
-    if (wait <= 0) return;
-    const timer = setTimeout(() => setWait(wait - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [wait]);
+    const timer = setInterval(() => setWait(secondsToWait(sent)), 1000);
+    return () => clearInterval(timer);
+  }, [sent]);
+
+  const remember = (next) => {
+    setSent(next);
+    keepSentCode(next);
+    setWait(secondsToWait(next));
+    setCode("");
+  };
 
   const send = async () => {
     setSending(true);
     onProblem(null);
     try {
-      const res = await api.post("/login/code", { phone });
-      setSentTo(res.data.data.phone);
-      setCode("");
-      setWait(WAIT_SECONDS);
+      const res = await api.post("/login/code", { phone: sentTo || phone });
+      remember({ to: res.data.data.phone, at: Date.now() });
     } catch (error) {
       onProblem(apiError(error));
     } finally {
@@ -101,7 +108,7 @@ export default function WhatsAppLogin({ busy, onLogin, onProblem }) {
           type="link"
           className="!px-0"
           onClick={() => {
-            setSentTo(null);
+            remember(null);
             onProblem(null);
           }}
         >

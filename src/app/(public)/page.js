@@ -8,12 +8,13 @@ import EmailLogin from "@/components/login/EmailLogin";
 import WhatsAppLogin from "@/components/login/WhatsAppLogin";
 import { homePath } from "@/lib/access";
 import { apiError } from "@/lib/apiError";
+import { keepSentCode, sentCode } from "@/lib/sentCode";
 import { api } from "@/utils/api";
 
 export default function LoginPage() {
   const router = useRouter();
   const { data: session, status } = useSession();
-  const [way, setWay] = useState("email");
+  const [way, setWay] = useState(() => (sentCode() ? "whatsapp" : "email"));
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState(null);
   const loggedIn = status === "authenticated" && Boolean(session?.accessToken);
@@ -52,6 +53,7 @@ export default function LoginPage() {
     const res = await signIn("credentials", { ...credentials, redirect: false });
 
     if (res?.ok) {
+      keepSentCode(null);
       setLogins((n) => n + 1);
     } else {
       setBusy(false);
