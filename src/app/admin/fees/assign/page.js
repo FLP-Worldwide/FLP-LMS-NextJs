@@ -246,7 +246,7 @@ const assignFees = async () => {
   return (
     <div className="space-y-4 p-6">
       {/* ================= FILTER ROW ================= */}
-      <div className="grid grid-cols-4 gap-4 bg-white p-4 rounded-xl border border-gray-200">
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-white p-4 rounded-xl border border-gray-200">
         <select
           className="soft-select"
           value={filters.course_id}
@@ -470,7 +470,7 @@ const assignFees = async () => {
                     className="grid grid-cols-12 gap-2 items-center mb-2"
                   >
                     {/* Fee Type */}
-                    <div className="col-span-3">
+                    <div className="col-span-12 sm:col-span-3">
                       <select
                         className="soft-select"
                         value={row.fee_type_id}
@@ -488,7 +488,7 @@ const assignFees = async () => {
                     </div>
 
                     {/* Trigger */}
-                    <div className="col-span-3">
+                    <div className="col-span-7 sm:col-span-3">
                       <select
                         className="soft-select"
                         value={row.assign_type}
@@ -504,7 +504,7 @@ const assignFees = async () => {
                     </div>
 
                     {/* Offset */}
-                    <div className="col-span-2">
+                    <div className="col-span-5 sm:col-span-2">
                       <input
                         type="number"
                         className="soft-input"
@@ -517,7 +517,7 @@ const assignFees = async () => {
                     </div>
 
                     {/* Amount */}
-                    <div className="col-span-3">
+                    <div className="col-span-10 sm:col-span-3">
                       <input
                         type="number"
                         className="soft-input"
@@ -530,7 +530,7 @@ const assignFees = async () => {
                     </div>
 
                     {/* Action */}
-                    <div className="col-span-1 flex gap-1">
+                    <div className="col-span-2 sm:col-span-1 flex gap-1">
                       {index === extraInstallments.length - 1 && (
                         <button
                           onClick={addExtraRow}

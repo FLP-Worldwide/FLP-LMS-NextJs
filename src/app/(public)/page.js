@@ -1,123 +1,118 @@
 "use client";
 
-import React, { useState } from "react";
-import { Layout, Card, Input, Button, message } from "antd";
-import { getSession, signIn, signOut } from "next-auth/react";
-import { homePath } from "@/lib/access";
-import { api } from "@/utils/api";
+import { useEffect, useRef, useState } from "react";
+import { Alert, Segmented, Spin } from "antd";
+import { signIn, signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import EmailLogin from "@/components/login/EmailLogin";
+import WhatsAppLogin from "@/components/login/WhatsAppLogin";
+import { homePath } from "@/lib/access";
+import { apiError } from "@/lib/apiError";
+import { keepSentCode, sentCode } from "@/lib/sentCode";
+import { api } from "@/utils/api";
 
-const { Content } = Layout;
-
-export default function Home() {
+export default function LoginPage() {
   const router = useRouter();
+  const { data: session, status } = useSession();
+  const [way, setWay] = useState(() => (sentCode() ? "whatsapp" : "email"));
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState(null);
+  const loggedIn = status === "authenticated" && Boolean(session?.accessToken);
+  const opening = useRef(false);
+  const [logins, setLogins] = useState(0); // tries again when opening the panel failed before
 
-  // 🔹 FORM STATE
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  // Also when somebody comes back who is still logged in
+  useEffect(() => {
+    if (!loggedIn || opening.current) return;
+    opening.current = true;
 
-  async function handleLogin() {
-    if (!email || !password) {
-      message.warning("Please enter email and password");
-      return;
-    }
+    const open = async () => {
+      try {
+        const { data } = await api.get("/me");
 
-    setLoading(true);
-
-    const res = await signIn("credentials", {
-      email,
-      password,
-      redirect: false,
-    });
-
-    if (!res?.ok) {
-      setLoading(false);
-      message.error(res?.error || "Invalid email or password");
-      return;
-    }
-
-    try {
-      await getSession();
-      const { data } = await api.get("/me");
-
-      if (data.data.role === "student") {
-        await signOut({ redirect: false });
-        message.error("This account has no access to the panel.");
-        return;
+        if (data.data.role === "student") {
+          await signOut({ redirect: false });
+          setProblem("This account has no access to the panel.");
+        } else {
+          router.replace(homePath(data.data));
+          return;
+        }
+      } catch (error) {
+        setProblem(apiError(error));
       }
+      opening.current = false;
+      setBusy(false);
+    };
 
-      router.replace(homePath(data.data));
-    } catch {
-      message.error("Login failed. Please try again.");
-    } finally {
-      setLoading(false);
+    open();
+  }, [loggedIn, logins, router]);
+
+  const logIn = async (credentials) => {
+    setBusy(true);
+    setProblem(null);
+    const res = await signIn("credentials", { ...credentials, redirect: false });
+
+    if (res?.ok) {
+      keepSentCode(null);
+      setLogins((n) => n + 1);
+    } else {
+      setBusy(false);
+      setProblem(res?.error === "Invalid credentials" ? "The email or password is wrong." : res?.error || "Login failed. Please try again.");
     }
-  }
+  };
+
+  // Not the form for a moment, when the person is already logged in
+  const waiting = status === "loading" || (loggedIn && !problem);
 
   return (
-    <div className="bg-gradient-to-b from-blue-50 to-white min-h-screen">
-      <Content className="flex-1 mx-auto max-w-7xl px-6 py-24">
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-          {/* LEFT CONTENT */}
-          <div className="space-y-6 px-6 py-2">
-            <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">
-              Smart School Management System
-            </h1>
-            <p className="text-lg text-zinc-600 max-w-xl">
-              Manage students, fees, staff, hostel, and more — all in one secure
-              platform designed for modern institutions.
-            </p>
-            <ul className="space-y-3 text-zinc-600">
-              <li>• Student & Admission Management</li>
-              <li>• Fees, Hostel & Staff Control</li>
-              <li>• License-based & Secure Access</li>
-            </ul>
-          </div>
-
-          {/* RIGHT FORM */}
-          <div className="flex justify-center">
-            <Card className="w-full max-w-md rounded-2xl shadow-lg p-6">
-              <h2 className="text-2xl font-semibold mb-2">Login</h2>
-                  <p className="text-sm text-zinc-500 mb-6">
-                    Access your dashboard
-                  </p>
-
-                  <div className="flex flex-col gap-5">
-                    <Input
-                      size="large"
-                      placeholder="Email address"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-
-                    <Input.Password
-                      size="large"
-                      placeholder="Password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      onPressEnter={handleLogin}
-                    />
-
-                    <Button
-                      type="primary"
-                      size="large"
-                      loading={loading}
-                      onClick={handleLogin}
-                      className="w-full rounded-xl bg-blue-600 hover:bg-blue-700"
-                    >
-                      Login
-                    </Button>
-
-                    <div className="text-center text-sm text-zinc-500">
-                      New school or coaching? Your account is created by FLP. Please contact us.
-                    </div>
-                  </div>
-            </Card>
-          </div>
+    <main className="bg-gradient-to-b from-blue-50 to-white min-h-[calc(100dvh-7rem)] flex items-center">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 lg:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <section className="order-2 lg:order-1 space-y-4 lg:space-y-6 max-lg:text-center">
+          <h1 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-tight">Smart School Management System</h1>
+          <p className="lg:text-lg text-zinc-600 max-w-xl max-lg:mx-auto">
+            Manage students, fees, staff, attendance and classes in one place, on your computer or your phone.
+          </p>
         </section>
-      </Content>
-    </div>
+
+        <section className="order-1 lg:order-2 w-full max-w-md mx-auto bg-white rounded-2xl shadow-lg border border-zinc-100 p-5 sm:p-8">
+          <h2 className="text-2xl font-semibold">Log in</h2>
+          <p className="text-sm text-zinc-500 mb-5">For admins, teachers and staff</p>
+
+          {waiting && !busy ? (
+            <div className="py-16 text-center">
+              <Spin />
+            </div>
+          ) : (
+            <>
+              <Segmented
+                block
+                size="large"
+                className="!mb-5"
+                value={way}
+                disabled={busy}
+                onChange={(next) => {
+                  setWay(next);
+                  setProblem(null);
+                }}
+                options={[
+                  { value: "email", label: "Email" },
+                  { value: "whatsapp", label: "WhatsApp code" },
+                ]}
+              />
+              {problem && <Alert type="error" showIcon className="!mb-4" title={problem} />}
+              {way === "email" ? (
+                <EmailLogin busy={busy} onLogin={logIn} />
+              ) : (
+                <WhatsAppLogin busy={busy} onLogin={logIn} onProblem={setProblem} />
+              )}
+            </>
+          )}
+
+          <p className="mt-6 pt-4 border-t border-zinc-100 text-center text-sm text-zinc-500">
+            New school or coaching? Your account is created by FLP. Please contact us.
+          </p>
+        </section>
+      </div>
+    </main>
   );
 }

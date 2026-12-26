@@ -264,7 +264,7 @@ export default function IncomePage() {
         {/* PAYMENT MODE */}
         <div className="mb-6">
           <label className="soft-label">Payment Mode *</label>
-          <div className="flex gap-6 mt-2">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 mt-2">
             {["Cash", "Bank", "Cheque", "Card"].map((mode) => (
               <label key={mode} className="flex items-center gap-2">
                 <input
@@ -282,7 +282,7 @@ export default function IncomePage() {
         </div>
 
         {/* BASIC DETAILS */}
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
 
           <div>
             <div className="flex justify-between items-center">
@@ -724,7 +724,7 @@ export default function IncomePage() {
     title="Add Payer"
     onClose={() => setShowPayerModal(false)}
   >
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
       <div>
         <label className="soft-label">Title</label>
@@ -830,7 +830,7 @@ export default function IncomePage() {
         />
       </div>
 
-      <div className="col-span-3">
+      <div className="sm:col-span-3">
         <label className="soft-label">Address</label>
         <textarea
           className="soft-input"

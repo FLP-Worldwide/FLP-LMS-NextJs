@@ -176,7 +176,7 @@ onClick={downloadTemplate}
 
 {/* MAIN GRID */}
 
-<div className="grid grid-cols-2 gap-6">
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
 
 {/* LEFT UPLOAD */}
@@ -384,7 +384,7 @@ className="p-2 text-blue-600 cursor-pointer"
 
 <div className="fixed inset-0 bg-black/30 flex items-center justify-center p-6 z-50">
 
-<div className="bg-white w-[800px] max-h-[90vh] rounded-lg border border-gray-200 flex flex-col">
+<div className="bg-white w-[800px] max-w-[calc(100vw-1rem)] max-h-[90vh] rounded-lg border border-gray-200 flex flex-col">
 
 
 {/* HEADER */}

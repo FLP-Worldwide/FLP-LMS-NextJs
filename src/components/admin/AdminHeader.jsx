@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import {
   BellOutlined,
+  MenuOutlined,
   UserOutlined,
   LogoutOutlined,
   SearchOutlined,
@@ -14,7 +15,7 @@ import { useAdmin } from "@/context/AdminContext";
 import { api } from "@/utils/api";
 import SearchPopup from "./SearchPopup";
 
-export default function AdminHeader() {
+export default function AdminHeader({ openMenu }) {
   const { me, dashboard } = useAdmin();
   const [openSearch, setOpenSearch] = useState(false);
 
@@ -34,26 +35,28 @@ export default function AdminHeader() {
         <div className="max-w-full mx-auto px-3 sm:px-6 py-1 flex items-center justify-between gap-4 border-b border-gray-100">
 
           {/* LEFT */}
-          <div className="flex items-center gap-4">
-            {/* <div className="text-lg font-semibold tracking-tight">
-              Admin Panel
-            </div> */}
+          <div className="flex items-center gap-2 md:gap-4 min-w-0">
+            <button onClick={openMenu} className="p-2 -ml-1 rounded-md hover:bg-gray-50 md:hidden" aria-label="Open the menu">
+              <MenuOutlined style={{ fontSize: 18 }} />
+            </button>
+
+            <span className="text-sm font-semibold truncate md:hidden">{institute?.name || "FLP ERP"}</span>
 
             {instituteName && (
-              <span className="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-700 hidden sm:inline">
+              <span className="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-700 hidden md:inline">
                 {institute?.sid} · {instituteName}
               </span>
             )}
 
             {planName && (
-              <span className="px-2 py-1 text-xs  text-blue-700">
+              <span className="px-2 py-1 text-xs text-blue-700 hidden md:inline">
                 {planName} plan
               </span>
             )}
           </div>
 
           {/* RIGHT */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
             {/* SEARCH */}
             <button
               onClick={() => setOpenSearch(true)}

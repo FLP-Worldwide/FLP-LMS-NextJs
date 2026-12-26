@@ -138,10 +138,10 @@ export default function TimetablePage() {
       {/* ===== FILTER SECTION ===== */}
       <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-5">
 
-        <div className="flex justify-between items-start">
+        <div className="flex flex-wrap gap-3 justify-between items-start">
 
             {/* LEFT SIDE (Batchwise / Teacherwise) */}
-            <div className="flex gap-10 text-sm">
+            <div className="flex flex-wrap gap-x-10 gap-y-2 text-sm">
             <Radio
                 label="Batchwise"
                 active={viewType === "BATCHWISE"}
@@ -182,7 +182,7 @@ export default function TimetablePage() {
             <PrimaryButton name="Go" onClick={fetchSchedule} />
           </div>
         ) : (
-          <div className="flex gap-4 items-end">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 items-end">
             <Select
               label="Teacher *"
               value={filters.teacher_id}
@@ -210,7 +210,7 @@ export default function TimetablePage() {
       {/* ===== TABLE ===== */}
         <div className="bg-white  shadow-sm border border-gray-200 overflow-hidden">
             {/* ===== LEGEND ===== */}
-                <div className="flex gap-6 text-sm text-gray-600 bg-white px-4 py-3 rounded-xl border border-gray-200 shadow-sm w-fit my-2 mx-2">
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600 bg-white px-4 py-3 rounded-xl border border-gray-200 shadow-sm w-fit my-2 mx-2">
                     <LegendItem color="bg-blue-500" label="Regular" />
                     <LegendItem color="bg-pink-500" label="Doubt" />
                     <LegendItem color="bg-green-500" label="Extra" />

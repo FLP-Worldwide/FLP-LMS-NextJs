@@ -225,7 +225,7 @@ export default function SchedulePage() {
         <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
 
           {/* HEADER */}
-          <div className="grid grid-cols-9 gap-4 px-4 py-3 text-sm font-medium text-gray-600 bg-gray-50">
+          <div className="grid grid-cols-9 max-md:min-w-[860px] gap-4 px-4 py-3 text-sm font-medium text-gray-600 bg-gray-50">
             <div>Date</div>
             <div>Time</div>
             <div>Batch</div>
@@ -265,7 +265,7 @@ export default function SchedulePage() {
                 return (
                   <div
                     key={item.id}
-                    className="relative grid grid-cols-9 gap-4 px-4 py-4 text-sm items-center hover:bg-gray-50 transition"
+                    className="relative grid grid-cols-9 max-md:min-w-[860px] gap-4 px-4 py-4 text-sm items-center hover:bg-gray-50 transition"
                   >
 
                     {/* LEFT STATUS STRIP */}
@@ -400,7 +400,7 @@ export default function SchedulePage() {
         </div>
           {showRescheduleModal && (
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-              <div className="bg-white w-[500px] rounded-xl shadow-lg">
+              <div className="bg-white max-h-[90dvh] overflow-y-auto w-[500px] max-w-[calc(100vw-1rem)] rounded-xl shadow-lg">
 
                 {/* HEADER */}
                 <div className="flex justify-between items-center px-6 py-4 border-b">
@@ -429,7 +429,7 @@ export default function SchedulePage() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-sm text-gray-600">Start Time *</label>
                       <input

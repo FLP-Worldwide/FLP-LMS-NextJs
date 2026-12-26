@@ -145,8 +145,8 @@ const [filters, setFilters] = useState({
   return (
     <div className="space-y-4 p-6">
       {/* ================= FILTER ROW ================= */}
-      <div className="flex bg-white p-4 rounded-xl border border-gray-200 justify-between">
-        <div className="grid grid-cols-6 gap-4">
+      <div className="flex max-sm:flex-col gap-4 bg-white p-4 rounded-xl border border-gray-200 justify-between">
+        <div className="grid grid-cols-1 sm:grid-cols-6 gap-4">
           {/* Course */}
           <select
             className="soft-select"
@@ -443,7 +443,7 @@ const [filters, setFilters] = useState({
       onClose={() => setEditExam(null)}
       className="max-w-2xl"
     >
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
         {/* Exam Date */}
         <div>
@@ -496,7 +496,7 @@ const [filters, setFilters] = useState({
           />
         </div>
           {/* Subjects & Marks (Read Only) */}
-          <div className="col-span-2 pt-4">
+          <div className="sm:col-span-2 pt-4">
             <label className="soft-label">Subjects & Marks</label>
 
             <div className="space-y-2 mt-2">
@@ -514,7 +514,7 @@ const [filters, setFilters] = useState({
             </div>
           </div>
         {/* Description */}
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <label className="soft-label">Description</label>
           <textarea
             className="soft-input"

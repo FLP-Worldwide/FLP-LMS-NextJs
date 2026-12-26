@@ -263,7 +263,7 @@ Total Amount: {totalAmount}
 
 {/* TOP FORM */}
 
-<div className="grid grid-cols-3 gap-4 mb-4">
+<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
 
 <div>
 <label className="text-xs font-medium">
@@ -316,14 +316,14 @@ placeholder="Select"
 
 {/* TABLE HEADER */}
 
-<div className="grid grid-cols-12 bg-gray-50 px-3 py-2 text-xs font-medium border border-gray-200">
+<div className="max-sm:hidden grid grid-cols-12 bg-gray-50 px-3 py-2 text-xs font-medium border border-gray-200">
 
-<div className="col-span-1">#</div>
-<div className="col-span-3">Fee Type</div>
-<div className="col-span-3">Assign Date</div>
-<div className="col-span-2">Day/Month</div>
-<div className="col-span-2">Amount</div>
-<div className="col-span-1"></div>
+<div className="col-span-2 sm:col-span-1">#</div>
+<div className="col-span-6 sm:col-span-3">Fee Type</div>
+<div className="col-span-6 sm:col-span-3">Assign Date</div>
+<div className="col-span-5 sm:col-span-2">Day/Month</div>
+<div className="col-span-5 sm:col-span-2">Amount</div>
+<div className="col-span-2 sm:col-span-1"></div>
 
 </div>
 
@@ -335,11 +335,11 @@ key={i}
 className="grid grid-cols-12 gap-2 px-3 py-2 items-center border border-t-0 border-gray-200"
 >
 
-<div className="col-span-1 text-xs">
+<div className="col-span-2 sm:col-span-1 text-xs">
 {i+1}
 </div>
 
-<div className="col-span-3">
+<div className="col-span-10 sm:col-span-3">
 
 <select
 className="soft-select"
@@ -359,7 +359,9 @@ onChange={(e)=>updateInstallment(i,"fee_type_id",e.target.value)}
 
 </div>
 
-<div className="col-span-3">
+<div className="col-span-7 sm:col-span-3">
+
+<span className="text-xs font-medium sm:hidden">Assign Date</span>
 
 <select
 className="soft-select"
@@ -377,7 +379,9 @@ onChange={(e)=>updateInstallment(i,"assign_type",e.target.value)}
 
 </div>
 
-<div className="col-span-2">
+<div className="col-span-5 sm:col-span-2">
+
+<span className="text-xs font-medium sm:hidden">Day/Month</span>
 
 <input
 type="number"
@@ -388,7 +392,9 @@ onChange={(e)=>updateInstallment(i,"offset",e.target.value)}
 
 </div>
 
-<div className="col-span-2">
+<div className="col-span-10 sm:col-span-2">
+
+<span className="text-xs font-medium sm:hidden">Total Fees (Rs)</span>
 
 <input
 type="number"
@@ -399,7 +405,7 @@ onChange={(e)=>updateInstallment(i,"amount",e.target.value)}
 
 </div>
 
-<div className="col-span-1">
+<div className="col-span-2 sm:col-span-1">
 
 {installments.length > 1 && (
 

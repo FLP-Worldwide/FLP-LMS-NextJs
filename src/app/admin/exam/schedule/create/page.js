@@ -137,7 +137,7 @@ export default function CreateExamPage() {
   return (
     <div className="space-y-4 p-6">
       {/* ================= COURSE / BATCH ================= */}
-      <div className="grid grid-cols-5 gap-4 bg-white p-4 rounded-xl border border-gray-200">
+      <div className="grid grid-cols-1 sm:grid-cols-5 gap-4 bg-white p-4 rounded-xl border border-gray-200">
         <select
           className="soft-select"
           value={filters.course_id}
@@ -293,7 +293,7 @@ export default function CreateExamPage() {
                 Exam Schedule
                 </h4>
 
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {/* Date */}
                 <div>
                     <label className="text-xs text-gray-500">
@@ -401,7 +401,7 @@ export default function CreateExamPage() {
                     className="grid grid-cols-12 gap-2 items-end border-b pb-3 last:border-0"
                 >
                     {/* Subject */}
-                    <div className="col-span-3">
+                    <div className="col-span-12 sm:col-span-3">
                     <label className="text-xs text-gray-500">
                         Subject<span className="text-red-500">*</span>
                     </label>
@@ -428,7 +428,7 @@ export default function CreateExamPage() {
                     </div>
 
                     {/* Marks */}
-                    <div className="col-span-2">
+                    <div className="col-span-4 sm:col-span-2">
                     <label className="text-xs text-gray-500">
                         Marks<span className="text-red-500">*</span>
                     </label>
@@ -443,7 +443,7 @@ export default function CreateExamPage() {
                     </div>
 
                     {/* Topic */}
-                    <div className="col-span-2">
+                    <div className="col-span-8 sm:col-span-2">
                     <label className="text-xs text-gray-500">Topic</label>
                    <select
                       className="soft-input w-full"
@@ -465,7 +465,7 @@ export default function CreateExamPage() {
                     </div>
 
                     {/* Description */}
-                    <div className="col-span-3">
+                    <div className="col-span-7 sm:col-span-3">
                     <label className="text-xs text-gray-500">
                         Description
                     </label>
@@ -480,7 +480,7 @@ export default function CreateExamPage() {
                     </div>
 
                     {/* Room */}
-                    <div className="col-span-1">
+                    <div className="col-span-3 sm:col-span-1">
                     <label className="text-xs text-gray-500">Room</label>
                     <input
                         className="soft-input w-full"
@@ -493,7 +493,7 @@ export default function CreateExamPage() {
                     </div>
 
                     {/* Remove */}
-                    <div className="col-span-1 flex justify-center">
+                    <div className="col-span-2 sm:col-span-1 flex justify-center">
                     <button
                         onClick={() => removeSubject(i)}
                         className="text-red-500 text-lg"

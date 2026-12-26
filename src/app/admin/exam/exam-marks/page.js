@@ -13,7 +13,7 @@ export default function ExamMarksPage() {
   return (
     <div className="space-y-4 p-6">
       {/* ================= TOP BAR ================= */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-3">
         <div className="flex gap-3 items-center">
           <button
             onClick={() => setActiveTab("Schedule")}

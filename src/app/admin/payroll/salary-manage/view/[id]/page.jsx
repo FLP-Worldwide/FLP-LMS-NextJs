@@ -32,7 +32,7 @@ export default function ViewSalaryPage() {
   }, [userId]);
 
   return (
-    <div className="grid grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
       {/* LEFT USER CARD */}
       <div className="bg-white rounded-xl border border-gray-200 p-4">
         <div className="flex items-center gap-3 mb-4">
@@ -79,7 +79,7 @@ export default function ViewSalaryPage() {
       </div>
 
       {/* RIGHT SALARY DETAILS */}
-      <div className="col-span-2 space-y-4">
+      <div className="sm:col-span-2 space-y-4">
         <div className="bg-white rounded-xl border border-gray-200 p-4">
           <div className="flex justify-between text-sm font-medium">
             <span>
@@ -92,7 +92,7 @@ export default function ViewSalaryPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* GROSS */}
           {/* GROSS */}
           <div className="bg-white rounded-xl border border-gray-200 p-4">

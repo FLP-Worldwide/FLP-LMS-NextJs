@@ -14,7 +14,7 @@ export default function SubMenu({ items }) {
   };
 
   return (
-    <div className="flex gap-6 border-b border-gray-200">
+    <div className="flex gap-6 border-b border-gray-200 max-w-full overflow-x-auto whitespace-nowrap">
       {items.map((item) => {
         const itemType =
           new URLSearchParams(item.href.split("?")[1]).get("type") || "source";

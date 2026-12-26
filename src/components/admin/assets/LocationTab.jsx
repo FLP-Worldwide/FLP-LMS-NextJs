@@ -128,7 +128,7 @@ export default function LocationTab() {
       {/* MODAL */}
       {showModal && (
         <Modal title="Add Location" onClose={() => setShowModal(false)}>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="soft-label">
                 Location Name <span className="text-red-500">*</span>
@@ -153,7 +153,7 @@ export default function LocationTab() {
               />
             </div>
 
-            <div className="col-span-3">
+            <div className="sm:col-span-3">
               <label className="soft-label">Description</label>
               <input
                 className="soft-input"

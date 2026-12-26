@@ -390,7 +390,7 @@ export default function AdminPage() {
       
         {attendanceModal.open && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-            <div className="bg-white rounded-2xl w-96 p-6 shadow-xl">
+            <div className="bg-white max-h-[90dvh] overflow-y-auto rounded-2xl w-96 max-w-[calc(100vw-1rem)] p-6 shadow-xl">
 
             <div className="flex justify-between items-center mb-4">
                 <h3 className="font-semibold text-lg">
@@ -440,7 +440,7 @@ export default function AdminPage() {
         )}
         {viewModal.open && viewModal.batch && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-            <div className="bg-white rounded-2xl w-[600px] max-h-[80vh] overflow-y-auto p-6 shadow-xl">
+            <div className="bg-white rounded-2xl w-[600px] max-w-[calc(100vw-1rem)] max-h-[80vh] overflow-y-auto p-6 shadow-xl">
 
             {/* HEADER */}
             <div className="flex justify-between items-center mb-4">
@@ -497,7 +497,7 @@ export default function AdminPage() {
         )}
 {cancelModal.open && (
   <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-    <div className="bg-white rounded-2xl w-96 max-h-[80vh] overflow-y-auto p-6 shadow-xl">
+    <div className="bg-white rounded-2xl w-96 max-w-[calc(100vw-1rem)] max-h-[80vh] overflow-y-auto p-6 shadow-xl">
 
       <div className="flex justify-between items-center mb-4">
         <h3 className="font-semibold text-lg">

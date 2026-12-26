@@ -30,7 +30,7 @@ export default function AdvanceEnquiryFilter({
         </div>
 
         {/* BODY */}
-        <div className="p-4 grid grid-cols-2 gap-4">
+        <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field label="Status">
             <select
               className="soft-select"

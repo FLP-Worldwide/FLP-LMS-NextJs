@@ -254,7 +254,8 @@ export default function ViewTeacherDetailPage() {
               "Saturday",
             ].map((d) => (
               <div key={d} className="text-center">
-                {d}
+                {d.slice(0, 3)}
+                <span className="max-md:hidden">{d.slice(3)}</span>
               </div>
             ))}
           </div>

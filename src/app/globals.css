@@ -130,3 +130,21 @@ body {
 .erp-scroll:hover::-webkit-scrollbar {
   width: 6px;
 }
+
+/* ===== Phones =====
+   For all pages of the panel. What needs its own order on a phone says so in its class names. */
+@media (max-width: 767px) {
+  /* Smaller text makes iPhones zoom in as soon as somebody types. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  .ant-select,
+  .ant-picker-input > input {
+    font-size: 16px !important;
+  }
+
+  /* A wide table is moved sideways inside its own box, not together with the whole page. */
+  .admin-page :has(> table) {
+    overflow-x: auto;
+  }
+}

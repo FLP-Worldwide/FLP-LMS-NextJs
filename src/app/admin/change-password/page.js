@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSession } from "next-auth/react";
 import { Button, Form, Input, message } from "antd";
 import { useAdmin } from "@/context/AdminContext";
 import { api } from "@/utils/api";
@@ -8,6 +9,7 @@ import { apiError } from "@/lib/apiError";
 
 export default function ChangePasswordPage() {
   const { setMe } = useAdmin();
+  const { update } = useSession();
   const [form] = Form.useForm();
   const [saving, setSaving] = useState(false);
   const [toast, holder] = message.useMessage();
@@ -16,6 +18,8 @@ export default function ChangePasswordPage() {
     setSaving(true);
     try {
       const res = await api.put("/me/password", values);
+      // The new password ends all other logins; this one goes on with the token that came with the answer.
+      await update({ accessToken: res.data.data.access_token });
       setMe((me) => ({ ...me, must_change_password: false }));
       form.resetFields();
       toast.success(res.data.message);

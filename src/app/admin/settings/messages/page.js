@@ -12,6 +12,7 @@ const KINDS = {
   attendance: "Attendance marked",
   reminder: "Attendance reminder",
   attendance_reminder: "Attendance reminder",
+  login_code: "Login code",
   test: "Test",
 };
 

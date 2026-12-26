@@ -119,7 +119,7 @@ const fetchPayments = async (studentId) => {
       </div>
 
       {/* FILTER CARD (same as Assign Fees) */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 grid grid-cols-4 gap-4">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 grid grid-cols-1 sm:grid-cols-4 gap-4">
         <select
           className="soft-select"
           value={filters.course_id}
@@ -316,10 +316,10 @@ const fetchPayments = async (studentId) => {
       </PrimaryButton>
     }
   >
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {/* PAYMENT MODE */}
       <select
-        className="soft-select col-span-2"
+        className="soft-select sm:col-span-2"
         value={paymentForm.payment_mode}
         onChange={(e) =>
           setPaymentForm({ ...paymentForm, payment_mode: e.target.value })
@@ -384,7 +384,7 @@ const fetchPayments = async (studentId) => {
       {/* TRANSACTION REF */}
       {paymentForm.payment_mode !== "CASH" && (
         <input
-          className="soft-input col-span-2"
+          className="soft-input sm:col-span-2"
           placeholder="Transaction Reference"
           value={paymentForm.transaction_reference}
           onChange={(e) =>
@@ -398,7 +398,7 @@ const fetchPayments = async (studentId) => {
 
       {/* REMARKS */}
       <input
-        className="soft-input col-span-2"
+        className="soft-input sm:col-span-2"
         placeholder="Remarks"
         value={paymentForm.remarks}
         onChange={(e) =>

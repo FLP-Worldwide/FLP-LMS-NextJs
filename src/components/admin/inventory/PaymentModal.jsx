@@ -61,7 +61,7 @@ const submit = async () => {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-xl w-[600px]">
+      <div className="bg-white max-h-[90dvh] overflow-y-auto rounded-xl w-[600px] max-w-[calc(100vw-1rem)]">
         {/* HEADER */}
         <div className="px-6 py-4 border-b flex justify-between">
           <h3 className="text-lg font-medium">
@@ -71,7 +71,7 @@ const submit = async () => {
         </div>
 
         {/* BODY */}
-        <div className="p-6 grid grid-cols-2 gap-4">
+        <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="soft-label">Date *</label>
             <input
@@ -125,7 +125,7 @@ const submit = async () => {
             />
           </div>
 
-          <div className="col-span-2">
+          <div className="sm:col-span-2">
             <label className="soft-label">Note</label>
             <textarea
               className="soft-input"

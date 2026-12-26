@@ -118,13 +118,13 @@ const save = async () => {
 
 
   return (
-    <div className="flex bg-gray-50 min-h-screen">
+    <div className="flex max-md:flex-col bg-gray-50 min-h-screen">
 
       {/* ================= SIDEBAR ================= */}
-      <div className="w-64 bg-white border-r border-gray-200 p-6 sticky top-0 h-screen">
-        <div className="text-lg font-semibold mb-6">Settings</div>
+      <div className="md:w-64 md:flex-shrink-0 md:h-screen bg-white md:sticky md:top-0 max-md:border-b md:border-r border-gray-200 p-4 md:p-6">
+        <div className="text-lg font-semibold mb-3 md:mb-6">Settings</div>
 
-        <div className="space-y-3 text-sm">
+        <div className="max-md:flex max-md:flex-wrap max-md:gap-x-5 max-md:gap-y-2 md:space-y-3 text-sm">
           <div onClick={() => scrollTo("class")} className="cursor-pointer hover:text-blue-600">Class Setting</div>
           <div onClick={() => scrollTo("homework")} className="cursor-pointer hover:text-blue-600">Homework Setting</div>
           <div onClick={() => scrollTo("attendance")} className="cursor-pointer hover:text-blue-600">Attendance</div>
@@ -134,7 +134,7 @@ const save = async () => {
       </div>
 
       {/* ================= MAIN CONTENT ================= */}
-      <div className="flex-1 p-4 space-y-3">
+      <div className="flex-1 min-w-0 p-4 space-y-3">
 
         {/* CLASS SETTINGS */}
         <Section id="class" title="Class Settings">
@@ -145,7 +145,7 @@ const save = async () => {
                 Student Batch Expiry Notification
               </div>
 
-              <div className="flex gap-6">
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
                 <label className="flex items-center gap-2">
                  <input
                     type="checkbox"
@@ -314,7 +314,7 @@ const save = async () => {
 
             <div>
               <div className="font-medium mb-2">Absent Students</div>
-              <div className="flex gap-6">
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
                 <label><input
                     type="checkbox"
                     checked={form.sms_absent_students}
@@ -387,7 +387,7 @@ const save = async () => {
         <Section id="push" title="Push Notifications">
           <div className="space-y-4 text-sm">
             <div className="font-medium">Absent Student</div>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
               <label><input
                     type="checkbox"
                     checked={form.push_absent_students}

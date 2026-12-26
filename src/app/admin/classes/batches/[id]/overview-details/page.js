@@ -458,7 +458,7 @@ const upcomingExams = React.useMemo(() => {
     <div className="space-y-6 p-4">
     
       {/* ================= TABS ================= */}
-      <div className="flex gap-6 border-b border-gray-200 text-sm">
+      <div className="flex gap-6 border-b border-gray-200 text-sm max-w-full overflow-x-auto whitespace-nowrap">
         {["Overview", "Students", "Announcement", "Assignment"].map(
           (tab) => (
             <button
@@ -1132,7 +1132,7 @@ const upcomingExams = React.useMemo(() => {
           </div>
 
           {announcementForm.schedule_for_later && (
-            <div className="grid grid-cols-3 gap-4 mt-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
 
               {/* Date */}
               <div>
@@ -1243,9 +1243,9 @@ const upcomingExams = React.useMemo(() => {
                   : `Add batch for Category/Course: ${activeCourse?.name}`
               }
               onClose={() => setShowBatchModal(false)}
-              className="h-[80vh] max-h-[80vh] w-3/4 overflow-y-scroll" 
+              className="h-[80vh] max-h-[80vh] w-full sm:w-3/4 overflow-y-scroll" 
             >
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
     
                 <div className="col-span-1">
                   <label className="soft-label">Batch Name *</label>

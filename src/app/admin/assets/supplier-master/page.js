@@ -262,7 +262,7 @@ const handleDownloadSuppliers = async () => {
           title={editingId ? "Edit Supplier" : "Add Supplier"}
           onClose={() => setShowModal(false)}
         >
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
             <div>
               <label className="soft-label">Company Name *</label>
@@ -352,7 +352,7 @@ const handleDownloadSuppliers = async () => {
             </div>
 
 
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="soft-label">Address *</label>
               <input
                 className="soft-input"

@@ -174,6 +174,7 @@ export default function StaffForm({ userId }) {
               <Form.Item key={name} label={label} extra="PDF or photo, up to 2 MB">
                 <input
                   type="file"
+                  className="w-full"
                   accept=".pdf,.jpg,.jpeg,.png"
                   onChange={(e) => setFiles((all) => ({ ...all, [name]: e.target.files[0] }))}
                 />

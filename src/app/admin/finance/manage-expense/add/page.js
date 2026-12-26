@@ -316,7 +316,7 @@ const saveExpense = async () => {
                 Choose Payment Mode <span className="text-red-500">*</span>
             </label>
 
-            <div className="flex gap-6 mt-2">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-2">
                 {["Cash", "Bank", "Cheque", "Card"].map((mode) => (
                 <label key={mode} className="flex items-center gap-2 cursor-pointer">
                     <input
@@ -337,7 +337,7 @@ const saveExpense = async () => {
         
 
 
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           {/* Payee */}
           <div>
            <div className="flex justify-between items-center">
@@ -658,7 +658,7 @@ const saveExpense = async () => {
 
 {showPayeeModal && (
   <Modal title="Add Payee" onClose={() => setShowPayeeModal(false)}>
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div>
         <label className="soft-label">Title</label>
         <select
@@ -735,7 +735,7 @@ const saveExpense = async () => {
         />
       </div>
 
-      <div className="col-span-3">
+      <div className="sm:col-span-3">
         <label className="soft-label">Address</label>
         <input
           className="soft-input"

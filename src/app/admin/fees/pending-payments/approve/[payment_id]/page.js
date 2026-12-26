@@ -215,7 +215,7 @@ export default function ApprovePaymentPage() {
       </div>
 
       {/* ================= PAYMENT DETAILS ================= */}
-      <div className="bg-white p-4 rounded-xl border border-gray-200 grid grid-cols-3 gap-4 text-sm">
+      <div className="bg-white p-4 rounded-xl border border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
         <div>
           <label>Payment Mode</label>
           <input className="soft-input" value={payment.payment_mode} disabled />

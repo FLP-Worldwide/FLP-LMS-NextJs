@@ -64,7 +64,7 @@ export default function Page() {
   return (
     <div className="space-y-4 p-6">
       {/* TOP BAR */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex max-lg:flex-wrap items-center justify-between gap-4">
         {/* SEARCH */}
         <div className="relative w-72">
           <input
@@ -77,12 +77,10 @@ export default function Page() {
         </div>
 
         {/* NOTE */}
-        <div className="flex-1">
-          <div className="bg-orange-50 border border-orange-200 text-orange-800 px-4 py-2 rounded-lg text-sm flex items-center gap-2">
-            <span className="font-semibold">Note :</span>
-            Faculty having multiple role, will get displayed only in
-            <strong className="ml-1">Faculty list</strong> while in
-            <strong className="ml-1">Sales / Allocate</strong>.
+        <div className="flex-1 max-lg:order-last max-lg:basis-full">
+          <div className="bg-orange-50 border border-orange-200 text-orange-800 px-4 py-2 rounded-lg text-sm">
+            <strong>Note:</strong> Faculty having multiple role, will get displayed only in <strong>Faculty list</strong> while in{" "}
+            <strong>Sales / Allocate</strong>.
           </div>
         </div>
 

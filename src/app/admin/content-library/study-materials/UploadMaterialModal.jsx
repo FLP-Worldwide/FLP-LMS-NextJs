@@ -115,7 +115,7 @@ export default function UploadMaterialModal({ onClose, defaultClass }) {
     <Modal title="Upload Files" onClose={onClose} className="max-w-6xl">
       <div className="space-y-6 p-2">
 
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <Select
             label="Standard *"
             value={form.class_id}

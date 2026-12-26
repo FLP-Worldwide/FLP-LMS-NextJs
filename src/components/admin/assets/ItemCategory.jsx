@@ -320,7 +320,7 @@ const handleDownloadCategories = async () => {
       {/* ================= CATEGORY MODAL (TOP) ================= */}
       {showCategoryModal && (
         <Modal title="Add Item Category" onClose={() => setShowCategoryModal(false)} zIndex={100}>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="soft-label">Category Name *</label>
               <input
@@ -343,7 +343,7 @@ const handleDownloadCategories = async () => {
               />
             </div>
 
-            <div className="col-span-3">
+            <div className="sm:col-span-3">
               <label className="soft-label">Description</label>
               <input
                 className="soft-input"
@@ -374,7 +374,7 @@ const handleDownloadCategories = async () => {
       {/* ================= ASSET MODAL ================= */}
       {showAssetModal && (
         <Modal title="Add Asset" onClose={() => setShowAssetModal(false)}>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             
              <div>
               <label className="soft-label">Location</label>

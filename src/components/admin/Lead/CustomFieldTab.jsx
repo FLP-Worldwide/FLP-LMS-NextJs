@@ -240,7 +240,7 @@ const saveReason = async () => {
           }
           onClose={() => setShowModal(false)}
         >
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* LABEL */}
             <div>
               <label className="text-xs text-gray-500">Label *</label>

@@ -69,20 +69,20 @@ export default function HomePage() {
   return (
     <>
     <div
-      className="min-h-[90vh] bg-contain bg-right bg-no-repeat"
+      className="md:min-h-[90vh] bg-contain bg-right bg-no-repeat max-md:!bg-none"
       style={{
         backgroundImage: "url('/home-img.png')",
       }}
     >
     <div className="h-full">
-      <div className="p-8">
-      <div className="flex justify-between items-start">
+      <div className="p-4 md:p-8">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6">
 
         {/* ================= LEFT SIDE ================= */}
-        <div className="space-y-6 px-6 py-2">
+        <div className="space-y-4 md:space-y-6 md:px-6 py-2">
 
           {/* GREETING */}
-          <h1 className="text-3xl font-semibold text-blue-600">
+          <h1 className="text-2xl md:text-3xl font-semibold text-blue-600">
             {greeting}, {me?.name}
           </h1>
 
@@ -100,7 +100,7 @@ export default function HomePage() {
         </div>
 
         {/* ================= RIGHT SIDE CALENDAR ================= */}
-        <div className="bg-white shadow-xl rounded-lg p-6 w-80">
+        <div className="bg-white shadow-xl rounded-lg p-6 w-full md:w-80 md:flex-shrink-0">
 
           {/* HEADER */}
           <div className="flex items-center gap-3 mb-4">

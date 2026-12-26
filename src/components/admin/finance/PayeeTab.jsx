@@ -137,7 +137,7 @@ export default function PayeeTab() {
       {/* MODAL */}
       {showModal && (
         <Modal title="Add Payee" onClose={() => setShowModal(false)}>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* TITLE */}
             <div>
               <label className="soft-label">Title</label>
@@ -225,7 +225,7 @@ export default function PayeeTab() {
             </div>
 
             {/* ADDRESS */}
-            <div className="col-span-3">
+            <div className="sm:col-span-3">
               <label className="soft-label">Address</label>
               <input
                 className="soft-input"

@@ -199,7 +199,7 @@ useEffect(() => {
 
         {/* SCHEDULE */}
         <Section title="Schedule">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <DateTime
               label="Publish Date & Time"
               date={form.publish_date}
@@ -233,7 +233,7 @@ useEffect(() => {
 
         {/* BATCH */}
         <Section title="Batch">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Select
               label="Course *"
               options={courses}
@@ -307,7 +307,7 @@ useEffect(() => {
             </div>
 
             {links.map((link, index) => (
-              <div key={index} className="grid grid-cols-2 gap-3">
+              <div key={index} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                 <input
                   type="text"

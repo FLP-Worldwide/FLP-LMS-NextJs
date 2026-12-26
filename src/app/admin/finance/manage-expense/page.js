@@ -225,7 +225,7 @@ const handleDownloadExcel = async () => {
 
           {viewExpense && (
           <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-            <div className="bg-white w-[900px] rounded-xl shadow-lg p-6 relative">
+            <div className="bg-white max-h-[90dvh] overflow-y-auto w-[900px] max-w-[calc(100vw-1rem)] rounded-xl shadow-lg p-6 relative">
 
               {/* CLOSE */}
               <button

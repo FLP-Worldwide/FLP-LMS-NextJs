@@ -55,11 +55,11 @@ export default function AssignmentFilters({ onApply }) {
   }, [filters.batch_id]);
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-4 flex gap-3 items-center">
+    <div className="bg-white rounded-xl border border-gray-200 p-4 flex max-sm:flex-col gap-3 sm:items-center">
 
       {/* COURSE */}
       <select
-        className="soft-select w-56"
+        className="soft-select sm:w-56"
         value={filters.course_id}
         onChange={(e) =>
           setFilters({
@@ -79,7 +79,7 @@ export default function AssignmentFilters({ onApply }) {
 
       {/* BATCH */}
       <select
-        className="soft-select w-44"
+        className="soft-select sm:w-44"
         value={filters.batch_id}
         disabled={!filters.course_id}
         onChange={(e) =>
@@ -100,7 +100,7 @@ export default function AssignmentFilters({ onApply }) {
 
       {/* SUBJECT */}
       <select
-        className="soft-select w-44"
+        className="soft-select sm:w-44"
         value={filters.subject_id}
         disabled={!filters.batch_id}
         onChange={(e) =>

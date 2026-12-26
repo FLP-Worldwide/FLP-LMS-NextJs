@@ -115,7 +115,7 @@ export default function AssignConcessionTab() {
   return (
     <div className="space-y-4 p-6">
       {/* ================= RADIO ================= */}
-      <div className="flex gap-6 text-sm">
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <label className="flex items-center gap-2 cursor-pointer">
           <input
             type="radio"

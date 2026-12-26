@@ -222,7 +222,7 @@ export default function StudentViewPage() {
         </div>
 
         {/* ================= TABS ================= */}
-        <div className="flex gap-6 border-b text-sm">
+        <div className="flex gap-6 border-b text-sm max-w-full overflow-x-auto whitespace-nowrap">
           {TABS.map((tab) => (
             <button
               key={tab}
@@ -341,7 +341,7 @@ export default function StudentViewPage() {
 
       {showModal && (
         <Modal title="Edit Student Profile" onClose={() => setShowModal(false)}>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="soft-label">Student Name</label>
               <input
@@ -494,7 +494,7 @@ export default function StudentViewPage() {
               />
             </div>
 
-            <div className="col-span-3">
+            <div className="sm:col-span-3">
               <label className="soft-label">Address</label>
               <input
                 className="soft-input"
@@ -527,7 +527,7 @@ export default function StudentViewPage() {
               />
             </div>
 
-            <div className="col-span-3">
+            <div className="sm:col-span-3">
               <label className="soft-label">Remarks</label>
               <input
                 className="soft-input"

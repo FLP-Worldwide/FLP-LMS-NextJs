@@ -327,7 +327,7 @@ const openEdit = async (row) => {
           title={editingId ? "Edit Purchase Asset" : "Add Purchase Asset"}
           onClose={() => setShowModal(false)}
         >
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
             {/* SUPPLIER */}
             <div>

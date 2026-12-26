@@ -6,6 +6,7 @@ import { Button, Form, Input, message, Spin } from "antd";
 import { useAdmin } from "@/context/AdminContext";
 import { api } from "@/utils/api";
 import { apiError } from "@/lib/apiError";
+import { sameNumber } from "@/lib/phone";
 
 export default function ProfilePage() {
   const { setMe } = useAdmin();
@@ -15,6 +16,7 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [toast, holder] = message.useMessage();
   const email = Form.useWatch("email", form);
+  const phone = Form.useWatch("phone", form);
 
   useEffect(() => {
     api
@@ -40,6 +42,10 @@ export default function ProfilePage() {
 
   if (failed) return <div className="p-6 text-red-600">{failed}</div>;
   if (!profile) return <Spin className="p-10" />;
+
+  // Both can be used to log in, so changing one needs the password.
+  const newLogin =
+    (email !== undefined && email !== profile.email) || (phone !== undefined && !sameNumber(phone, profile.phone));
 
   const facts = [
     ["Role", profile.role],
@@ -78,17 +84,17 @@ export default function ProfilePage() {
           <Form.Item name="name" label="Name" rules={[{ required: true }]}>
             <Input maxLength={200} autoComplete="name" />
           </Form.Item>
-          <Form.Item name="phone" label="Mobile number">
+          <Form.Item name="phone" label="Mobile number" extra="For WhatsApp messages, and to log in with a WhatsApp code.">
             <Input maxLength={20} inputMode="tel" autoComplete="tel" />
           </Form.Item>
           <Form.Item name="email" label="Email (login)" rules={[{ required: true, type: "email" }]}>
             <Input autoComplete="email" />
           </Form.Item>
-          {email !== undefined && email !== profile.email && (
+          {newLogin && (
             <Form.Item
               name="current_password"
               label="Current password"
-              extra="Needed because you log in with your email."
+              extra="Needed because you log in with your email or mobile number."
               rules={[{ required: true }]}
             >
               <Input.Password autoComplete="current-password" />

@@ -4,7 +4,7 @@ import { Form, Input, Select, Typography } from "antd";
 import ChannelCard from "./ChannelCard";
 
 /* WhatsApp only delivers texts it approved before. The values are filled in by the API in this order. */
-const TEMPLATES = {
+const UTILITY_TEMPLATES = {
   attendance: {
     label: "Attendance marked (to the admin)",
     text: (v) => `Attendance: ${v("name", 1)} was marked ${v("status", 2)} on ${v("time", 3)} at ${v("place", 4)}. If this is not true, mark it as fake in the panel.`,
@@ -15,6 +15,11 @@ const TEMPLATES = {
   },
 };
 
+const TEST_OPTIONS = [
+  ...Object.entries(UTILITY_TEMPLATES).map(([value, { label }]) => ({ value, label })),
+  { value: "login_code", label: "Login code" },
+];
+
 const DEFAULTS = {
   provider: "zoho",
   region: "in",
@@ -23,6 +28,7 @@ const DEFAULTS = {
   phone_number_id: "",
   attendance_template: "staff_attendance",
   reminder_template: "attendance_reminder",
+  login_code_template: "login_code",
   is_active: true,
 };
 
@@ -76,7 +82,7 @@ export default function WhatsAppChannel({ saved, reload }) {
         Create these two as &quot;Utility&quot; templates in {provider === "zoho" ? "Zoho" : "WhatsApp Manager"} and wait until
         WhatsApp approves them. Then enter their names here.
       </p>
-      {Object.entries(TEMPLATES).map(([key, template]) => (
+      {Object.entries(UTILITY_TEMPLATES).map(([key, template]) => (
         <Form.Item
           key={key}
           name={`${key}_template`}
@@ -90,6 +96,19 @@ export default function WhatsAppChannel({ saved, reload }) {
           <Input />
         </Form.Item>
       ))}
+      <Form.Item
+        name="login_code_template"
+        label="Login code (to staff who log in with WhatsApp)"
+        extra={
+          <>
+            Create this one as an &quot;Authentication&quot; template with a &quot;Copy code&quot; button. WhatsApp writes the text
+            itself, for example &quot;123456 is your verification code.&quot; Leave it empty if staff should only log in with their
+            email.
+          </>
+        }
+      >
+        <Input />
+      </Form.Item>
     </>
   );
 
@@ -97,17 +116,18 @@ export default function WhatsAppChannel({ saved, reload }) {
     <ChannelCard
       channel="whatsapp"
       title="WhatsApp"
-      hint="Tells the admin when staff mark their attendance, and reminds staff who have not."
+      hint="Tells the admin when staff mark their attendance, reminds staff who have not, and sends login codes."
       saved={saved}
       form={form}
-      defaults={DEFAULTS}
+      // An account that was saved before login codes existed has no such template yet.
+      defaults={saved ? { ...DEFAULTS, login_code_template: "" } : DEFAULTS}
       fields={fields}
       test={{
         placeholder: "9876543210",
         defaults: { template: "attendance" },
         extra: (
           <Form.Item name="template">
-            <Select className="!w-56" options={Object.entries(TEMPLATES).map(([key, { label }]) => ({ value: key, label }))} />
+            <Select className="!w-56" options={TEST_OPTIONS} />
           </Form.Item>
         ),
       }}

@@ -467,7 +467,7 @@ export default function BatchPage() {
               setCourseForm(emptyCourseForm);
             }}
         >
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
             <div>
               <label className="soft-label">Category/Course Name *</label>
@@ -501,7 +501,7 @@ export default function BatchPage() {
               </select>
             </div>
 
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="soft-label">Short Description</label>
               <input
                 className="soft-input"
@@ -515,7 +515,7 @@ export default function BatchPage() {
               />
             </div>
 
-            <div className="col-span-2 flex items-center gap-2">
+            <div className="sm:col-span-2 flex items-center gap-2">
               <input
                 type="checkbox"
                 checked={courseForm.show_on_registration}
@@ -553,9 +553,9 @@ export default function BatchPage() {
         <Modal
           title={`Add batch for Category/Course: ${activeCourse?.name}`}
           onClose={() => setShowBatchModal(false)}
-          className="h-[80vh] max-h-[80vh] w-3/4 overflow-y-scroll" 
+          className="h-[80vh] max-h-[80vh] w-full sm:w-3/4 overflow-y-scroll" 
         >
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
 
             <div className="col-span-1">
               <label className="soft-label">Batch Name *</label>

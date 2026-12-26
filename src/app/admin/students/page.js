@@ -356,7 +356,7 @@ useEffect(() => {
           placeholder="Search By Name/Contact No/Student ID"
           value={search}
           onChange={(e) => applySearch(e.target.value)}
-          className="border border-gray-200 rounded px-3 py-2 text-sm w-72"
+          className="border border-gray-200 rounded px-3 py-2 text-sm w-72 min-w-0"
         />
 
         <button
@@ -369,7 +369,7 @@ useEffect(() => {
       </div>
 
 
-      <div className="flex items-start justify-between">
+      <div className="flex max-sm:flex-col gap-3 sm:items-start justify-between">
         <div>
           <h2 className="text-xl font-semibold">Students</h2>
           <p className="text-sm text-gray-500">
@@ -445,7 +445,7 @@ useEffect(() => {
       </div>
 
       {showQuickFilter && (
-        <div className="flex items-center gap-3 bg-white p-4 rounded-lg border border-gray-200">
+        <div className="flex flex-wrap items-center gap-3 bg-white p-4 rounded-lg border border-gray-200">
           
           <select
             className="border border-gray-200 rounded px-3 py-2 text-sm"
@@ -560,7 +560,7 @@ useEffect(() => {
                       <img
                         src={s.photo}
                         alt={s.name}
-                        className="w-9 h-9 rounded-full"
+                        className="w-9 h-9 max-w-none rounded-full"
                       />
                       <div>
                         <div className="text-sm font-medium">{s.name}</div>
@@ -731,7 +731,7 @@ useEffect(() => {
                 <option value="left">Left</option>
               </select>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                 {/* STANDARD */}
                 <select
@@ -849,7 +849,7 @@ useEffect(() => {
               {/* ADDRESS */}
               <h4 className="font-semibold text-gray-700">Address</h4>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input
                   className="soft-input"
                   placeholder="Country"
@@ -869,7 +869,7 @@ useEffect(() => {
                 />
 
                 <input
-                  className="soft-input col-span-2"
+                  className="soft-input sm:col-span-2"
                   placeholder="City"
                   value={advanceFilter.city}
                   onChange={(e) =>
@@ -881,7 +881,7 @@ useEffect(() => {
               {/* DATE */}
               <h4 className="font-semibold text-gray-700">Admission Date</h4>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input
                   type="date"
                   className="soft-input"

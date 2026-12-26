@@ -51,10 +51,10 @@ export default function StudyMaterialPage() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-64px)] bg-white">
+    <div className="flex max-md:flex-col md:h-[calc(100vh-64px)] bg-white">
 
       {/* ================= LEFT CLASSES ================= */}
-      <div className="w-72 border-r border-gray-200 bg-gray-50 p-2 space-y-1">
+      <div className="md:w-72 max-md:max-h-56 overflow-y-auto max-md:border-b md:border-r border-gray-200 bg-gray-50 p-2 space-y-1">
         {classes.map((c) => (
           <div
             key={c.id}
@@ -71,7 +71,7 @@ export default function StudyMaterialPage() {
       </div>
 
       {/* ================= RIGHT CONTENT ================= */}
-      <div className="flex-1 p-6 space-y-4 overflow-y-auto">
+      <div className="flex-1 min-w-0 p-4 md:p-6 space-y-4 overflow-y-auto">
 
         {/* HEADER */}
         <div className="flex justify-between items-center">
@@ -110,7 +110,7 @@ export default function StudyMaterialPage() {
                 </h3>
 
                 {/* MATERIAL GRID */}
-                <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {group.materials.map((m) => (
                     <div
                       key={m.id}

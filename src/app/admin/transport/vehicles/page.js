@@ -194,7 +194,7 @@ export default function VehiclesPage() {
       {/* ================= CREATE MODAL ================= */}
       {showCreate && (
         <Modal onClose={() => setShowCreate(false)} title="Add Vehicle">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
               className="soft-input"
               placeholder="Vehicle Number"
