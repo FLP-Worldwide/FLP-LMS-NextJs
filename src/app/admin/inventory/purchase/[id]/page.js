@@ -64,7 +64,7 @@ export default function PurchaseViewPage() {
       </div>
 
       {/* MAIN GRID */}
-      <div className="grid grid-cols-3 gap-6 items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-stretch">
         {/* LEFT COLUMN */}
         <div className="h-full flex flex-col gap-6">
           {/* FROM */}
@@ -123,7 +123,7 @@ export default function PurchaseViewPage() {
         </div>
 
         {/* RIGHT COLUMN */}
-        <div className="col-span-2 h-full flex flex-col gap-6">
+        <div className="sm:col-span-2 h-full flex flex-col gap-6">
           {/* ITEMS TABLE */}
           <div className="bg-white border border-gray-200 rounded-xl overflow-hidden flex-1">
             <table className="w-full text-sm">

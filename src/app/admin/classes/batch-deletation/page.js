@@ -63,7 +63,7 @@ export default function Page() {
 
       {/* ================= CARDS ================= */}
       {!view && (
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div
             onClick={openDelete}
             className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm cursor-pointer"

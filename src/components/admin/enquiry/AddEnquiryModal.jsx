@@ -233,7 +233,7 @@ const saveSource = async () => {
         <div className="lg:col-span-2 space-y-4">
           <h4 className="font-semibold text-sm">Basic Details</h4>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Source">
               <div className="flex gap-2 items-center">
                 <select
@@ -388,7 +388,7 @@ const saveSource = async () => {
           </div>
 
           {/* ADDRESS */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Field label="Current Address">
               <textarea className="soft-input soft-textarea-sm" placeholder="Current Address"
               value={form.current_address}
@@ -413,7 +413,7 @@ const saveSource = async () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Alternate Contact">
               <input className="soft-input soft-input-sm" placeholder="Alternate Contact"
               value={form.alternate_contact}
@@ -438,7 +438,7 @@ const saveSource = async () => {
             </Field>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Birth Place">
               <input className="soft-input soft-input-sm" placeholder="Birth Place"
               value={form.birth_place}
@@ -483,7 +483,7 @@ const saveSource = async () => {
 
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Religion">
             <select
                 className="soft-select soft-input-sm"
@@ -532,7 +532,7 @@ const saveSource = async () => {
           {/* PARENT DETAILS */}
           <h4 className="font-semibold text-sm pt-3">Parent Details</h4>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Parent Name">
               <input className="soft-input soft-input-sm"  placeholder="Parent Name" 
               value={form.parent_name}
@@ -595,7 +595,7 @@ const saveSource = async () => {
           {/* DOCUMENTS */}
           <h4 className="font-semibold text-sm pt-3">Documents</h4>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Student Photo">
               <input type="file" className="soft-input soft-input-sm" placeholder="Student Photo" 
               value={form.student_photo}

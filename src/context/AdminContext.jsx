@@ -15,6 +15,9 @@ const AdminContext = createContext(null);
 export function AdminProvider({ children }) {
   const { data: session, status } = useSession();
 
+  // Not the token itself: it is renewed every hour, and the page must not load again for that.
+  const loggedIn = Boolean(session?.accessToken);
+
   const [me, setMe] = useState(null);
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -24,7 +27,7 @@ export function AdminProvider({ children }) {
     if (status === "loading") return;
 
     // if user is not authenticated
-    if (!session?.accessToken) {
+    if (!loggedIn) {
       setMe(null);
       setDashboard(null);
       setLoading(false);
@@ -51,7 +54,7 @@ export function AdminProvider({ children }) {
     }
 
     loadDashboard();
-  }, [session?.accessToken, status]);
+  }, [loggedIn, status]);
 
   return (
     <AdminContext.Provider

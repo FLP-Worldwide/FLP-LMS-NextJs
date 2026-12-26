@@ -219,7 +219,7 @@ export default function Page() {
     <div className="space-y-6 px-6 py-2">
       <h2 className="text-xl font-semibold">Add Sale</h2>
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {/* LEFT FORM */}
         <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
           <div>
@@ -326,10 +326,10 @@ export default function Page() {
         </div>
 
         {/* RIGHT SIDE */}
-        <div className="col-span-2 space-y-6">
+        <div className="sm:col-span-2 space-y-6">
           {/* CATEGORY / ITEM */}
           <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <select
                 className="soft-select"
                 value={form.category_id}
@@ -472,7 +472,7 @@ export default function Page() {
           {/* PAYMENT DETAILS */}
           {form.payment_status === "paid" && (
             <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <input
                   className="soft-input"
                   placeholder="Reference No"

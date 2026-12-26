@@ -42,7 +42,7 @@ export default function Page() {
 
       {/* FILTER BAR */}
 <div className="bg-white p-4 rounded-xl border border-gray-200">
-  <div className="grid grid-cols-5 gap-3 items-end">
+  <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
 
     {/* STATUS */}
     <select

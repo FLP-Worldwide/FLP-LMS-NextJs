@@ -168,7 +168,7 @@ export default function PurchaseCreatePage() {
       <h2 className="text-xl font-semibold">Purchase</h2>
 
       {/* ================= BASIC DETAILS ================= */}
-      <div className="bg-white border border-gray-200 rounded-xl p-6 grid grid-cols-3 gap-4">
+      <div className="bg-white border border-gray-200 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* SUPPLIER */}
         <div>
           <label className="soft-label">
@@ -235,7 +235,7 @@ export default function PurchaseCreatePage() {
         </div>
 
         {/* DESCRIPTION */}
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <label className="soft-label">
             Description <span className="text-red-500">*</span>
           </label>
@@ -251,7 +251,7 @@ export default function PurchaseCreatePage() {
       </div>
 
       {/* ================= ITEM SELECT ================= */}
-      <div className="bg-white border border-gray-200 rounded-xl p-6 grid grid-cols-2 gap-4">
+      <div className="bg-white border border-gray-200 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="soft-label">
             Select Item Category <span className="text-red-500">*</span>
@@ -291,7 +291,7 @@ export default function PurchaseCreatePage() {
           </select>
         </div>
 
-        <div className="col-span-2 flex justify-end">
+        <div className="sm:col-span-2 flex justify-end">
           <PrimaryButton name="Add Item" onClick={addItem} />
         </div>
       </div>

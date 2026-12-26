@@ -116,10 +116,10 @@ export default function ConcessionSetupTab() {
   return (
     <div className="space-y-4 p-6">
       {/* TOP BAR */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-3">
         <div>
         <input
-          className="soft-input w-80"
+          className="soft-input w-80 max-w-full"
           placeholder="Search By Concession Name"
         />
         </div>
@@ -200,7 +200,7 @@ export default function ConcessionSetupTab() {
             </div>
 
             {/* COURSE + BATCH */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-medium">
                   Select Category/Course<span className="text-red-500">*</span>
@@ -242,7 +242,7 @@ export default function ConcessionSetupTab() {
             </div>
 
             {/* FEE TYPE + TYPE */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-medium">
                   Select Fee Type(s)<span className="text-red-500">*</span>

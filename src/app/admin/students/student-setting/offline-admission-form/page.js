@@ -208,12 +208,12 @@ return allPossibleFields.filter(f => !selectedFields.includes(f));
 
 return(
 
-<div className="flex bg-gray-50 p-6 gap-4">
+<div className="flex max-md:flex-col bg-gray-50 p-4 md:p-6 gap-4">
 
 
 {/* LEFT PANEL */}
 
-<div className="w-[280px] bg-white border border-gray-200 rounded-lg p-4">
+<div className="md:w-[280px] md:flex-shrink-0 bg-white border border-gray-200 rounded-lg p-4">
 
 <p className="text-sm text-gray-600 mb-4">
 Optimize your admission form by including important field
@@ -243,7 +243,7 @@ onChange={()=>toggleSection(key)}
 
 {/* RIGHT BUILDER */}
 
-<div className="flex-1 space-y-4">
+<div className="flex-1 min-w-0 space-y-4">
 
 
 {/* HEADER */}
@@ -465,7 +465,7 @@ className="w-full border border-gray-200 rounded-md py-2 text-blue-600 text-sm"
 
 <div className="fixed inset-0 bg-black/30 flex items-center justify-center p-6 z-50">
 
-<div className="bg-white w-[700px] max-h-[90vh] rounded-lg border border-gray-200 flex flex-col">
+<div className="bg-white w-[700px] max-w-[calc(100vw-1rem)] max-h-[90vh] rounded-lg border border-gray-200 flex flex-col">
 
 
 {/* HEADER */}
@@ -487,7 +487,7 @@ onClick={()=>setShowModal(false)}
 
 {/* BODY (SCROLL AREA) */}
 
-<div className="grid grid-cols-2 gap-4 p-6 overflow-y-auto flex-1">
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-6 overflow-y-auto flex-1">
 
 
 {/* AVAILABLE */}

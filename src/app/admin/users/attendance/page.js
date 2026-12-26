@@ -303,7 +303,7 @@ const [toDate, setToDate] = useState(to);
           <table className="border-collapse min-w-full">
             <thead className="bg-gray-50">
               <tr>
-                <th className="sticky left-0 z-20 bg-gray-50 px-4 py-3 text-xs font-medium text-gray-600 min-w-[220px]">
+                <th className="sticky left-0 z-20 bg-gray-50 px-4 py-3 text-xs font-medium text-gray-600 min-w-[130px] sm:min-w-[220px]">
                   Staff
                 </th>
 
@@ -318,7 +318,7 @@ const [toDate, setToDate] = useState(to);
                   </th>
                 ))}
 
-                <th className="sticky right-0 z-20 bg-gray-50 px-6 py-3 text-xs font-medium text-gray-600 min-w-[120px] text-center">
+                <th className="sm:sticky right-0 z-20 bg-gray-50 px-6 py-3 text-xs font-medium text-gray-600 min-w-[120px] text-center">
                   Action
                 </th>
               </tr>
@@ -328,7 +328,7 @@ const [toDate, setToDate] = useState(to);
               {!loading &&
                 filteredStaff.map((staff) => (
                   <tr key={staff.id}>
-                    <td className="sticky left-0 z-10 bg-white px-4 py-3 border-r min-w-[220px]">
+                    <td className="sticky left-0 z-10 bg-white px-4 py-3 border-r min-w-[130px] sm:min-w-[220px]">
                       <div className="font-medium text-sm">{staff.name}</div>
                       <div className="text-xs text-gray-500">
                         {staff.designation} • {staff.department}
@@ -371,7 +371,7 @@ const [toDate, setToDate] = useState(to);
 
 
 
-                    <td className="sticky right-0 z-10 bg-white px-6 py-2 border-l min-w-[120px] text-center">
+                    <td className="sm:sticky right-0 z-10 bg-white px-6 py-2 border-l min-w-[120px] text-center">
                      
                     </td>
                   </tr>

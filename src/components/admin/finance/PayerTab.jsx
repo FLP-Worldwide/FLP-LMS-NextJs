@@ -145,7 +145,7 @@ export default function PayerTab() {
       {/* MODAL */}
       {showModal && (
         <Modal title="Add Payer" onClose={() => setShowModal(false)}>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
             {/* TITLE */}
             <div>
@@ -269,7 +269,7 @@ export default function PayerTab() {
             </div>
 
             {/* ADDRESS */}
-            <div className="col-span-3">
+            <div className="sm:col-span-3">
               <label className="soft-label">Address</label>
               <textarea
                 className="soft-input"

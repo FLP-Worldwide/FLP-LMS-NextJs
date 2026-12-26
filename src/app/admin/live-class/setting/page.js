@@ -162,9 +162,9 @@ const buildPayload = () => ({
 
   return (
     /* PAGE CONTENT (inside ERP layout) */
-    <div className="flex  h-[calc(100vh-64px)]">
+    <div className="flex max-md:flex-col md:h-[calc(100vh-64px)]">
       {/* ================= PAGE SIDEBAR ================= */}
-      <aside className="w-64 bg-gray-50 p-4 sticky  self-start">
+      <aside className="md:w-64 bg-gray-50 p-4 md:sticky md:self-start">
         <h3 className="font-semibold mb-4 text-gray-800">Settings</h3>
 
         <ul className="space-y-3 text-sm">
@@ -200,7 +200,7 @@ const buildPayload = () => ({
       {/* ================= CONTENT WRAPPER ================= */}
       <div className="flex-1 flex flex-col bg-white border border-gray-200  overflow-hidden">
         {/* ================= SCROLLABLE CONTENT ================= */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-12">
+        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-12">
           {/* ================================================= */}
           {/* LIVE CLASS */}
           {/* ================================================= */}
@@ -233,7 +233,7 @@ const buildPayload = () => ({
                 Select user types who can view recorded sessions.
               </p>
 
-              <div className="flex gap-6 capitalize">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 capitalize">
                 {["students", "teachers", "admin"].map((u) => (
                   <label key={u} className="flex gap-2 items-center">
                     <input
@@ -258,7 +258,7 @@ const buildPayload = () => ({
                 Control who can download recorded sessions.
               </p>
 
-              <div className="flex gap-6 capitalize">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 capitalize">
                 {["students", "teachers", "admin"].map((u) => (
                   <label key={u} className="flex gap-2 items-center">
                     <input
@@ -290,7 +290,7 @@ const buildPayload = () => ({
                 Select users to notify when a student is absent.
               </p>
 
-              <div className="flex gap-6 capitalize">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 capitalize">
                 {["students", "parents", "guardian"].map((u) => (
                   <label key={u} className="flex gap-2 items-center">
                     <input
@@ -311,7 +311,7 @@ const buildPayload = () => ({
                 Partially Present Notifications
               </h4>
 
-              <div className="flex gap-6 capitalize mt-2">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 capitalize mt-2">
                 {["students", "parents", "guardian"].map((u) => (
                   <label key={u} className="flex gap-2 items-center">
                     <input
@@ -332,7 +332,7 @@ const buildPayload = () => ({
                 Attendance Status Notification
               </h4>
 
-              <div className="flex gap-6 capitalize mt-2">
+              <div className="flex flex-wrap gap-x-6 gap-y-2 capitalize mt-2">
                 {["students", "parents"].map((u) => (
                   <label key={u} className="flex gap-2 items-center">
                     <input

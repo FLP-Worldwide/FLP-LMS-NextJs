@@ -244,7 +244,7 @@ return (
     </div>
 
     {/* ================= TABS ================= */}
-    <div className="flex gap-6 border-b border-gray-200 text-sm">
+    <div className="flex gap-6 border-b border-gray-200 text-sm max-w-full overflow-x-auto whitespace-nowrap">
       {["summary"].map(tab => (
         <button
           key={tab}
@@ -269,7 +269,7 @@ return (
             <div className="bg-white border border-gray-200 rounded-xl p-4">
               <h4 className="font-semibold text-sm mb-4">Basic Details</h4>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Field label="Student Name">
                   <input
                     className="soft-input"
@@ -340,7 +340,7 @@ return (
             <div className="bg-white border border-gray-200 rounded-xl p-4">
             <h4 className="font-semibold text-sm mb-4">Address</h4>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field label="Current Address">
                 <textarea
                   name="current_address"
@@ -380,7 +380,7 @@ return (
             <div className="bg-white border border-gray-200 rounded-xl p-4">
               <h4 className="font-semibold text-sm mb-4">Other Details</h4>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Field label="Nationality">
                   <input
                     className="soft-input"
@@ -450,7 +450,7 @@ return (
             Custom Fields Detail
           </h4>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {customFieldValues.map((cf, index) => (
               <Field key={cf.custom_field_id} label={cf.field?.name}>
                 <input

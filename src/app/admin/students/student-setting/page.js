@@ -80,11 +80,11 @@ const router = useRouter();
 
   return (
 
-<div className="flex h-full bg-gray-50">
+<div className="flex max-md:flex-col h-full bg-gray-50">
 
 {/* ================= LEFT MENU ================= */}
 
-<div className="w-[260px] bg-white border-r border-gray-200">
+<div className="md:w-[260px] bg-white max-md:border-b md:border-r border-gray-200">
 
 <div className="px-4 py-4 font-semibold border-b border-gray-200">
 ⚙ Settings
@@ -108,14 +108,14 @@ Offline Admission Form
 
 {/* ================= RIGHT CONTENT ================= */}
 
-<div className="flex-1 p-6 space-y-6">
+<div className="flex-1 p-4 md:p-6 space-y-6">
 
 
 {/* INACTIVE STUDENT REPORT */}
 
 <div className="bg-white border rounded-md border-gray-200">
 
-<div className="flex justify-between items-center px-6 py-5">
+<div className="flex max-sm:flex-col gap-4 justify-between sm:items-center px-4 md:px-6 py-5">
 
 <div>
 
@@ -166,7 +166,7 @@ ON
 
 <div className="bg-white border rounded-md border-gray-200">
 
-<div className="flex justify-between items-center px-6 py-6">
+<div className="flex max-sm:flex-col gap-4 justify-between sm:items-center px-4 md:px-6 py-6">
 
 <div>
 

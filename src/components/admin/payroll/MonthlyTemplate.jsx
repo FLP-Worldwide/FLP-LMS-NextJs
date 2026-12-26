@@ -281,10 +281,10 @@ const openEdit = async (item) => {
           onClose={() => setShowModal(false)}
           className="max-w-6xl"
         >
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {/* LEFT FORM */}
-            <div className="col-span-2 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+            <div className="sm:col-span-2 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-medium">
                     Monthly Salary Template *

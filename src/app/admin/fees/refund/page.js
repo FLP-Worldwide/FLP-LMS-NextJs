@@ -74,7 +74,7 @@ export default function RefundPage() {
 
       {/* ================= STUDENT HEADER ================= */}
       {selectedStudent && (
-        <div className="bg-white rounded-xl border border-gray-200 p-4 grid grid-cols-4 gap-4 text-sm">
+        <div className="bg-white rounded-xl border border-gray-200 p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
           <div className="font-semibold">
             {selectedStudent.first_name} {selectedStudent.last_name}
             <div className="text-xs text-gray-500">
@@ -264,7 +264,7 @@ const [reasonId, setReasonId] = useState("");
 
 
       {/* ================= FORM ================= */}
-      <div className="grid grid-cols-4 gap-4 text-sm mb-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm mb-4">
         <div>
           <label className="required">Refund Date</label>
           <input

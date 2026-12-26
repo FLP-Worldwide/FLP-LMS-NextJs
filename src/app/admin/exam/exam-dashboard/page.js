@@ -133,9 +133,9 @@ export default function ExamDashboardPage() {
       <h2 className="text-xl font-semibold">Exam Dashboard</h2>
 
       {/* ================= TOP GRID ================= */}
-      <div className="grid grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* ===== CARD 1 ===== */}
-        <div className="col-span-6 bg-white rounded-xl border border-gray-200 min-h-[360px]">
+        <div className="lg:col-span-6 min-w-0 bg-white rounded-xl border border-gray-200 min-h-[360px]">
           <div className="p-3 border-b border-gray-200 flex gap-3 items-end">
             <div>
               <label className="text-xs text-gray-500">Category / Course</label>
@@ -234,7 +234,7 @@ export default function ExamDashboardPage() {
         </div>
 
         {/* ===== CARD 2 ===== */}
-        <div className="col-span-6 bg-white rounded-xl border border-gray-200 min-h-[360px]">
+        <div className="lg:col-span-6 min-w-0 bg-white rounded-xl border border-gray-200 min-h-[360px]">
           <div className="p-3 border-b border-gray-200 flex gap-3 items-end">
             <div>
               <label className="text-xs text-gray-500">Exam Date</label>

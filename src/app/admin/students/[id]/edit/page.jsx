@@ -135,9 +135,9 @@ export default function EditStudentPage() {
       </div>
 
       {/* FORM */}
-      <div className="bg-white p-6 rounded-xl border border-gray-200 grid grid-cols-3 gap-4">
+      <div className="bg-white p-6 rounded-xl border border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
 
-        <div className="col-span-3 flex items-center gap-3 bg-gray-50 p-3 rounded-md">
+        <div className="sm:col-span-3 flex items-center gap-3 bg-gray-50 p-3 rounded-md">
         <input
             type="checkbox"
             checked={form.status === "inactive"}
@@ -326,7 +326,7 @@ export default function EditStudentPage() {
         </div>
 
         {/* ADDRESS */}
-        <div className="col-span-3">
+        <div className="sm:col-span-3">
           <label className="soft-label">Address</label>
           <input
             className="soft-input"
@@ -362,7 +362,7 @@ export default function EditStudentPage() {
         </div>
 
         {/* REMARKS */}
-        <div className="col-span-3">
+        <div className="sm:col-span-3">
           <label className="soft-label">Remarks</label>
           <input
             className="soft-input"

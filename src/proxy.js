@@ -12,7 +12,7 @@ export async function proxy(req) {
   // Protect admin routes
   if (pathname.startsWith("/admin")) {
     // Not logged in
-    if (!token) {
+    if (!token?.accessToken) {
       return NextResponse.redirect(new URL("/", req.url));
     }
 

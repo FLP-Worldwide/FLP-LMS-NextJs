@@ -1,10 +1,13 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import axios from "axios";
+import { renewToken, runsOut } from "@/lib/renewToken";
 
 const authOptions = {
   session: {
     strategy: "jwt",
+    // Starts again with every visit
+    maxAge: 30 * 24 * 60 * 60,
   },
 
   providers: [
@@ -14,21 +17,24 @@ const authOptions = {
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
+        // Or a mobile number with the code sent to it on WhatsApp
+        phone: { label: "Mobile number", type: "tel" },
+        code: { label: "Code", type: "text" },
       },
 
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
+        const { email, password, phone, code } = credentials || {};
+        const withCode = Boolean(phone && code);
+
+        if (!withCode && (!email || !password)) {
           return null;
         }
 
         try {
           // ⚠️ SERVER-SIDE AXIOS (NO interceptors, NO token)
           const res = await axios.post(
-            `${process.env.NEXT_PUBLIC_API_BASE_URL}/login`,
-            {
-              email: credentials.email,
-              password: credentials.password,
-            },
+            `${process.env.NEXT_PUBLIC_API_BASE_URL}${withCode ? "/login/code/check" : "/login"}`,
+            withCode ? { phone, code } : { email, password },
             {
               headers: {
                 "Content-Type": "application/json",
@@ -70,13 +76,32 @@ const authOptions = {
   ],
 
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
       // Runs on first login and on every request
       if (user) {
         token.accessToken = user.accessToken;
         token.role = user.role;
         token.accountType = user.accountType;
       }
+
+      // The page got a new token itself, after a password change.
+      if (trigger === "update" && session?.accessToken) {
+        token.accessToken = session.accessToken;
+      }
+
+      if (token.accessToken && runsOut(token.accessToken)) {
+        const renewed = await renewToken(token.accessToken);
+
+        if (renewed.ended) {
+          delete token.accessToken;
+        } else if (renewed.accessToken) {
+          token.accessToken = renewed.accessToken;
+        }
+        token.renewalFailed = !renewed.ended && !renewed.accessToken;
+      } else {
+        token.renewalFailed = false;
+      }
+
       return token;
     },
 
@@ -85,6 +110,7 @@ const authOptions = {
       session.accessToken = token.accessToken;
       session.role = token.role;
       session.accountType = token.accountType;
+      session.renewalFailed = token.renewalFailed;
       return session;
     },
   },

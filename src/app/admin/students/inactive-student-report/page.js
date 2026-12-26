@@ -28,7 +28,7 @@ Inactive Students Report
 
 {/* HEADER ROW */}
 
-<div className="flex items-center justify-between">
+<div className="flex max-md:flex-wrap items-center justify-between gap-3">
 
 {/* SEARCH */}
 

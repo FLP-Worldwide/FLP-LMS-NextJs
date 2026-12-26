@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "FLP Smart School - Manage Your School Easily",
-  description: "A safe, modern space for communities to come together: share events, buy products made by members, invite friends, and discover matrimonial matches tailored to your community preferences.",
+  description: "Students, fees, staff, attendance and classes of your school or coaching in one place.",
 };
 
 export default function RootLayout({ children }) {

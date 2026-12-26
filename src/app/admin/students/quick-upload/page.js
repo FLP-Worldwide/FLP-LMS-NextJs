@@ -149,7 +149,7 @@ const downloadQuickTemplate = async () => {
 
       {/* MAIN GRID */}
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
         {/* LEFT UPLOAD BOX */}
 
@@ -302,7 +302,7 @@ const downloadQuickTemplate = async () => {
 
         <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
 
-        <div className="bg-white w-[900px] rounded-lg shadow-lg">
+        <div className="bg-white max-h-[90dvh] overflow-y-auto w-[900px] max-w-[calc(100vw-1rem)] rounded-lg shadow-lg">
 
             {/* HEADER */}
 
@@ -319,7 +319,7 @@ const downloadQuickTemplate = async () => {
 
             {/* BODY */}
 
-            <div className="p-6 grid grid-cols-4 gap-4 max-h-[400px] overflow-y-auto">
+            <div className="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 max-h-[400px] overflow-y-auto">
 
             {fieldsList.map((field) => (
 

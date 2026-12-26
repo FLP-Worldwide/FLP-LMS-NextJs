@@ -97,7 +97,7 @@ export default function ExamAttendancePage() {
   return (
     <div className="space-y-4 p-6">
       {/* ================= HEADER ================= */}
-      <div className="bg-white border border-gray-200 rounded-lg p-4 flex justify-between">
+      <div className="bg-white border border-gray-200 rounded-lg p-4 flex max-sm:flex-col gap-4 justify-between">
         <div className="space-y-1 text-sm">
           <div>
             <b>Category / Course:</b> {exam.course}
@@ -113,7 +113,7 @@ export default function ExamAttendancePage() {
           </div>
         </div>
 
-        <div className="flex gap-4">
+        <div className="flex gap-4 items-start">
           <Stat label="Leave" value={leaveCount} color="yellow" />
           <Stat label="Absent" value={absentCount} color="red" />
           <Stat label="Present" value={presentCount} color="green" />

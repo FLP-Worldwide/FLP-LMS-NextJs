@@ -8,29 +8,46 @@ export const api = axios.create({
   // it would turn uploads into JSON and drop the file.
 });
 
-api.interceptors.request.use(
-  async (config) => {
-    const session = await getSession();
+// Asking for the session also renews the token when needed. Requests sent together ask once.
+let asking = null;
 
-    if (session?.accessToken) {
-      config.headers.Authorization = `Bearer ${session.accessToken}`;
-    }
+function currentSession() {
+  asking ??= getSession().finally(() => {
+    asking = null;
+  });
 
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+  return asking;
+}
+
+api.interceptors.request.use(async (config) => {
+  const session = await currentSession();
+
+  if (session?.accessToken) {
+    config.headers.Authorization = `Bearer ${session.accessToken}`;
+  }
+
+  return config;
+});
 
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    const status = error.response?.status;
+    if (error.response?.status !== 401 || typeof window === "undefined") {
+      return Promise.reject(error);
+    }
 
-    if (status === 401 && typeof window !== "undefined") {
-      if (!window.__SIGNING_OUT__) {
-        window.__SIGNING_OUT__ = true;
-        await signOut({ callbackUrl: "/" });
-      }
+    const session = await currentSession();
+    const sent = error.config.headers.Authorization;
+
+    // Renewed in the meantime, for example after a password change
+    if (session?.accessToken && sent !== `Bearer ${session.accessToken}` && !error.config.sentAgain) {
+      return api({ ...error.config, sentAgain: true });
+    }
+
+    // Only a login that has really ended leads to the login page, not a server that was busy for a moment.
+    if (!session?.renewalFailed && !window.__SIGNING_OUT__) {
+      window.__SIGNING_OUT__ = true;
+      await signOut({ callbackUrl: "/" });
     }
 
     return Promise.reject(error);

@@ -149,7 +149,7 @@ export default function TopicsTab() {
     <div className="space-y-6 p-2">
 
       {/* ================= FILTER ROW ================= */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 flex gap-4 items-end">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 flex max-sm:flex-wrap gap-4 items-end">
         <div>
           <label className="text-xs text-gray-500">Standard *</label>
           <select
@@ -274,7 +274,7 @@ export default function TopicsTab() {
             <PrimaryButton name="Save" onClick={createTopic} />
           }
         >
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
             {/* STANDARD */}
             <div>
@@ -320,7 +320,7 @@ export default function TopicsTab() {
             </div>
 
             {/* TOPIC NAME (FULL WIDTH) */}
-            <div className="col-span-2">
+            <div className="sm:col-span-2">
               <label className="text-xs font-medium text-gray-600">
                 Topic Name <span className="text-red-500">*</span>
               </label>

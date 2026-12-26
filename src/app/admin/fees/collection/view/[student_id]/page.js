@@ -119,7 +119,7 @@ export default function ViewStudentFeesPage() {
     <div className="space-y-6 px-6 py-2">
 
       {/* ================= STUDENT + SUMMARY CARD ================= */}
-      <div className="bg-white border border-gray-200 rounded-xl p-5 grid grid-cols-3 gap-6">
+      <div className="bg-white border border-gray-200 rounded-xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-6">
 
         {/* STUDENT INFO */}
         <div className="border border-gray-200 rounded-lg p-4">
@@ -176,7 +176,7 @@ export default function ViewStudentFeesPage() {
 
       {/* ================= INSTALLMENTS ================= */}
       <div className="bg-white border border-gray-200 rounded-xl p-4">
-       <div className="flex justify-between items-center mb-4">
+       <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
         <h3 className="font-semibold">Installments</h3>
 
         <div className="flex gap-2">
@@ -253,7 +253,7 @@ export default function ViewStudentFeesPage() {
       {showHistory && (
         <Modal title="History" onClose={() => setShowHistory(false)}>
           {/* TABS */}
-          <div className="flex gap-6 border-b border-gray-200 mb-4 text-sm">
+          <div className="flex gap-6 border-b border-gray-200 mb-4 text-sm max-w-full overflow-x-auto whitespace-nowrap">
             {["PAYMENT", "REFUND", "CONCESSION", "BAD_DEBT"].map((t) => (
               <button
                 key={t}

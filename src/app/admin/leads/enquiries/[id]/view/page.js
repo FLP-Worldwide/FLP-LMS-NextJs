@@ -174,7 +174,7 @@ export default function ViewEnquiryPage() {
     </div>
 
     {/* ================= TABS ================= */}
-    <div className="flex gap-6 border-b border-gray-200 text-sm">
+    <div className="flex gap-6 border-b border-gray-200 text-sm max-w-full overflow-x-auto whitespace-nowrap">
       <button
         onClick={() => setActiveTab("summary")}
         className={`pb-2 font-medium ${
@@ -211,7 +211,7 @@ export default function ViewEnquiryPage() {
             <div className="bg-white border border-gray-200 rounded-xl p-4">
               <h4 className="font-semibold text-sm mb-4">Basic Details</h4>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <ViewField label="Student Name" value={data.student_name} />
                 <ViewField label="Phone" value={data.phone} />
                 <ViewField label="Email" value={data.email} />
@@ -232,7 +232,7 @@ export default function ViewEnquiryPage() {
             <div className="bg-white border border-gray-200 rounded-xl p-4">
               <h4 className="font-semibold text-sm mb-4">Address</h4>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <ViewField label="Current Address" value={data.current_address} />
                 <ViewField
                   label="Residential Address"
@@ -245,7 +245,7 @@ export default function ViewEnquiryPage() {
             <div className="bg-white border border-gray-200 rounded-xl p-4">
               <h4 className="font-semibold text-sm mb-4">Other Details</h4>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <ViewField label="Nationality" value={data.nationality} />
                 <ViewField label="Birth Place" value={data.birth_place} />
                 <ViewField label="Mother Tongue" value={data.mother_tongue} />
@@ -261,7 +261,7 @@ export default function ViewEnquiryPage() {
                 Parent / Guardian Details
               </h4>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <ViewField label="Parent Name" value={data.parent_name} />
                 <ViewField label="Parent Contact" value={data.parent_contact} />
                 <ViewField label="Parent Email" value={data.parent_email} />
@@ -282,7 +282,7 @@ export default function ViewEnquiryPage() {
               <div className="bg-white border border-gray-200 rounded-xl p-4">
                 <h4 className="font-semibold text-sm mb-4">Custom Fields</h4>
 
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   {data.custom_fields.map((f) => (
                     <ViewField
                       key={f.field_id}
@@ -300,7 +300,7 @@ export default function ViewEnquiryPage() {
                   Custom Fields Detail
                 </h4>
 
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   {data.custom_field_values.map((cf) => (
                     <ViewField
                       key={cf.id}
@@ -357,7 +357,7 @@ export default function ViewEnquiryPage() {
       <div className="space-y-4 bg-amber-50 border border-amber-200 p-4 rounded-xl h-fit sticky top-4">
         <h4 className="font-semibold text-sm">Enquiry Summary</h4>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <ViewField label="Enquiry Date" value={data.enquiry_date} />
           <ViewField label="Status" value={data.status} />
           <ViewField label="Priority" value={data.lead_temperature} />

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
+  CloseOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   RightOutlined,
@@ -25,14 +26,14 @@ const onWidthChange = (listener) => {
   return () => query.removeEventListener("change", listener);
 };
 
-export default function AdminSidebar() {
+/** At the side on a computer. On a phone it covers the page and closes after choosing one. */
+export default function AdminSidebar({ menuOpen, closeMenu }) {
   const pathname = usePathname();
   const { me } = useAdmin();
 
-  // On a phone the open menu would leave no room for the page, so it starts closed there.
   const isPhone = useSyncExternalStore(onWidthChange, isPhoneWidth, () => false);
-  const [chosen, setCollapsed] = useState(null); // null until the user opens or closes it
-  const collapsed = chosen ?? isPhone;
+  const [folded, setFolded] = useState(false);
+  const collapsed = folded && !isPhone;
   const [openKeys, setOpenKeys] = useState([]);
 
   const nav = useMemo(
@@ -72,13 +73,15 @@ export default function AdminSidebar() {
 
 
 
-  return (  
+  return (
+    <>
+    {menuOpen && <div className="fixed inset-0 z-50 bg-black/40 md:hidden" onClick={closeMenu} />}
     <aside
-      className={`sticky top-0 h-screen ${
-        collapsed ? "w-14 md:w-20" : "w-64 max-md:fixed max-md:left-0 max-md:z-50"
-      } transition-all duration-200 flex-shrink-0`}
+      className={`h-full flex-shrink-0 transition-all duration-200 ${collapsed ? "w-20" : "w-64"}
+        max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:w-72 max-md:max-w-[85vw]
+        ${menuOpen ? "" : "max-md:-translate-x-full max-md:invisible"}`}
     >
-      <div className="h-full bg-gray-800 text-white shadow-sm flex flex-col p-4 max-md:p-2">
+      <div className="h-full bg-gray-800 text-white shadow-sm flex flex-col p-4">
 
 
         {/* BRAND */}
@@ -92,15 +95,18 @@ export default function AdminSidebar() {
             </div>
           )}
 
-          <button onClick={() => setCollapsed(!collapsed)}>
-            {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+          <button onClick={() => setFolded(!folded)} className="max-md:hidden" aria-label={folded ? "Unfold the menu" : "Fold the menu"}>
+            {folded ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+          </button>
+          <button onClick={closeMenu} className="p-2 -mr-2 md:hidden" aria-label="Close the menu">
+            <CloseOutlined />
           </button>
         </div>
 
         {/* NAV */}
         <nav
           className="flex-1 overflow-y-auto erp-scroll space-y-1"
-          onClick={(e) => isPhone && e.target.closest("a") && setCollapsed(null)}
+          onClick={(e) => e.target.closest("a") && closeMenu()}
         >
 
           {nav.map((item) => {
@@ -128,7 +134,7 @@ export default function AdminSidebar() {
               <div key={item.key}>
                 <button
                   onClick={() => {
-                    if (collapsed) setCollapsed(false);
+                    setFolded(false);
                     toggle(item.key);
                   }}
                   className="w-full px-3 py-2 flex justify-between rounded-lg hover:bg-gray-50 hover:text-black"
@@ -183,5 +189,6 @@ export default function AdminSidebar() {
         </div>
       </div>
     </aside>
+    </>
   );
 }
